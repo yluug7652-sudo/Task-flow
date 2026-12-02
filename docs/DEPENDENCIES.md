@@ -1,4 +1,4 @@
-# TASKFLOW dependency inventory — PHASE 3
+# TASKFLOW dependency inventory — PHASE 4
 
 Exact direct versions from package manifests; lockfile records transitive packages.
 

@@ -333,6 +333,7 @@ export class AuthService {
           organization: { deletedAt: null },
         },
         select: {
+          id: true,
           role: true,
           organization: { select: { id: true, name: true } },
         },

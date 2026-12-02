@@ -366,7 +366,7 @@ model ProjectColumn {
 model Task {
   id                 String              @id @default(uuid()) @db.Uuid
   organizationId     String              @db.Uuid
-  projectId          String              @db.Uuid
+  projectId          String?              @db.Uuid
   columnId           String?             @db.Uuid
   createdById        String              @db.Uuid
   assigneeId         String?             @db.Uuid
@@ -383,7 +383,7 @@ model Task {
   updatedAt          DateTime            @updatedAt @db.Timestamptz(3)
   deletedAt          DateTime?           @db.Timestamptz(3)
   organization       Organization        @relation("Task_organization", fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
-  project            Project             @relation("Task_project", fields: [organizationId, projectId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
+  project            Project?             @relation("Task_project", fields: [organizationId, projectId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
   column             ProjectColumn?      @relation("Task_column", fields: [organizationId, projectId, columnId], references: [organizationId, projectId, id], onDelete: Restrict, onUpdate: Restrict)
   createdBy          OrganizationMember  @relation("Task_createdBy", fields: [organizationId, createdById], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
   assignee           OrganizationMember? @relation("Task_assignee", fields: [organizationId, assigneeId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
@@ -469,14 +469,14 @@ model TaskAttachment {
 model Tag {
   id             String       @id @default(uuid()) @db.Uuid
   organizationId String       @db.Uuid
-  projectId      String       @db.Uuid
+  projectId      String?       @db.Uuid
   name           String       @db.VarChar(60)
   color          String       @db.Char(7)
   createdAt      DateTime     @default(now()) @db.Timestamptz(3)
   updatedAt      DateTime     @updatedAt @db.Timestamptz(3)
   deletedAt      DateTime?    @db.Timestamptz(3)
   organization   Organization @relation("Tag_organization", fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
-  project        Project      @relation("Tag_project", fields: [organizationId, projectId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
+  project        Project?      @relation("Tag_project", fields: [organizationId, projectId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
   taskTagRows    TaskTag[]    @relation("TaskTag_tag")
 
   @@unique([organizationId, id])
@@ -487,14 +487,14 @@ model Tag {
 model TaskTag {
   id             String       @id @default(uuid()) @db.Uuid
   organizationId String       @db.Uuid
-  projectId      String       @db.Uuid
+  projectId      String?       @db.Uuid
   taskId         String       @db.Uuid
   tagId          String       @db.Uuid
   createdAt      DateTime     @default(now()) @db.Timestamptz(3)
   updatedAt      DateTime     @updatedAt @db.Timestamptz(3)
   organization   Organization @relation("TaskTag_organization", fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
-  task           Task         @relation("TaskTag_task", fields: [organizationId, projectId, taskId], references: [organizationId, projectId, id], onDelete: Restrict, onUpdate: Restrict)
-  tag            Tag          @relation("TaskTag_tag", fields: [organizationId, projectId, tagId], references: [organizationId, projectId, id], onDelete: Restrict, onUpdate: Restrict)
+  task           Task         @relation("TaskTag_task", fields: [organizationId, taskId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
+  tag            Tag          @relation("TaskTag_tag", fields: [organizationId, tagId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
 
   @@unique([organizationId, id])
   @@unique([organizationId, taskId, tagId])

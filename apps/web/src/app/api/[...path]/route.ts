@@ -7,7 +7,8 @@ async function proxy(
   const { path } = await params;
   if (!(
     path[0] === "auth" ||
-    (path[0] === "organizations" && path[2] === "context" && path.length === 3)
+    (path[0] === "organizations" &&
+      (path[2] === "tasks" || (path[2] === "context" && path.length === 3)))
   ))
     return NextResponse.json({ message: "Not found" }, { status: 404 });
   const headers = new Headers();
@@ -15,14 +16,35 @@ async function proxy(
     const value = req.headers.get(h);
     if (value) headers.set(h, value);
   }
-  const body = req.method === "POST" ? await req.text() : undefined;
-  if (body && Buffer.byteLength(body) > 16384)
-    return NextResponse.json({ message: "Request too large" }, { status: 413 });
+  let body: string | undefined;
+  if (["POST", "PATCH", "DELETE"].includes(req.method)) {
+    // Bound streaming bodies too: never buffer an arbitrarily large req.text().
+    const reader = req.body?.getReader(),
+      chunks: Uint8Array[] = [];
+    let size = 0;
+    if (reader) {
+      while (true) {
+        const chunk = await reader.read();
+        if (chunk.done) break;
+        size += chunk.value.byteLength;
+        if (size > 65536) {
+          await reader.cancel();
+          return NextResponse.json(
+            { message: "Request too large" },
+            { status: 413 },
+          );
+        }
+        chunks.push(chunk.value);
+      }
+    }
+    body = Buffer.concat(chunks).toString("utf8");
+  }
   try {
     const upstream = await fetch(
       (process.env.API_INTERNAL_URL ?? "http://127.0.0.1:4000") +
         "/" +
-        path.map(encodeURIComponent).join("/"),
+        path.map(encodeURIComponent).join("/") +
+        req.nextUrl.search,
       {
         method: req.method,
         headers,
@@ -41,14 +63,16 @@ async function proxy(
     });
     for (const cookie of upstream.headers.getSetCookie())
       out.headers.append("Set-Cookie", cookie);
+    const requestId = upstream.headers.get("X-Request-ID");
+    if (requestId) out.headers.set("X-Request-ID", requestId);
     const retry = upstream.headers.get("Retry-After");
     if (retry) out.headers.set("Retry-After", retry);
     return out;
   } catch {
     return NextResponse.json(
-      { message: "Сервис входа временно недоступен" },
+      { message: "Сервис временно недоступен" },
       { status: 503 },
     );
   }
 }
-export { proxy as GET, proxy as POST };
+export { proxy as GET, proxy as POST, proxy as PATCH, proxy as DELETE };

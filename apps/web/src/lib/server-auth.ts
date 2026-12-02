@@ -16,6 +16,7 @@ export async function currentUser() {
     return (await response.json()) as {
       user: { id: string; email: string; displayName: string };
       organizations: {
+        id: string;
         role: string;
         organization: { id: string; name: string };
       }[];

@@ -1,6 +1,6 @@
 # TASKFLOW
 
-PHASE 3: работающая аутентификация поверх Quiet Current UI. Это **не готовый продукт**.
+PHASE 4: работающий движок задач и аутентификация поверх Quiet Current UI. Это **не готовый продукт**.
 Регистрация/подтверждение email/вход/сброс/выход/сессии работают. PHASE4 не начата.
 Бизнес-функции по-прежнему показывают честные пустые состояния.
 
@@ -145,3 +145,15 @@ web — Vitest/jsdom. Все прямые версии: `docs/DEPENDENCIES.md`.
   Test filenames/data are not production mocks. No password, raw session token or mail content in report artifacts.
 
 Auth tests isolate Redis in unique config-controlled namespaces (TTL cleanup), so integration traffic cannot exhaust browser token buckets. Request headers cannot choose a namespace; no FLUSHDB is used.
+
+
+## PHASE4: Task Engine
+`/tasks`: real shared organization tasks, quick create, detail sheet, status/priority/deadline,
+subtasks, tags, comments, search/filter/sort/keyset pagination, soft delete, audit/revision conflicts.
+POST/PATCH/DELETE are CSRF protected; API contract: docs/API.md, access matrix: SECURITY_MODEL.md.
+Standalone tasks do NOT require creating a dummy Project; project tasks wait for PHASE5 ACL.
+No seed/demo records in app. Tests create clearly isolated actual fixtures through auth/API/UI.
+47 unit +48 PG integration +18 Playwright; logs/screens under docs/checks/phase4.
+No new dependency required. JSON body cap64KiB. API ports integration4100(auth) +4200(tasks).
+Attachments → PHASE14 secure storage/scan; dependencies → PHASE5; recurrence rules → PHASE6,
+execution/reminders → PHASE8. These features are intentionally unavailable, not fake controls.

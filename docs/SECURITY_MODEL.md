@@ -1,6 +1,6 @@
-# TASKFLOW security model — PHASE 3
+# TASKFLOW security model — PHASE 4
 
-## Реальность против плана — PHASE 3
+## Реальность против плана — PHASE 4
 Реально реализованы auth API/UI, verified principal, request-time route guard, own sessions,
 Argon2id, one-time hashed purpose/TTL tokens, CSRF, Redis rate limits, auth audit, scoped org context.
 Прежние FORCE RLS25 tables/composite FK/append-only tenant audit продолжают действовать.
@@ -43,7 +43,7 @@ production secret manager/least-privilege grants/deploy. Полный аудит
 - Bootstrap User+org+OWNER+tenant/global audit+token атомарны; scope только generated UUID, без client roles.
   `/organizations/:id/context` передаёт userId только из verified session в TenantDatabaseService;
   HTTP foreign-org/suspension и foreign-session IDOR реально проверены.
-- No-store responses; JSON16KiB cap; baseline CSP/Referrer-Policy:no-referrer/nosniff/frame DENY.
+- No-store responses; JSON64KiB cap (общий API/BFF); baseline CSP/Referrer-Policy:no-referrer/nosniff/frame DENY.
   React escaping, no raw HTML; CSP пока допускает unsafe-inline для Next hydration/styles.
   Это baseline, не строгий nonce CSP и не завершённый XSS/security audit.
 - AuthAudit и AuditLog immutable triggers; success/failure auth actions без email/password/token metadata.
@@ -170,7 +170,7 @@ Redis atomic per-IP/per-user/per-org limits; доверять X-Forwarded-For т
 | Mutations | 60/min/member, дополнительный org quota |
 | AI | 10/min/member + tokens/cost/org entitlement budget |
 | WS | 5 connections/min/IP, 30 messages/min/socket, 50 rooms/socket |
-Auth defaults реализованы выше; прочие доменные/AI/WS пределы остаются архитектурным планом, не тарифами.
+Auth defaults реализованы выше; Task Engine использует реальные Redis120/min/user + IP limit AUTH_GLOBAL_IP_LIMIT/min. Прочие доменные/AI/WS пределы остаются архитектурным планом, не тарифами.
 Redis unavailable: auth/mutation/AI fail closed или bounded local emergency limiter; публичный health
 не выдаёт private system details. 429 включает Retry-After. Avoid permanent account lockout DoS.
 
@@ -213,3 +213,46 @@ PHASE3 добавляет auth HTTP/browser security tests выше; это не
 webhook replay/AI budget tests, DB non-owner grants checks, backups/retention/restore и security review.
 
 Auth tests isolate Redis in unique config-controlled namespaces (TTL cleanup), so integration traffic cannot exhaust browser token buckets. Request headers cannot choose a namespace; no FLUSHDB is used.
+
+
+## Реально реализованная Task Engine policy — PHASE4
+
+Scope — shared standalone tasks организации, не приватный личный список. `projectId=null`
+поддерживается новой миграцией без скрытого Project/Workspace bootstrap и без начала PHASE5.
+Org OWNER не получает private project bypass: все проектные записи исключены из этого API.
+Task/Tag.projectId и TaskTag.projectId стали nullable; ДОПОЛНИТЕЛЬНЫЕ обязательные
+FK (organizationId,taskId)/(organizationId,tagId) сохраняют tenant barrier даже при NULL projectId.
+Прежние project composite FK остаются; case-insensitive partial UNIQUE защищает standalone tag names.
+
+| Операция standalone | OWNER/ADMIN | MEMBER | GUEST |
+|---|---|---|---|
+| Читать список/детали/шаги/комментарии/теги | да | да | да |
+| Создавать и редактировать задачи/шаги/теги | да | да | нет |
+| Удалять задачу | да | только автор | нет |
+| Создавать комментарии | да | да | нет |
+| Менять/удалять комментарий | да, включая модерацию | только автор | нет |
+
+Роль и actorMemberId берутся из TenantDatabaseService, а не payload. SystemRole.ADMIN
+не bypass. Каждый parent lookup включает orgId + projectId:null + deletedAt:null;
+каждый child lookup дополнительно taskId. Нет membership403, чужой resource в своей org404.
+Suspended membership/deleted user/org блокируются существующим tenant gate.
+GUEST UI не показывает write controls, но сервер независимо отклоняет все write methods.
+
+POST/PATCH/DELETE защищены session-bound CSRF + exact Origin. Redis task IP limit проверяется
+до session DB lookup; authenticated limit120/min/user, fail closed. BFF не доверяет forwarded IP.
+JSON<=64KiB ограничен потоково в BFF и Express parser, Zod strict bounds ниже, SQL parameterized,
+comments/plain descriptions рендерятся React escaping без dangerouslySetInnerHTML/Markdown HTML.
+Search metacharacters экранированы для literal ILIKE, поля сортировки только allowlist.
+
+Parent FOR UPDATE сериализует metadata/child mutations и удаление; revision увеличивается
+каждый раз, stale version409. Audit + outbox атомарны, payload не содержит title/body/PII.
+Tag advisory transaction lock сериализует nullable-scope uniqueness без upgrade org SHARE→UPDATE.
+Удаление мягкое: дети остаются в БД, но недоступны через удалённого parent; публичного restore/purge нет.
+TaskTag detach физически удаляет только связь, это не удаление задачи/комментария.
+
+PG integration проверяет real HTTP RBAC/IDOR/concurrent writes/private-project exclusion/child scope/
+soft delete/cursor tampering/tenant FK/audit-outbox/Unicode body caps. Browser проверяет plain-text
+XSS, optimistic rollback, unsaved metadata preservation, keyboard/axe. Это не penetration test.
+Нет object storage/AV, recurrence worker, dependency graph engine, realtime или полного проектного ACL;
+до их фаз соответствующие API не exposed. HSTS/TLS/non-owner DB grants/backup/retention и
+production edge limiter остаются обязательными deployment prerequisites.

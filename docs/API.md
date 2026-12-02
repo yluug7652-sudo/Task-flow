@@ -1,7 +1,7 @@
 # TASKFLOW REST + WebSocket контракт v1
 
-## Что реально работает — PHASE 3
-`GET /health`, auth endpoints ниже и `GET /organizations/:organizationId/context`.
+## Что реально работает — PHASE 4
+`GET /health`, auth endpoints, `GET /organizations/:organizationId/context` и Task Engine ниже.
 Browser использует same-origin Next proxy `/api/<путь>`; Nest API остаётся на loopback.
 Доменные `/v1` и WebSocket ниже — будущий design contract, не реализованная логика.
 
@@ -17,7 +17,7 @@ Session — opaque HttpOnly cookie, никаких bearer/localStorage tokens.
 | POST /auth/register | strict `{email,displayName,password}`; 202 generic, атомарно User+Organization+OWNER+audit+verification token |
 | POST /auth/login | strict `{email,password}`; 200 `{message}` + cookie; непроверенный email/неверный пароль/нет аккаунта → одинаковый 401 |
 | POST /auth/logout | `{}`; текущая сессия revoked, cookie очищена |
-| GET /auth/me | `{user:{id,email,displayName,emailVerified},organizations:[{role,organization:{id,name}}],currentSessionId}` |
+| GET /auth/me | `{user:{id,email,displayName,emailVerified},organizations:[{id,role,organization:{id,name}}],currentSessionId}` |
 | GET /auth/sessions | `{sessions:[{id,createdAt,lastSeenAt,expiresAt}],currentSessionId}`; только own active, последние100 |
 | POST /auth/rotate | `{}`; старая cookie немедленно недействительна, новая случайная secret |
 | POST /auth/sessions/:id/revoke | `{}`; own-only, одинаковый200 для чужой/отсутствующей UUID без раскрытия существования |
@@ -38,7 +38,7 @@ Production SMTP реализован за MailTransport, но внешний п�
 При сбое отправки503, не fake success; после commit пользователь может запросить новое письмо.
 Delivery не является durable queue/exactly-once — очередь/ретраи относятся к PHASE8.
 
-## Общие правила
+## Планируемые общие правила /v1 (действующие отличия Task Engine описаны ниже)
 - JSON UTF-8, HTTPS/WSS в production. UUID path ids; datetimes ISO8601 с offset, сервер выдаёт UTC Z.
 - Session opaque HttpOnly cookie; browser credentials included только для точного allowlisted origin.
   Mutations требуют CSRF/Origin проверки. Никаких userId/organizationId из write payload.
@@ -72,7 +72,7 @@ Delivery не является durable queue/exactly-once — очередь/р�
 | 503 | PROVIDER_UNAVAILABLE | Провайдер не подключён/недоступен, не fake success |
 | 500 | INTERNAL_ERROR | Только generic message/requestId; детали в redacted server logs |
 Trace/request id создаётся сервером; клиентский header валидируется или заменяется.
-API error filter и OpenAPI generation появятся при первых бизнес-контроллерах.
+Task Engine уже выдаёт этот error envelope; auth сохраняет описанный выше Nest-style формат. OpenAPI generation ещё не внедрён.
 
 ## Каталог запланированных маршрутов (не действующий auth URL)
 `O = /v1/organizations/{orgId}`. Доступ по SECURITY_MODEL.md; никакой route не public по умолчанию.
@@ -152,3 +152,58 @@ Payload — минимальная invalidation, не полная private entit
 не обещание полного replay. На revocation сервер удаляет rooms/отключает session, periodic revalidation
 на каждый subscribe/чувствительное действие. Максимум 50 rooms/socket, ограниченный payload и backpressure.
 WS mutations на старте не предусмотрены: все записи через REST/CSRF/versioned commands.
+
+
+## Действующий Task Engine — PHASE4
+`T=/organizations/:organizationId/tasks`; browser добавляет `/api`, не `/v1`.
+Standalone-задачи доступны ACTIVE участникам организации, включая GUEST read-only.
+`projectId=null`: проектные записи намеренно исключены до реализации scoped ACL в PHASE5.
+
+| Метод + путь | Strict JSON / ответ |
+|---|---|
+| GET T | `TaskEnginePage` |
+| POST T | `{title,description?,status?,priority?,dueAt?}` →201 TaskEngineItem |
+| GET T/:taskId | TaskEngineItem |
+| PATCH T/:taskId | `{version, ...одно или более изменяемых полей}` →200 TaskEngineItem |
+| DELETE T/:taskId | `{version}` →200 `{deleted:true,id,version}`; soft delete |
+| GET T/:taskId/subtasks | paginated child collection |
+| POST T/:taskId/subtasks | `{version,title}` →201 updated parent |
+| PATCH T/:taskId/subtasks/:id | `{version,title?,status?}` →200 updated parent |
+| DELETE T/:taskId/subtasks/:id | `{version}` →200 updated parent; child soft delete |
+| GET T/:taskId/comments | paginated child collection, author displayName |
+| POST T/:taskId/comments | `{version,body}` →201 updated parent |
+| PATCH T/:taskId/comments/:id | `{version,body}` →200 updated parent |
+| DELETE T/:taskId/comments/:id | `{version}` →200 updated parent; child soft delete |
+| POST T/:taskId/tags | `{version,name}` →201 updated parent; case-insensitive org-scoped reuse |
+| DELETE T/:taskId/tags/:tagId | `{version}` →200 updated parent; unlink, не удаление общего тега |
+
+Все mutation methods (POST/PATCH/DELETE) требуют exact Origin + текущий CSRF, включая DELETE JSON.
+`version` всегда revision РОДИТЕЛЬСКОЙ задачи; любое child/tag изменение тоже увеличивает её.
+Parent row FOR UPDATE + version mismatch409 исключают lost updates и запись в удалённого parent.
+DELETE здесь использует JSON version, НЕ будущий If-Match контракт.
+
+List query: `limit=1..50` (25 по умолчанию), `cursor`, `q`1..100 (literal case-insensitive title/description),
+`status` BACKLOG/TODO/IN_PROGRESS/DONE/CANCELED, `priority` NONE/LOW/MEDIUM/HIGH/URGENT,
+`tag` exact case-insensitive name, `due=overdue|upcoming` (незавершённые, относительно server now),
+`sort=created-desc|created-asc|due-asc`. Неизвестные/повторные query fields отклоняются400.
+Sort due: NULLS LAST, tie-break id. Keyset cursor base64url tuple(id,value,fingerprint);
+fingerprint связывает org+filters/sort либо org+parent+child-kind. Cursor не подписан и не
+является credential: tampering ограничен валидацией и неизменным server-side scope.
+Возможны обычные изменения состава между страницами при конкурентной записи; это не snapshot.
+Child lists принимают только limit/cursor, сортируются createdAt asc/id asc, limit+1.
+
+TaskEngineItem: `id,organizationId,projectId:null,createdById,title,description,status,priority,dueAt,
+completedAt,version,createdAt,updatedAt,tags:[{id,name}],counts:{subtasks,comments}`.
+Нет токенов/секретов/полных Prisma dumps. Detail не загружает неограниченные child collections.
+Название1..300, описание<=8000, комментарий1..4000, tag1..60, максимум20 tags/task.
+Datetime ISO8601 offset; хранение/выдача UTC; UI datetime-local конвертирует локальное время в UTC.
+Общий JSON body cap64KiB в API и streaming BFF. Поддержка больших файлов не подразумевается.
+
+Ошибки Task Engine controller (parser413/BFF503 могут вернуть framework-style `{message}`): `{error:{code,message,requestId}}`, header X-Request-ID; sanitized503
+INTERNAL_ERROR при недоступной инфраструктуре, 429 RATE_LIMITED + Retry-After.
+Неидемпотентный create/comment нельзя автоматически повторять после неопределённого network outcome.
+AuditLog и OutboxEvent создаются в одной transaction с mutation; WS/dispatch worker пока не работают.
+
+Отложено: зависимости и project-linked ACL — PHASE5; правила повторений/таймзоны — PHASE6,
+исполнение/напоминания — PHASE8; attachments upload/scan/storage pipeline — PHASE14 до public release.
+Сейчас для этих возможностей нет фиктивных кнопок/API. Существующая Prisma-модель — не реализация.

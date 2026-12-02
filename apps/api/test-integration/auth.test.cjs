@@ -367,7 +367,7 @@ test("cross-origin, missing CSRF, overposting and huge JSON are rejected", async
   const large = await fetch(base + "/auth/login", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ password: "a".repeat(20000) }),
+    body: JSON.stringify({ password: "a".repeat(70000) }),
   });
   assert.equal(large.status, 413);
 });

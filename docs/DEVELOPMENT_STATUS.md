@@ -1,28 +1,32 @@
 # TASKFLOW — DEVELOPMENT STATUS
 
-## PHASE 3 завершена: AUTHENTICATION
-PHASE0/1/2 ранее одобрены. PHASE4 не начата; требуется отдельное подтверждение.
+## PHASE4 — TASK ENGINE
+PHASE0/1/2/3 ранее одобрены. PHASE5 НЕ начата, требуется отдельное подтверждение.
 
-### Реально реализовано
-- Регистрация User+личная Organization+OWNER membership в одной RLS-scoped transaction.
-- Email verification обязателен до login; одноразовые purpose-bound hashed tokens24h/30min.
-- Login/logout, idle/absolute sessions7/30days, rotate/revoke/own list/revoke others, reset-all.
-- Argon2id64MiB/t3/p1, shared strict Zod, Redis rate limits/backoff, anonymous/session-bound CSRF.
-- AuthAudit append-only migration, auth events; no client-supplied principal/roles.
-- Public auth UI6 routes + защищённый app shell; `/settings` — реальное управление сессиями.
-- Real dev file mail + SMTP adapter; внешняя отправка не настроена/не заявляется.
+### Реализовано
+- Standalone shared organization tasks; nullable projectId без фиктивных projects/workspaces.
+- Real REST list/create/detail/update/soft-delete; title/description/status/priority/deadline.
+- Subtask CRUD/status, case-insensitive organization tags attach/filter/detach, comment CRUD.
+- Zod strict validation, keyset pagination25/default50/max, search/filter/sort, bounded children.
+- Tenant RLS + ACTIVE membership + server RBAC + parent/child scoped IDOR checks.
+- Aggregate version + parent locks, concurrent conflict409, transactional AuditLog/OutboxEvent.
+- Accessible real UI list/quick-create/detail sheet; empty/loading/error/retry/draft guard,
+  optimistic completion rollback, desktop/tablet/mobile. No mock records in production.
+- PHASE3 authentication retained. Native PG/Redis; migration actually applied.
 
-### Доказательства
-`docs/checks/phase3/`: frozen install, Prisma validate/generate/deploy/status, fresh DB replay,
-typecheck/lint/unit/integration/build, API+DB/web smoke, Redis, Playwright/axe/screens.
-Integration:12 auth HTTP/security +18 tenant DB invariants. Unit:11 shared+9 API+13 web.
-Browser:15 сценариев, полный lifecycle и regression PHASE2; 36 saved axe scans +4 overlay scans.
-Screenshot review отдельно `visual-review.md`. Tests fail on real regressions; no auth bypass route.
+### Проверки и доказательства
+`docs/checks/phase4/`: final commands/results.tsv, unit47 (16 shared+12 API+19 web),
+PG integration48 (12 auth+18 tasks+18 existing invariants), browser18 (15 previous+3 tasks).
+Axe51 saved reports +4 overlay scans;21 new task screenshots, visual review recorded.
+Fresh database replay and clean extraction verification accompany delivery.
 
-### Осталось/ограничения
-- PHASE4 Task Engine и последующие бизнес-модули НЕ реализованы.
-- Docker отсутствует; native PostgreSQL15.20/Redis7.0.15 проверены. Compose18/8 и hosted CI не выполнялись.
-- SMTP/provider credentials и public HTTPS/TLS/edge rate limiting не настроены. Dev file mail только локально.
-- Cookies production policy предусмотрена; локальный браузерный путь HTTP, secure deployment не сертифицирован.
-- Future private-resource ACL, строгий nonce CSP, grants/backup/retention/MFA/security audit остаются позже.
-- Worker сохранён: ws-Q5GEhA9MDgdVk8hQZY4SF6; source /workspace/taskflow, feat/phase3.
+### Отложено/не проверено
+- PHASE5 projects/Kanban + project ACL/dependencies; PHASE6 recurrence rules/timezones;
+  PHASE8 recurrence execution/notifications/outbox dispatch. No task scheduling worker yet.
+- Attachments require private storage, magic-byte validation/quarantine/scan; planned PHASE14
+  before public deployment, not implemented as unsafe local upload.
+- Docker absent: PostgreSQL15.20/Redis7.0.15 tested natively; Compose18/8 and hosted CI unverified.
+- No live SMTP/public HTTPS, production DB grants/edge limiter/backup/security audit certification.
+- Current tasks are org-shared, NOT private personal tasks. Future project-linked tasks are
+  excluded fail-closed until PHASE5 scoped access implementation.
+- Retained worker ws-Q5GEhA9MDgdVk8hQZY4SF6, /workspace/taskflow, feat/phase4.

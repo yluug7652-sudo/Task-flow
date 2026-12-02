@@ -19,15 +19,20 @@ export default defineConfig({
       testMatch: "design-system.spec.ts",
       use: { storageState: "../../.local/e2e-state.json" },
     },
+    {
+      name: "tasks",
+      testMatch: "tasks.spec.ts",
+      use: { storageState: "../../.local/e2e-state.json" },
+    },
   ],
   reporter: [
     ["list"],
     [
       "json",
-      { outputFile: "../../docs/checks/phase3/playwright-results.json" },
+      { outputFile: "../../docs/checks/phase4/playwright-results.json" },
     ],
   ],
-  outputDir: "../../docs/checks/phase3/playwright-artifacts",
+  outputDir: "../../docs/checks/phase4/playwright-artifacts",
   webServer: [
     {
       command: "pnpm --filter @taskflow/api start",

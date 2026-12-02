@@ -1,0 +1,15 @@
+$ pnpm -r lint
+packages/shared lint$ eslint src
+packages/shared lint: 
+packages/shared lint: /workspace/taskflow/packages/shared/src/task-engine.ts
+packages/shared lint:   2:10  error  'uuidSchema' is defined but never used  @typescript-eslint/no-unused-vars
+packages/shared lint: 
+packages/shared lint: ✖ 1 problem (1 error, 0 warnings)
+packages/shared lint: 
+packages/shared lint: Failed
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /workspace/taskflow/packages/shared
+
+[ELIFECYCLE] Command failed with exit code 1.

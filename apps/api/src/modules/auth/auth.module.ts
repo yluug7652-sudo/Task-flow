@@ -8,6 +8,7 @@ import { DatabaseModule } from "../../database/database.module";
 @Module({
   imports: [DatabaseModule],
   controllers: [AuthController],
+  exports: [AuthService, AuthLimiter],
   providers: [AuthService, AuthLimiter, AuthMailer, PrismaService],
 })
 export class AuthModule {}

@@ -177,7 +177,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           <ArrowUpRight size={14} className="ml-auto" aria-hidden="true" />
         </Button>
         <p className="px-3 pt-2 text-xs text-subtle">
-          Версия 0.3 <span className="px-1">·</span> PHASE 3
+          Версия 0.4 <span className="px-1">·</span> PHASE 4
         </p>
       </div>
       <Dialog open={help} onOpenChange={setHelp}>
@@ -192,7 +192,8 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               Основа для будущей работы
             </DialogTitle>
             <DialogDescription className="text-sm text-muted">
-              Доступны дизайн-система, вход и управление сессиями. Бизнес-модули ещё в разработке.
+              Доступны задачи, подзадачи, теги, комментарии и управление
+              сессиями. Остальные модули ещё в разработке.
             </DialogDescription>
           </DialogHeader>
           <ul className="space-y-3 text-sm">
@@ -201,6 +202,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               "PHASE 1 — архитектура подготовлена",
               "PHASE 2 — интерфейс и компоненты",
               "PHASE 3 — вход и управление сессиями",
+              "PHASE 4 — задачи, подзадачи и обсуждения",
             ].map((text) => (
               <li className="flex items-center gap-3" key={text}>
                 <Check size={16} className="text-primary" aria-hidden="true" />
@@ -210,7 +212,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           </ul>
           <p className="mt-5 text-sm text-muted">
             Регистрация, подтверждение почты и восстановление пароля работают.
-            Управление задачами появится в фазе 4.
+            Задачи сохраняются в базе. Проекты и канбан появятся в фазе 5.
           </p>
         </DialogContent>
       </Dialog>
@@ -302,7 +304,7 @@ export function AppShell({ children }: React.PropsWithChildren) {
                   </kbd>
                   <span className="hidden h-5 w-px bg-border sm:block" />
                   <Badge tone="primary" className="hidden sm:inline-flex">
-                    PHASE 3
+                    PHASE 4
                   </Badge>
                   <BrandMark className="size-8 lg:hidden" />
                 </div>
@@ -410,7 +412,7 @@ export function AppShell({ children }: React.PropsWithChildren) {
                             {item.label}
                           </span>
                           <span className="text-xs text-muted">
-                            {item.phase <= 3
+                            {item.phase <= 4
                               ? "Доступно"
                               : `Фаза ${item.phase}`}
                           </span>

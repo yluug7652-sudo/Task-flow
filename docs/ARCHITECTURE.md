@@ -138,3 +138,15 @@ AiProvider/BillingAdapter — typed interfaces без реализации и ф
 - ADR-007: minimal provider interfaces; интеграции считаются недоступными без реальной настройки.
 
 PHASE 2 (дизайн-система/навигация/адаптивность) не начата. Нужен отдельный OK пользователя.
+
+
+## PHASE4 Task Engine implementation
+TasksModule owns standalone org Task CRUD + child Subtask/TaskComment + tag links.
+Task projectId nullable avoids fake prerequisite projects in PHASE4. Project-linked rows fail closed
+until PHASE5 project ACL integration. TasksController authenticates + CSRF/rate/strict shared Zod;
+TasksService executes ONLY through TenantDatabaseService. Unit task-policy isolates role rules.
+Task revision is aggregate revision, including children. Parent row lock prevents delete/write races.
+AuditLog + OutboxEvent atomically commit; event dispatch is NOT implemented (PHASE8).
+Next BFF forwards GET/POST/PATCH/DELETE plus query string, bounded64KiB streaming request.
+SSR initial task page, client list filters/keyset pagination, accessible detail sheet, local optimistic
+completion with rollback, explicit create/save and revision conflicts. No fictitious records or writes.

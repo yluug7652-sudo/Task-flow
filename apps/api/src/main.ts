@@ -8,7 +8,7 @@ import { AppModule } from "./app.module";
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule, { bodyParser: false });
   const config = app.get(ConfigService);
-  app.use(express.json({ limit: "16kb", type: "application/json" }));
+  app.use(express.json({ limit: "64kb", type: "application/json" }));
   app.use(
     (
       _req: express.Request,

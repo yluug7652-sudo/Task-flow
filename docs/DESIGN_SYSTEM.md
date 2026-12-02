@@ -154,3 +154,21 @@ recovery/reset — отдельная короткая ветка; sessions — 
 Все значения из globals.css; auth orbit — производная прежнего flow signature, без нового цвета.
 После первого review выровнен tablet form по центру, исправлен font shorthand, перекрывавший token typography.
 Error/success/pending states, password visibility и возврат ко входу работают, без внешних font requests.
+
+
+## PHASE4 Task Engine extension / visual review
+Direction unchanged: Quiet Current, existing tokens/Manrope/components. Content structure:
+organization + heading → search/filter controls → quick create → task rows → detail sheet →
+metadata → tags → steps → discussion → explicit soft-delete confirmation.
+List priorities/deadlines remain visible in mobile metadata; no fake metrics/dashboard charts.
+Filters collapse; child pages load explicitly; comments preserve plain text. Real empty/loading/error
+states and optimistic completion rollback. Unsaved metadata blocks child mutations and prompts on close.
+
+First review weaknesses: search icon overlapped text (unlayered control padding won over utility),
+badge/button text wrapped, mobile search lost useful width. Fixed explicit token-derived input
+padding, no-wrap controls and full mobile search row; second review confirmed hierarchy/density.
+Task sheet uses token-derived width168 spacing units, fills mobile, independent scroll.
+Drawer screenshots use viewport capture: full-page screenshot at scrolled body offsets fixed layers
+and even exposes normally offscreen skip link. Geometry is fixed top0 in the actual viewport.
+Error/loading captures are deterministic TEST-only network failure/delay interception; production
+does not mock API. Task rows shown in screenshots were created through real UI and persisted in PG.

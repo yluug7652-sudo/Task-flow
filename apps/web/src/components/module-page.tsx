@@ -108,7 +108,7 @@ export function ModulePage({ href = "/" }: { href?: string }) {
               : item.summary}
           </p>
         </div>
-        <Badge tone="primary">PHASE 3 · Аутентификация</Badge>
+        <Badge tone="primary">PHASE 4 · Задачи</Badge>
       </div>
       <section
         aria-labelledby="empty-title"
@@ -128,9 +128,9 @@ export function ModulePage({ href = "/" }: { href?: string }) {
             >
               {isHome ? (
                 <>
-                  Здесь будет
+                  Начните с задачи.
                   <br />
-                  ваш рабочий ритм.
+                  Двигайтесь в своём ритме.
                 </>
               ) : (
                 <>
@@ -142,14 +142,17 @@ export function ModulePage({ href = "/" }: { href?: string }) {
             </h2>
             <p className="max-w-md text-sm leading-relaxed text-muted">
               {isHome
-                ? "Система ещё не подключена к вашим задачам. Сейчас готовы архитектура, интерфейс, вход и управление сессиями. Управление задачами появится в фазе 4."
+                ? "Задачи, подзадачи, теги и комментарии уже работают. Календарь, совместные проекты и сводная аналитика появятся на следующих этапах."
                 : `Раздел «${item.label}» появится в фазе ${item.phase}. Здесь пока нет подключённых данных и действий. Мы не подменяем будущую функциональность демонстрационными записями.`}
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Button asChild>
-                <Link href="/design-system">
+                <Link
+                  href={isHome ? "/tasks" : "/design-system"}
+                  prefetch={false}
+                >
                   <Component size={16} aria-hidden="true" />
-                  Изучить компоненты
+                  {isHome ? "Открыть задачи" : "Изучить компоненты"}
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </Link>
               </Button>
@@ -170,20 +173,20 @@ export function ModulePage({ href = "/" }: { href?: string }) {
           {[
             {
               step: "01",
-              title: "Надёжная основа",
-              detail: "Окружение и архитектура",
+              title: "Архитектура и интерфейс",
+              detail: "Единая основа",
               done: true,
             },
             {
               step: "02",
-              title: "Продуманный интерфейс",
-              detail: "Компоненты и навигация",
+              title: "Вход и безопасность",
+              detail: "Сессии под контролем",
               done: true,
             },
             {
               step: "03",
-              title: "Вход и безопасность",
-              detail: "Вход и сессии работают",
+              title: "Задачи и рабочий ритм",
+              detail: "Создавайте и завершайте",
               done: true,
             },
           ].map((v, i) => (
@@ -249,7 +252,8 @@ export function ModulePage({ href = "/" }: { href?: string }) {
                 {
                   href: "/settings",
                   label: "Безопасность — сначала",
-                  summary: "Управляйте активными сессиями и доступом к аккаунту.",
+                  summary:
+                    "Управляйте активными сессиями и доступом к аккаунту.",
                   icon: Check,
                   phase: 3,
                 },

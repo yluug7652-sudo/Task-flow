@@ -374,3 +374,9 @@ svg {
  .auth-orbit>span { @apply absolute h-px w-full bg-border; transform:rotate(-12deg); }
  .auth-orbit>span:last-child { transform:rotate(12deg); }
 }
+
+
+/* Task workspace: derived from existing spacing tokens; no separate color system. */
+.task-detail-sheet { max-width: calc(var(--spacing) * 168); padding-bottom: calc(var(--spacing) * 10); }
+
+.task-search-input { padding-left: calc(var(--spacing) * 10); }
