@@ -15,6 +15,7 @@ export default defineConfig({
   projects: [
     { name: "auth", testMatch: "auth.spec.ts" },
     { name: "projects", testMatch: "projects.spec.ts" },
+    { name: "calendar", testMatch: "calendar.spec.ts" },
     {
       name: "design-system",
       testMatch: "design-system.spec.ts",
@@ -30,10 +31,10 @@ export default defineConfig({
     ["list"],
     [
       "json",
-      { outputFile: "../../docs/checks/phase5/playwright-results.json" },
+      { outputFile: "../../docs/checks/phase6/playwright-results.json" },
     ],
   ],
-  outputDir: "../../docs/checks/phase5/playwright-artifacts",
+  outputDir: "../../docs/checks/phase6/playwright-artifacts",
   webServer: [
     {
       command: "pnpm --filter @taskflow/api start",

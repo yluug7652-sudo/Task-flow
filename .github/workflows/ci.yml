@@ -36,6 +36,7 @@ jobs:
       - run: pnpm db:generate
       - run: pnpm db:deploy
       - run: pnpm --filter @taskflow/shared build
+      - run: pnpm --filter @taskflow/web exec next typegen
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm test

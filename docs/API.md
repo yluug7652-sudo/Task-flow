@@ -1,6 +1,6 @@
 # TASKFLOW REST + WebSocket контракт v1
 
-## Что реально работает — PHASE 5
+## Что реально работает — PHASE 6
 `GET /health`, auth endpoints, `GET /organizations/:organizationId/context` и действующие Task Engine/Projects/Board endpoints ниже.
 Browser использует same-origin Next proxy `/api/<путь>`; Nest API остаётся на loopback.
 Доменные `/v1` и WebSocket ниже — будущий design contract, не реализованная логика.
@@ -99,8 +99,8 @@ Task Engine уже выдаёт этот error envelope; auth сохраняет
 | Attachments | POST O/tasks/{tid}/attachments/upload-url; POST .../{aid}/complete; GET .../{aid}/download; DELETE .../{aid} | Extension/MIME/size/checksum/scan; private signed URLs after auth only |
 | Tags | GET/POST O/projects/{pid}/tags; PATCH/DELETE .../{tagId}; PUT/DELETE O/tasks/{tid}/tags/{tagId} | Same project enforced by FK |
 | Dependencies | GET/POST O/tasks/{tid}/dependencies; DELETE .../{dependencyId} | Same project, no self/cycle; transactional graph check |
-| Calendar | GET/POST O/workspaces/{wid}/events; GET/PATCH/DELETE O/events/{eid} | GET requires bounded from/to window (max93 days), TZ; starts<ends |
-| Recurrence | POST/GET O/recurrence-rules; PATCH/DELETE .../{rid} | Bounded structured rule -> canonical RRULE; no unlimited expansion |
+| Calendar | Реализованный PHASE6 контракт ниже | `/organizations/{org}/calendar`, max62days |
+| Recurrence | Реализованный PHASE6 контракт ниже | Строгий structured subset → canonical JSON; no arbitrary RRULE |
 | Goals | GET/POST O/workspaces/{wid}/goals; GET/PATCH/DELETE O/goals/{gid}; PUT/DELETE .../projects/{pid} | Parent/project in same workspace; no cycles; numeric progress |
 | Notifications | GET O/notifications; PATCH O/notifications/{nid}/read | Recipient-only; max100/page |
 | Analytics | GET O/analytics/overview, /activity | ACL-scoped aggregates with bounded date range; no full-table client fetch |
@@ -204,7 +204,7 @@ INTERNAL_ERROR при недоступной инфраструктуре, 429 R
 Неидемпотентный create/comment нельзя автоматически повторять после неопределённого network outcome.
 AuditLog и OutboxEvent создаются в одной transaction с mutation; WS/dispatch worker пока не работают.
 
-Зависимости и project-linked ACL реализованы в PHASE5. Отложены правила повторений/таймзоны — PHASE6,
+Зависимости и project-linked ACL реализованы в PHASE5. Правила повторений/таймзоны реализованы ниже в PHASE6; отложены
 исполнение/напоминания — PHASE8; attachments upload/scan/storage pipeline — PHASE14 до public release.
 Сейчас для этих возможностей нет фиктивных кнопок/API. Существующая Prisma-модель — не реализация.
 
@@ -248,3 +248,48 @@ Archived projects are read-only for contributors/tasks/dependencies; manager set
 Delete returns final ProjectItem, then all reads/direct task/child access404. Tasks retained for safe soft delete.
 Actual WebSocket transport is NOT enabled: manual refresh now; authenticated ACL-aware rooms/outbox delivery
 remain PHASE8 contract, not a fake realtime indicator.
+
+
+## Действующий Calendar API — PHASE6
+Base C=`/organizations/{org}/calendar` (not `/v1`). Same opaque session cookies, CSRF+exact Origin on writes,
+Redis120/user/min + configured IP limit, strict shared Zod and64KiB JSON bound. Body `editable`/owner/org IDs
+cannot override authorization. Schemas/DTOs `packages/shared/src/calendar-engine.ts`.
+
+| Method | Route | Body / result |
+|---|---|---|
+| GET | C/items | from/to UTC ISO Z, timeZone IANA, limit1..200(default100), cursor?,projectId? → data,pageInfo |
+| POST | C/events | workspaceId,projectId?,title,description?,startsAt,endsAt,timeZone,allDay?,recurrence? → CalendarItem |
+| PATCH | C/events/{id} | version,scope,occurrenceStartAt?,title?,description?,startsAt?,endsAt?,timeZone?,allDay?,recurrence? → ok |
+| DELETE | C/events/{id} | version,scope,occurrenceStartAt? → ok; SERIES soft-deletes, OCCURRENCE skips |
+| PATCH | C/tasks/{id} | same version/scope; startsAt→dueAt, status=TODO/DONE/CANCELED, recurrence?,timeZone?,title?,description? |
+| DELETE | C/tasks/{id} | OCCURRENCE only; task SERIES deletion uses normal Task API policy |
+| GET/PATCH | C/preferences | own saved timeZone; PATCH `{timeZone}` only; defaultUTC |
+
+scope=`SERIES|OCCURRENCE`; occurrence scope requires original anchor `occurrenceStartAt`, never moved date,
+and cannot change recurrence/timeZone. Original anchor must belong to source rule. Task endsAt/allDay and
+Event status rejected400. Description max8000, title300, event duration1ms..366days, all-day local midnights,
+exclusive end. Task DTO endsAt=startsAt+1ms represents point deadline. DTO includes source,id,occurrenceId,
+originalStartAt,startsAt,endsAt,title,description,timeZone,allDay,projectId,workspaceId,version,editable,
+recurrence,isException,status?(task). Never trust client editable flag.
+
+Rule `{frequency:DAILY|WEEKLY|MONTHLY|YEARLY,interval:1..52,byWeekday?:[ISO1..7],count?:1..1000,until?:UTCISO}`.
+byWeekday only weekly; count and until mutually exclusive; until inclusive and >=source start. DTSTART is first
+occurrence/count1 even outside weekday selection. Month31/Feb29 skip absent dates. Persisted rrule field
+contains canonical strict JSON, not raw arbitrary RRULE. No BYSETPOS or this-and-future split.
+
+UTC instants authoritative; IANA display and user preference. Compatible DST gaps forward/overlaps earlier;
+timed duration actual milliseconds, all-day local calendar-day span preserved through DST. TZ-only series
+edit preserves UTC instants. Actual schedule/TZ/rule change clears incompatible exceptions transactionally;
+identical resent rule/TZ does not. Other series edits retain exceptions. Original task dueAt edits also clear
+anchors; no dueAt excludes source, source CANCELED/deleted excludes instances, template DONE remains explicit
+series status. Per-occurrence DONE does not complete original template. Exclusions/overrides persist without
+background materialization; moved-in exceptions included and moved-out anchor suppressed.
+
+Half-open `[from,to)` max62days; <=1000 relevant event+task sources,5000 stored source exceptions,20000 expanded
+items,10000/source. Exceeding bounds is explicit400 with narrowing guidance, never partial hidden truncation.
+Sort startsAt+occurrenceId, cursor actor/range/filter/item-revision fingerprint; stale/foreign cursor400 refresh.
+Source locks serialize moves (409 stale); project lock first and board revision bumped for linked writes.
+Private workspace/project scope applies to feed and writes. Nonproject workspace event visible to authorized
+workspace readers; only creator or org OWNER/ADMIN may edit, GUEST read-only. Project writes CONTRIBUTOR/MANAGER
+and active workspace/project access; org OWNER is not a PRIVATE bypass. Same transaction audit+outbox, no dispatch.
+Reminders delivery/realtime→PHASE8; Google sync not implemented. No endpoint claims external delivery.

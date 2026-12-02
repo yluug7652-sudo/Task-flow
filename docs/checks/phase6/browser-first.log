@@ -1,0 +1,152 @@
+[WebServer] $ node --env-file=../../.env dist/main.js
+[WebServer] $ next start --hostname 127.0.0.1
+
+Running 4 tests using 1 worker
+
+  ✘  1 [calendar] › e2e/calendar.spec.ts:128:1 › calendar lifecycle: recurrence, one occurrence edit, keyboard/mouse move and persisted timezone (497ms)
+  ✘  2 [calendar] › e2e/calendar.spec.ts:233:1 › calendar responsive real empty/month/week/day/agenda/editor/error states and axe (462ms)
+  ✘  3 [calendar] › e2e/calendar.spec.ts:294:1 › recurring task deadlines: real source task, per-occurrence completion and skip without changing series (451ms)
+  ✘  4 [calendar] › e2e/calendar.spec.ts:365:1 › calendar actual Chromium touch persistence and optimistic409 rollback (465ms)
+
+
+  1) [calendar] › e2e/calendar.spec.ts:128:1 › calendar lifecycle: recurrence, one occurrence edit, keyboard/mouse move and persisted timezone 
+
+    Error: {"error":{"code":"VALIDATION_ERROR","requestId":"d1ea3677-a906-482f-8e8a-09dffd1fd1d4","message":"Проверьте формат полей"}}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      53 |     visibility: "ORGANIZATION",
+      54 |   });
+    > 55 |   expect(workspace.ok(), await workspace.text()).toBe(true);
+         |                                                  ^
+      56 |   return { org, workspace: (await workspace.json()).id as string };
+      57 | }
+      58 | async function ready(page: Page) {
+        at register (/workspace/taskflow/apps/web/e2e/calendar.spec.ts:55:50)
+        at /workspace/taskflow/apps/web/e2e/calendar.spec.ts:131:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../docs/checks/phase6/playwright-artifacts/calendar-calendar-lifecycl-49750-move-and-persisted-timezone-calendar/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../docs/checks/phase6/playwright-artifacts/calendar-calendar-lifecycl-49750-move-and-persisted-timezone-calendar/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../docs/checks/phase6/playwright-artifacts/calendar-calendar-lifecycl-49750-move-and-persisted-timezone-calendar/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../docs/checks/phase6/playwright-artifacts/calendar-calendar-lifecycl-49750-move-and-persisted-timezone-calendar/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [calendar] › e2e/calendar.spec.ts:233:1 › calendar responsive real empty/month/week/day/agenda/editor/error states and axe 
+
+    Error: {"error":{"code":"VALIDATION_ERROR","requestId":"af6e9e88-5ebe-4be4-9bd9-bac8860988d9","message":"Проверьте формат полей"}}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      53 |     visibility: "ORGANIZATION",
+      54 |   });
+    > 55 |   expect(workspace.ok(), await workspace.text()).toBe(true);
+         |                                                  ^
+      56 |   return { org, workspace: (await workspace.json()).id as string };
+      57 | }
+      58 | async function ready(page: Page) {
+        at register (/workspace/taskflow/apps/web/e2e/calendar.spec.ts:55:50)
+        at /workspace/taskflow/apps/web/e2e/calendar.spec.ts:236:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../docs/checks/phase6/playwright-artifacts/calendar-calendar-responsi-31654-editor-error-states-and-axe-calendar/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../docs/checks/phase6/playwright-artifacts/calendar-calendar-responsi-31654-editor-error-states-and-axe-calendar/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../docs/checks/phase6/playwright-artifacts/calendar-calendar-responsi-31654-editor-error-states-and-axe-calendar/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../docs/checks/phase6/playwright-artifacts/calendar-calendar-responsi-31654-editor-error-states-and-axe-calendar/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [calendar] › e2e/calendar.spec.ts:294:1 › recurring task deadlines: real source task, per-occurrence completion and skip without changing series 
+
+    Error: {"error":{"code":"VALIDATION_ERROR","requestId":"f94a7c13-6d1f-4959-9217-ba9a474b0ef9","message":"Проверьте формат полей"}}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      53 |     visibility: "ORGANIZATION",
+      54 |   });
+    > 55 |   expect(workspace.ok(), await workspace.text()).toBe(true);
+         |                                                  ^
+      56 |   return { org, workspace: (await workspace.json()).id as string };
+      57 | }
+      58 | async function ready(page: Page) {
+        at register (/workspace/taskflow/apps/web/e2e/calendar.spec.ts:55:50)
+        at /workspace/taskflow/apps/web/e2e/calendar.spec.ts:297:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../docs/checks/phase6/playwright-artifacts/calendar-recurring-task-de-3fd8b-kip-without-changing-series-calendar/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../docs/checks/phase6/playwright-artifacts/calendar-recurring-task-de-3fd8b-kip-without-changing-series-calendar/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../docs/checks/phase6/playwright-artifacts/calendar-recurring-task-de-3fd8b-kip-without-changing-series-calendar/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../docs/checks/phase6/playwright-artifacts/calendar-recurring-task-de-3fd8b-kip-without-changing-series-calendar/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [calendar] › e2e/calendar.spec.ts:365:1 › calendar actual Chromium touch persistence and optimistic409 rollback 
+
+    Error: {"error":{"code":"VALIDATION_ERROR","requestId":"cd2e20c5-8311-41fc-875b-ed88594e4b7f","message":"Проверьте формат полей"}}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      53 |     visibility: "ORGANIZATION",
+      54 |   });
+    > 55 |   expect(workspace.ok(), await workspace.text()).toBe(true);
+         |                                                  ^
+      56 |   return { org, workspace: (await workspace.json()).id as string };
+      57 | }
+      58 | async function ready(page: Page) {
+        at register (/workspace/taskflow/apps/web/e2e/calendar.spec.ts:55:50)
+        at /workspace/taskflow/apps/web/e2e/calendar.spec.ts:368:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../docs/checks/phase6/playwright-artifacts/calendar-calendar-actual-C-a1891--and-optimistic409-rollback-calendar/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../docs/checks/phase6/playwright-artifacts/calendar-calendar-actual-C-a1891--and-optimistic409-rollback-calendar/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../docs/checks/phase6/playwright-artifacts/calendar-calendar-actual-C-a1891--and-optimistic409-rollback-calendar/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../docs/checks/phase6/playwright-artifacts/calendar-calendar-actual-C-a1891--and-optimistic409-rollback-calendar/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [calendar] › e2e/calendar.spec.ts:128:1 › calendar lifecycle: recurrence, one occurrence edit, keyboard/mouse move and persisted timezone 
+    [calendar] › e2e/calendar.spec.ts:233:1 › calendar responsive real empty/month/week/day/agenda/editor/error states and axe 
+    [calendar] › e2e/calendar.spec.ts:294:1 › recurring task deadlines: real source task, per-occurrence completion and skip without changing series 
+    [calendar] › e2e/calendar.spec.ts:365:1 › calendar actual Chromium touch persistence and optimistic409 rollback 
+Error: ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL
+
+  × "pnpm recursive exec" failed in /workspace/taskflow/apps/web
+

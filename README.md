@@ -1,8 +1,8 @@
 # TASKFLOW
 
-PHASE 5: реальные проекты, доступ и канбан поверх Task Engine, аутентификации и Quiet Current UI.
+PHASE 6: реальный календарь и повторы поверх проектов/канбана, Task Engine и Quiet Current UI.
 Это **не готовый продукт**. Реализованы задачи/подзадачи/теги/комментарии, проекты/участники/
-колонки/прогресс/зависимости и доступный перенос. Календарь и следующие модули ещё недоступны.
+колонки/прогресс/зависимости, календарь Day/Week/Month/Agenda, повторы и доступный перенос. Следующие модули ещё недоступны.
 
 Дизайн: [DESIGN.md](DESIGN.md) → [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
 
@@ -74,7 +74,7 @@ Local sample credentials are public examples, not production secrets.
 Never commit `.env`, use these credentials in production, or expose DB/Redis ports.
 Docker images/CI execution have not been verified on the initial worker: Docker absent.
 Native PostgreSQL 15/Redis 7 are used there. API CORS uses one explicit origin.
-Auth/CSRF/Redis limits are implemented. Task/project RBAC/ACL are implemented. Deployment, backups and full security audit remain later phases.
+Auth/CSRF/Redis limits and task/project/calendar RBAC/ACL are implemented. Deployment, backups and full security audit remain later phases.
 No AI/billing/OAuth credentials needed. Local file mail needs no key; production requires real SMTP_URL/sender and HTTPS/Secure cookies.
 
 ## Продолжение на worker
@@ -155,8 +155,8 @@ Standalone tasks do NOT require creating a dummy Project; project-linked tasks n
 No seed/demo records in app. Tests create clearly isolated actual fixtures through auth/API/UI.
 47 unit +48 PG integration +18 Playwright; logs/screens under docs/checks/phase4.
 No new dependency required. JSON body cap64KiB. API ports integration4100(auth) +4200(tasks).
-Attachments → PHASE14 secure storage/scan; dependencies implemented in PHASE5; recurrence rules → PHASE6,
-execution/reminders → PHASE8. These features are intentionally unavailable, not fake controls.
+Attachments → PHASE14 secure storage/scan; dependencies implemented in PHASE5; recurrence rules implemented in PHASE6 as virtual occurrences + persisted exceptions;
+execution/reminders → PHASE8. No fake delivery or generated task copies.
 
 ## PHASE5: проекты и канбан
 `/projects` — реальный список и создание; сначала явно создайте пространство.
@@ -177,3 +177,22 @@ WebSocket/outbox dispatcher ещё нет: обновление вручную, 
 Интеграции используют4100/4200/4300, browser/smoke —3000/4000. Все тесты создают уникальные реальные
 fixtures. Browser member prerequisite использует runtime PG role + transaction-local tenant context;
 это test-only setup, не публичный endpoint/обход RLS, и не требует DB superuser.
+
+
+## PHASE6: календарь и повторения
+`/calendar`: Day/Week/Month/Agenda; real events + Task.dueAt deadlines, project-filtered access,
+UTC storage/IANA display and saved user TZ. Create event after explicit workspace creation in Projects.
+Click a task deadline to configure recurrence or edit/complete/skip an occurrence. Existing normal task
+editor remains canonical for task CRUD; recurring instances are virtual, not new Task rows.
+Daily/weekly ISO weekday/monthly/yearly supported structured subset; interval1..52, count1..1000 OR until.
+Monthly31/yearlyFeb29 skip invalid dates. DST gaps shift forward, overlaps choose earlier instant.
+Timed events retain actual duration; all-day events retain local calendar-day span across DST.
+One occurrence move/edit creates exception; schedule/rule/TZ series changes reset incompatible exceptions.
+TZ-only series changes preserve stored UTC instants; submitted UTC timestamps are authoritative.
+Mouse/touch handle or Space→arrows(days/hours)→Enter, Escape cancel; precise edit form also available.
+Mobile month shows real per-day counts leading to full day; parameters collapse accessibly; week scrolls
+inside its region. Keyboard focus returns after refetch/rollback. View calendar in your TZ, series editing
+uses the series TZ. No Google sync, reminders delivery/outbox dispatch→PHASE8. PHASE7 not started.
+New stable dependency @js-temporal/polyfill0.5.1 (jsbi4.3.2); Next serverExternalPackages preserves supported
+CommonJS package loading, preventing Turbopack JSBI interop failure; actual browser functions verified.
+Evidence `docs/checks/phase6/`:91 unit/84 PG integration/27 browser,102 zero-violation axe,114 source PNG.

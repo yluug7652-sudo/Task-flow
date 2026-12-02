@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 const env = resolve(process.cwd(), "../../.env");
 if (existsSync(env)) process.loadEnvFile(env);
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["@js-temporal/polyfill", "jsbi"],
   poweredByHeader: false,
   reactStrictMode: true,
   async headers() {

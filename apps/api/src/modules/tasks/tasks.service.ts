@@ -353,6 +353,30 @@ export class TasksService {
     const action = "task." + op;
     if (op === "update") {
       const input = data as TaskEngineUpdate;
+      if (input.dueAt && row.recurrenceRuleId) {
+        const recurrence = await tx.recurrenceRule.findFirst({
+          where: { organizationId: org, id: row.recurrenceRuleId },
+          select: { untilAt: true },
+        });
+        if (
+          recurrence?.untilAt &&
+          recurrence.untilAt.getTime() < Date.parse(input.dueAt)
+        )
+          throw new BadRequestException(
+            "Окончание повторений не может быть раньше нового дедлайна серии",
+          );
+      }
+      // A source deadline change invalidates occurrence anchors. Keep this under
+      // the same project-first/source lock as calendar writes.
+      if (
+        input.dueAt !== undefined &&
+        (input.dueAt === null
+          ? row.dueAt !== null
+          : Date.parse(input.dueAt) !== row.dueAt?.getTime())
+      )
+        await tx.calendarException.deleteMany({
+          where: { organizationId: org, taskId: id },
+        });
       const { version: _version, ...fields } = input;
       void _version;
       changes = {

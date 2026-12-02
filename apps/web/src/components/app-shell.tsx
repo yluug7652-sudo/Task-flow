@@ -189,7 +189,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           <ArrowUpRight size={14} className="ml-auto" aria-hidden="true" />
         </Button>
         <p className="px-3 pt-2 text-xs text-subtle">
-          Версия 0.5 <span className="px-1">·</span> PHASE 5
+          Версия 0.6 <span className="px-1">·</span> PHASE 6
         </p>
       </div>
       <Dialog open={help} onOpenChange={setHelp}>
@@ -216,6 +216,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               "PHASE 3 — вход и управление сессиями",
               "PHASE 4 — задачи, подзадачи и обсуждения",
               "PHASE 5 — проекты, доступ и канбан",
+              "PHASE 6 — календарь, повторы и часовые пояса",
             ].map((text) => (
               <li className="flex items-center gap-3" key={text}>
                 <Check size={16} className="text-primary" aria-hidden="true" />
@@ -322,7 +323,7 @@ export function AppShell({ children }: React.PropsWithChildren) {
                   </kbd>
                   <span className="hidden h-5 w-px bg-border sm:block" />
                   <Badge tone="primary" className="hidden sm:inline-flex">
-                    PHASE 5
+                    PHASE 6
                   </Badge>
                   <BrandMark className="size-8 lg:hidden" />
                 </div>

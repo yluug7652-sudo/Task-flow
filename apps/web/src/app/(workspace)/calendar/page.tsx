@@ -1,5 +1,5 @@
-import { ModulePage } from "@/components/module-page";
+import { CalendarRoute } from "@/components/calendar-route";
 export const metadata = { title: "Календарь" };
 export default function Page() {
-  return <ModulePage href="/calendar" />;
+  return <CalendarRoute />;
 }

@@ -1,0 +1,6 @@
+apps/web/e2e/calendar.spec.ts 105ms
+apps/web/e2e/design-system.spec.ts 49ms (unchanged)
+apps/web/src/components/app-shell.tsx 32ms (unchanged)
+apps/api/src/modules/tasks/tasks.service.ts 50ms
+apps/api/test-integration/calendar.test.cjs 54ms
+Done in 396ms using pnpm v12.25.1

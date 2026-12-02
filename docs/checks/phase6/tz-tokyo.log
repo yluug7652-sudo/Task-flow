@@ -1,0 +1,294 @@
+$ pnpm build && node --test test/*.test.cjs
+$ tsc -p tsconfig.json
+TAP version 13
+# Subtest: calendar zones accept IANA zones and reject bad zones/fixed offsets
+ok 1 - calendar zones accept IANA zones and reject bad zones/fixed offsets
+  ---
+  duration_ms: 2.0076
+  type: 'test'
+  ...
+# Subtest: calendar recurrence contracts are strict and bounded
+ok 2 - calendar recurrence contracts are strict and bounded
+  ---
+  duration_ms: 3.41197
+  type: 'test'
+  ...
+# Subtest: event create rejects overposting, malformed UTC, invalid dates, lengths and ranges
+ok 3 - event create rejects overposting, malformed UTC, invalid dates, lengths and ranges
+  ---
+  duration_ms: 3.82619
+  type: 'test'
+  ...
+# Subtest: all-day events require local midnight; exclusive end may be 23 or 25 elapsed hours
+ok 4 - all-day events require local midnight; exclusive end may be 23 or 25 elapsed hours
+  ---
+  duration_ms: 5.71096
+  type: 'test'
+  ...
+# Subtest: updates/deletes require positive versions, explicit scope and original occurrence identity
+ok 5 - updates/deletes require positive versions, explicit scope and original occurrence identity
+  ---
+  duration_ms: 1.76235
+  type: 'test'
+  ...
+# Subtest: updates validate provided schedule but permit safe partial fields for merged backend validation
+ok 6 - updates validate provided schedule but permit safe partial fields for merged backend validation
+  ---
+  duration_ms: 0.61959
+  type: 'test'
+  ...
+# Subtest: range schema is strict, positive, at most 62 days and bounded/coerced
+ok 7 - range schema is strict, positive, at most 62 days and bounded/coerced
+  ---
+  duration_ms: 1.70394
+  type: 'test'
+  ...
+# Subtest: New York DST gap shifts forward; overlap chooses earlier instant
+ok 8 - New York DST gap shifts forward; overlap chooses earlier instant
+  ---
+  duration_ms: 2.23256
+  type: 'test'
+  ...
+# Subtest: Berlin gap and overlap obey compatible policy independently of host timezone
+ok 9 - Berlin gap and overlap obey compatible policy independently of host timezone
+  ---
+  duration_ms: 0.88053
+  type: 'test'
+  ...
+# Subtest: Lord Howe half-hour DST and Apia full skipped day are resolved robustly
+ok 10 - Lord Howe half-hour DST and Apia full skipped day are resolved robustly
+  ---
+  duration_ms: 1.62558
+  type: 'test'
+  ...
+# Subtest: UTC/local conversion validates shape/date and supports quarter-hour offsets and seconds
+ok 11 - UTC/local conversion validates shape/date and supports quarter-hour offsets and seconds
+  ---
+  duration_ms: 1.63376
+  type: 'test'
+  ...
+# Subtest: daily recurrence preserves wall clock, seconds, milliseconds and actual duration across spring DST
+ok 12 - daily recurrence preserves wall clock, seconds, milliseconds and actual duration across spring DST
+  ---
+  duration_ms: 2.65939
+  type: 'test'
+  ...
+# Subtest: a gap affects only that recurrence, not the subsequent anchor wall time
+ok 13 - a gap affects only that recurrence, not the subsequent anchor wall time
+  ---
+  duration_ms: 0.98993
+  type: 'test'
+  ...
+# Subtest: daily recurrence across autumn overlap uses earlier occurrence and 25-hour spacing
+ok 14 - daily recurrence across autumn overlap uses earlier occurrence and 25-hour spacing
+  ---
+  duration_ms: 1.10331
+  type: 'test'
+  ...
+# Subtest: weekly multi-day interval uses ISO weeks, sorted unique output and counts DTSTART
+ok 15 - weekly multi-day interval uses ISO weeks, sorted unique output and counts DTSTART
+  ---
+  duration_ms: 1.16274
+  type: 'test'
+  ...
+# Subtest: weekly default weekday and daily intervals are based on the anchor, not query start
+ok 16 - weekly default weekday and daily intervals are based on the anchor, not query start
+  ---
+  duration_ms: 3.59158
+  type: 'test'
+  ...
+# Subtest: monthly 31st skips short months without clamping or count loss
+ok 17 - monthly 31st skips short months without clamping or count loss
+  ---
+  duration_ms: 2.10922
+  type: 'test'
+  ...
+# Subtest: monthly interval stays anchored across year boundary
+ok 18 - monthly interval stays anchored across year boundary
+  ---
+  duration_ms: 0.4901
+  type: 'test'
+  ...
+# Subtest: yearly Feb29 skips non-leap years, including century 2100
+ok 19 - yearly Feb29 skips non-leap years, including century 2100
+  ---
+  duration_ms: 1.72446
+  type: 'test'
+  ...
+# Subtest: count is global from anchor even when requested window starts later
+ok 20 - count is global from anchor even when requested window starts later
+  ---
+  duration_ms: 0.63755
+  type: 'test'
+  ...
+# Subtest: until is inclusive, earlier until excludes DTSTART, and window end remains exclusive
+ok 21 - until is inclusive, earlier until excludes DTSTART, and window end remains exclusive
+  ---
+  duration_ms: 1.1695
+  type: 'test'
+  ...
+# Subtest: nonrecurring items follow half-open overlap and zero-duration task deadlines
+ok 22 - nonrecurring items follow half-open overlap and zero-duration task deadlines
+  ---
+  duration_ms: 0.44356
+  type: 'test'
+  ...
+# Subtest: long events starting before the window are included by optimized recurrence seek
+ok 23 - long events starting before the window are included by optimized recurrence seek
+  ---
+  duration_ms: 0.8065
+  type: 'test'
+  ...
+# Subtest: uncounted ancient daily series seek rather than exceeding iteration limits
+ok 24 - uncounted ancient daily series seek rather than exceeding iteration limits
+  ---
+  duration_ms: 0.62817
+  type: 'test'
+  ...
+# Subtest: recurrence generation rejects unsafe input and output overflow instead of silently truncating
+ok 25 - recurrence generation rejects unsafe input and output overflow instead of silently truncating
+  ---
+  duration_ms: 1.87091
+  type: 'test'
+  ...
+# Subtest: canonical recurrence persistence sorts weekdays and rejects arbitrary RRULE/malformed JSON
+ok 26 - canonical recurrence persistence sorts weekdays and rejects arbitrary RRULE/malformed JSON
+  ---
+  duration_ms: 0.44623
+  type: 'test'
+  ...
+# Subtest: daily sequences in multiple IANA zones remain sorted, unique and exactly anchored
+ok 27 - daily sequences in multiple IANA zones remain sorted, unique and exactly anchored
+  ---
+  duration_ms: 54.04546
+  type: 'test'
+  ...
+# Subtest: optimized seeking agrees with generation from DTSTART for every supported frequency
+ok 28 - optimized seeking agrees with generation from DTSTART for every supported frequency
+  ---
+  duration_ms: 176.82967
+  type: 'test'
+  ...
+# Subtest: Apia skipped-day recurrence has no duplicate instants and keeps its wall-clock anchor
+ok 29 - Apia skipped-day recurrence has no duplicate instants and keeps its wall-clock anchor
+  ---
+  duration_ms: 0.9445
+  type: 'test'
+  ...
+# Subtest: pagination defaults and bounded limits
+ok 30 - pagination defaults and bounded limits
+  ---
+  duration_ms: 1.74198
+  type: 'test'
+  ...
+# Subtest: task writes forbid tenant/author injection and require nonempty versioned patches
+ok 31 - task writes forbid tenant/author injection and require nonempty versioned patches
+  ---
+  duration_ms: 1.40847
+  type: 'test'
+  ...
+# Subtest: calendar validates ordering, IANA zone and linked project
+ok 32 - calendar validates ordering, IANA zone and linked project
+  ---
+  duration_ms: 1.63242
+  type: 'test'
+  ...
+# Subtest: uploads are bounded and reject path traversal/executable types
+ok 33 - uploads are bounded and reject path traversal/executable types
+  ---
+  duration_ms: 0.5311
+  type: 'test'
+  ...
+# Subtest: invites normalize email and cannot grant owner role
+ok 34 - invites normalize email and cannot grant owner role
+  ---
+  duration_ms: 0.53026
+  type: 'test'
+  ...
+# Subtest: billing unavailable state is explicit and AI requires confirmation
+ok 35 - billing unavailable state is explicit and AI requires confirmation
+  ---
+  duration_ms: 0.67242
+  type: 'test'
+  ...
+# Subtest: realtime and error envelopes reject unrecognized fields and event types
+ok 36 - realtime and error envelopes reject unrecognized fields and event types
+  ---
+  duration_ms: 0.86738
+  type: 'test'
+  ...
+# Subtest: move command rejects direct position/tenant writes
+ok 37 - move command rejects direct position/tenant writes
+  ---
+  duration_ms: 0.31552
+  type: 'test'
+  ...
+# Subtest: recurrence has bounded interval/count and mutually exclusive termination
+ok 38 - recurrence has bounded interval/count and mutually exclusive termination
+  ---
+  duration_ms: 1.60714
+  type: 'test'
+  ...
+# Subtest: accepts a healthy database response
+ok 39 - accepts a healthy database response
+  ---
+  duration_ms: 1.23605
+  type: 'test'
+  ...
+# Subtest: rejects unavailable or malformed readiness
+ok 40 - rejects unavailable or malformed readiness
+  ---
+  duration_ms: 0.14917
+  type: 'test'
+  ...
+# Subtest: project contracts reject unknown tenant/owner scope and invalid fields
+ok 41 - project contracts reject unknown tenant/owner scope and invalid fields
+  ---
+  duration_ms: 3.20674
+  type: 'test'
+  ...
+# Subtest: board/membership/dependency contracts are versioned, strict and bounded
+ok 42 - board/membership/dependency contracts are versioned, strict and bounded
+  ---
+  duration_ms: 1.92028
+  type: 'test'
+  ...
+# Subtest: task create trims, bounds title and rejects scope/privileged fields
+ok 43 - task create trims, bounds title and rejects scope/privileged fields
+  ---
+  duration_ms: 3.06206
+  type: 'test'
+  ...
+# Subtest: task update requires positive revision and at least one allowed change
+ok 44 - task update requires positive revision and at least one allowed change
+  ---
+  duration_ms: 0.83673
+  type: 'test'
+  ...
+# Subtest: task filters enforce bounded pagination, allowlists and scalar input
+ok 45 - task filters enforce bounded pagination, allowlists and scalar input
+  ---
+  duration_ms: 0.85
+  type: 'test'
+  ...
+# Subtest: task engine date, status and priority are strict
+ok 46 - task engine date, status and priority are strict
+  ---
+  duration_ms: 0.58571
+  type: 'test'
+  ...
+# Subtest: child writes require parent revision and bounded content
+ok 47 - child writes require parent revision and bounded content
+  ---
+  duration_ms: 0.83995
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 397.12321

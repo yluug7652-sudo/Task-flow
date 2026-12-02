@@ -4,7 +4,7 @@ import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { apiPost, mailLink } from "./auth.setup";
-const root = "../../docs/checks/phase5",
+const root = "../../docs/checks/phase6",
   screens = root + "/screens";
 async function register(page: Page) {
   await page.context().clearCookies();
@@ -418,10 +418,20 @@ test("touch pointer drag persists through a real browser CDP touch sequence", as
         },
       ],
     });
+  // The board is optimistic: visible placement alone is not a persistence signal.
+  // Await the real mutation before navigation can abort the in-flight request.
+  const persisted = page.waitForResponse(
+    (response) =>
+      response.url().endsWith("/board/move") &&
+      response.request().method() === "PATCH",
+  );
   await session.send("Input.dispatchTouchEvent", {
     type: "touchEnd",
     touchPoints: [],
   });
+  const moveResponse = await persisted;
+  expect(moveResponse.ok()).toBe(true);
+  await moveResponse.finished();
   await session.detach();
   await writeFile(
     `${root}/touch-events.json`,
@@ -498,12 +508,21 @@ test("board filtering disables drag and column/member mutations use real persist
   await page
     .getByRole("textbox", { name: "Описание проекта", exact: true })
     .fill("Описание обновлено без фиктивных записей.");
+  const saved = page.waitForResponse(
+    (response) =>
+      /\/api\/organizations\/[^/]+\/projects\/[^/?]+$/.test(response.url()) &&
+      response.request().method() === "PATCH",
+  );
   await page
     .getByRole("button", { name: "Сохранить проект", exact: true })
     .click();
+  const saveResponse = await saved;
+  expect(saveResponse.ok()).toBe(true);
+  await saveResponse.finished();
+  // An edited textbox is local state, not proof of persistence.
   await expect(
-    page.getByRole("textbox", { name: "Описание проекта", exact: true }),
-  ).toHaveValue("Описание обновлено без фиктивных записей.");
+    page.getByRole("paragraph").filter({ hasText: /^Описание обновлено без фиктивных записей\.$/ }),
+  ).toBeVisible();
   await page.reload();
   await expect(page.locator("main")).toContainText(
     "Описание обновлено без фиктивных записей.",

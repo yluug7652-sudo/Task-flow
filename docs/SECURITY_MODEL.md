@@ -1,6 +1,6 @@
-# TASKFLOW security model — PHASE 5
+# TASKFLOW security model — PHASE 6
 
-## Реальность против плана — PHASE 5
+## Реальность против плана — PHASE 6
 Реально реализованы auth API/UI, verified principal, request-time route guard, own sessions,
 Argon2id, one-time hashed purpose/TTL tokens, CSRF, Redis rate limits, auth audit, scoped org context.
 Прежние FORCE RLS25 tables/composite FK/append-only tenant audit продолжают действовать.
@@ -282,3 +282,25 @@ Project listing batches role/counts + done groupBy, без N+1. Max2000 live tas
 Новые20 PG HTTP регрессий +48 исторических: tenant/role/IDOR, guest, suspension, private workspace,
 ACL every child, attach, cycles/races, status mapping, stale pagination, CSRF,120-per-user rate limit,
 RLS/transactional audit. Это regression evidence, не внешний pentest и не production certification.
+
+
+## Реализованный Calendar ACL и безопасность — PHASE6
+- Authenticated membership/active user/org verified by TenantDatabaseService transaction; no root tenant query.
+- Calendar feed intersects undeleted workspace visibility/membership and projectScope on every source.
+  Nonparticipant PRIVATE project absent404 even for organization OWNER. Task deadlines reuse project ACL.
+- Writes require non-GUEST writer. Project event/task needs CONTRIBUTOR/MANAGER, nonarchived project;
+  organization-shared workspace event creator or org OWNER/ADMIN. VIEWER only reads. Preference target is
+  session user only; overposted userId/orgId/ownerMemberId/unknown fields rejected, never used for authority.
+- CalendarException tenant composite FK to exactly one Event/Task, original timestamp unique per source,
+  positive range checks, FORCE RLS with transaction organization context. Indexes support source/range access.
+- Project FOR UPDATE first, then event/task FOR UPDATE, re-read ACL and version; concurrent/stale changes409.
+  Source and project revision, redacted AuditLog and OutboxEvent atomic; failure writes none. No dispatch yet.
+- Exception edit verifies original occurrence membership in bounded recurrence engine. Exclusions cannot
+  resurrect via unrelated metadata edit; moved-in/out independently scoped; source deletion/cancel hides all.
+- Strict Zod scope/timezone/UTC/rule bounds and merged final interval/all-day validation, no arbitrary RRULE.
+  Explicit62day/1000source/5000exception/20000expanded caps, paginated100(default)/200(max); no silent drop.
+- Same CSRF/exact Origin/rate limits/64KiB body policies as other domain controllers. React text, no HTML
+  recurrence eval, no client-owned ACL. SMTP/Google/provider secrets not needed or placed in browser.
+-16 real HTTP/PG integration scenarios cover ACL/IDOR/RLS/foreign FK/CSRF/version races/stale cursors/caps,
+  DST/all-day62day bounds/exception semantics. Browser touch/keyboard/rollback checked separately.
+- No full penetration test/physical-device/production least-privilege certification claim; PHASE13/14 remain.

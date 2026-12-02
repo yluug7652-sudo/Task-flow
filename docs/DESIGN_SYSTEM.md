@@ -188,3 +188,23 @@ topbar/sidebar at the pre-capture scroll offset; that was a capture artifact, no
 9 real project states ×1440/834/390 saved, axe WCAG2/2.1 AA scans; browser includes keyboard, mouse and
 real Chromium CDP touch pointer sequence + persisted reload. Full keyboard/screen-reader and cross-browser
 certification remain out of scope. Visual review recorded in docs/checks/phase5/visual-review.md.
+
+
+## PHASE6 Calendar extension / visual review
+Quiet Current tokens/Manrope unchanged. Workflow: heading/actions → organization/TZ/project/date parameters →
+period + Day/Week/Month/Agenda → real events/deadlines → occurrence/series editor. No invented busy-time blocks,
+counts or calendar appointments. Event violet, task deadline contextual blue, text also identifies kind.
+
+Desktop month seven-day grid; mobile month compact REAL counts navigate to the full selected day. Week horizontally
+scrolls in labelled focusable region; day hourly timeline and agenda remain full-width. Mobile parameters collapse
+behind real aria-expanded control to keep the calendar above fold. New entry form explicitly requires workspace.
+
+First visual review found mobile dialog width exceeded viewport and reserved drag column split Russian titles into
+fragments. Fixed responsive min(viewport,token width) dialog, overlaid44px handle and full-width title below time.
+Second pass replaced mostly-offscreen mobile month with compact count cells and moved parameter forms into disclosure.
+Dialogs retain focus trap and dirty-close confirmation; form TZ accepts validated IANA only (invalid typing cannot
+crash render). DnD mouse/touch pointer capture and keyboard Space/Enter, arrows day/hour, Enter commit/Escape cancel;
+live announcements and focus after actual refetch/rollback. Precise time form remains alternative.
+
+24 calendar PNG=8 states×1440/834/390; axe screenshots+interaction paths checked in Chromium. Full-page fixed bottom
+nav/viewport-height sidebar capture artifacts same as earlier phases; not a production positioning fault.

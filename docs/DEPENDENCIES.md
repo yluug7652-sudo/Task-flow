@@ -1,4 +1,4 @@
-# TASKFLOW dependency inventory — PHASE 5
+# TASKFLOW dependency inventory — PHASE 6
 
 Exact direct versions from package manifests; lockfile records transitive packages.
 
@@ -79,6 +79,7 @@ Exact direct versions from package manifests; lockfile records transitive packag
 
 | Package | Version | Kind |
 |---|---|---|
+| `@js-temporal/polyfill` | `0.5.1` | dependencies |
 | `zod` | `4.6.7` | dependencies |
 | `@taskflow/config` | `workspace:*` | devDependencies |
 

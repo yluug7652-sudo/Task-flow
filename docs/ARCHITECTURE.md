@@ -38,7 +38,7 @@ Next Server Components делают серверные вызовы API с бе�
 | WorkspacesModule | Workspace, WorkspaceMember; scoped permissions, PHASE 7 |
 | ProjectsModule | Project, ProjectMember, ProjectColumn; доски и сортировка, PHASE 5 |
 | TasksModule | Task, Subtask, TaskComment, TaskAttachment, Tag, TaskTag, TaskDependency; PHASE 4 |
-| CalendarModule | CalendarEvent, RecurrenceRule; TZ/recurrence/reminders, PHASE 6 |
+| CalendarModule | CalendarEvent, RecurrenceRule, CalendarException; TZ/recurrence PHASE6, reminder delivery PHASE8 |
 | GoalsModule | Goal, GoalProject; вложенные цели, числовой прогресс, связь с проектами продукта |
 | NotificationsModule | Notification, email preferences; PHASE 8 |
 | AnalyticsModule | Tenant-scoped aggregate queries, read models; PHASE 10 |
@@ -56,7 +56,7 @@ Next Server Components делают серверные вызовы API с бе�
 к чужим repositories. Shared содержит DTO/schemas/types, но не Nest/Prisma, секреты и бизнес-сервисы.
 Config содержит build/lint defaults. При реализации каждый модуль импортирует DatabaseModule явно.
 
-## Модель данных: 31 модель
+## Модель данных: исторический baseline31; сейчас33 модели
 Все PK — UUID; timestamps — timestamptz(3), UTC; пользовательский TZ хранится отдельно.
 FK физические, onUpdate Restrict; tenant-данные не каскадно удаляются вслед за организациями.
 
@@ -137,7 +137,7 @@ AiProvider/BillingAdapter — typed interfaces без реализации и ф
 - ADR-006: optimistic versions + durable outbox; at-least-once consumers идемпотентны.
 - ADR-007: minimal provider interfaces; интеграции считаются недоступными без реальной настройки.
 
-Исторический архитектурный этап завершён; актуальный статус — docs/DEVELOPMENT_STATUS.md (PHASE5).
+Исторический архитектурный этап завершён; актуальный статус — docs/DEVELOPMENT_STATUS.md (PHASE6).
 
 
 ## PHASE4 Task Engine implementation
@@ -163,7 +163,28 @@ columns20 and aggregate live-task cap2000. No all-user task load or unbounded de
 Explicit minimal workspace list/create is prerequisite only; full organization lifecycle/invites→PHASE7.
 Project dependency graph within one project only. Attach from standalone is explicit scope/privacy change.
 No cache of sensitive ACL-scoped content yet; no fake shared room. PHASE8 adds authenticated realtime/
-outbox dispatch; no PHASE6 calendar/recurrence implementation is included.
+outbox dispatch; calendar/recurrence added in PHASE6 below.
 Frontend route SSR authenticates cookie, passes real board/project role; Next BFF forwards only allowlisted
 auth/tasks/context/projects/workspaces with streaming64KiB body cap. Client shared Zod prevalidates project
 mutations; server repeats validation and all authorization. Full task deep link reuses engine UI.
+
+
+## PHASE6 implementation / ADR-009 virtual recurring calendar
+CalendarModule owns events, task deadline projections, own UserSettings TZ and tenant exceptions. CalendarEvent
+already existed; migration20261202223000_calendar adds CalendarException + Task.calendarTimeZone;6 migrations,
+33 models. Tenant FK/RLS/checks remain authoritative SQL; no db push/reset. Shared Temporal0.5.1 engine is pure
+bounded wall-clock recurrence with canonical strict JSON rules, no Nest/Prisma or secrets in client.
+
+Virtual instances retain source UUID plus original UTC anchor; exceptions refer to event/task via composite
+org FK, exactly one source. No generated task clones or completion scheduler. Series status vs per-occurrence
+status explicit. UTC timestamptz storage, IANA zone on source, saved user display TZ; DST compatible gaps/overlaps.
+Timed duration absolute; all-day normalization retains local-day count, chunked expansion avoids invalid internal
+>62day windows. Actual schedule changes delete incompatible overrides; same rule/TZ reused without orphan growth.
+
+Domain source/project row locks serialize calendar/task/kanban mutations and content-free audit+outbox.
+Feed uses scoped queries then batched relevant project roles/exceptions (no per-source DB N+1), explicit candidate
+caps and occurrence keysets. This bounded in-request expansion is not unbounded whole-user loading or a background
+scheduler. No sensitive feed cache or realtime subscription. Native API service + Next BFF allowed calendar route;
+Next serverExternalPackages for Temporal/jsbi prevents Turbopack CommonJS/ESM BigInt interop failure.
+UI Day/Week/Month/Agenda shares Quiet Current primitives, accessible pointer/keyboard movement and optimistic
+rollback. Native month mobile counts open full day; viewer TZ distinct from series form TZ. All next modules gated.

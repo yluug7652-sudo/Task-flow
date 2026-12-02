@@ -177,6 +177,7 @@ model UserSettings {
 }
 
 model Organization {
+  calendarExceptionRows      CalendarException[]
   id                         String                   @id @default(uuid()) @db.Uuid
   name                       String                   @db.VarChar(100)
   slug                       String                   @unique @db.VarChar(100)
@@ -365,38 +366,40 @@ model ProjectColumn {
 }
 
 model Task {
-  id                 String              @id @default(uuid()) @db.Uuid
-  organizationId     String              @db.Uuid
-  projectId          String?              @db.Uuid
-  columnId           String?             @db.Uuid
-  createdById        String              @db.Uuid
-  assigneeId         String?             @db.Uuid
-  recurrenceRuleId   String?             @db.Uuid
-  title              String              @db.VarChar(300)
-  description        String?
-  status             TaskStatus          @default(TODO)
-  priority           TaskPriority        @default(NONE)
-  dueAt              DateTime?           @db.Timestamptz(3)
-  completedAt        DateTime?           @db.Timestamptz(3)
-  position           Decimal             @default(0) @db.Decimal(20, 8)
-  version            Int                 @default(1)
-  createdAt          DateTime            @default(now()) @db.Timestamptz(3)
-  updatedAt          DateTime            @updatedAt @db.Timestamptz(3)
-  deletedAt          DateTime?           @db.Timestamptz(3)
-  organization       Organization        @relation("Task_organization", fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
-  project            Project?             @relation("Task_project", fields: [organizationId, projectId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
-  column             ProjectColumn?      @relation("Task_column", fields: [organizationId, projectId, columnId], references: [organizationId, projectId, id], onDelete: Restrict, onUpdate: Restrict)
-  createdBy          OrganizationMember  @relation("Task_createdBy", fields: [organizationId, createdById], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
-  assignee           OrganizationMember? @relation("Task_assignee", fields: [organizationId, assigneeId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
-  recurrenceRule     RecurrenceRule?     @relation("Task_recurrenceRule", fields: [organizationId, recurrenceRuleId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
-  subtaskRows        Subtask[]           @relation("Subtask_task")
-  taskCommentRows    TaskComment[]       @relation("TaskComment_task")
-  taskAttachmentRows TaskAttachment[]    @relation("TaskAttachment_task")
-  notificationRows   Notification[]      @relation("Notification_task")
-  taskTagRows        TaskTag[]           @relation("TaskTag_task")
-  dependencies       TaskDependency[]    @relation("TaskDependency_task")
-  dependents         TaskDependency[]    @relation("TaskDependency_dependsOn")
-  calendarEventRows  CalendarEvent[]     @relation("CalendarEvent_task")
+  calendarExceptionRows CalendarException[]
+  calendarTimeZone      String              @default("UTC") @db.VarChar(100)
+  id                    String              @id @default(uuid()) @db.Uuid
+  organizationId        String              @db.Uuid
+  projectId             String?             @db.Uuid
+  columnId              String?             @db.Uuid
+  createdById           String              @db.Uuid
+  assigneeId            String?             @db.Uuid
+  recurrenceRuleId      String?             @db.Uuid
+  title                 String              @db.VarChar(300)
+  description           String?
+  status                TaskStatus          @default(TODO)
+  priority              TaskPriority        @default(NONE)
+  dueAt                 DateTime?           @db.Timestamptz(3)
+  completedAt           DateTime?           @db.Timestamptz(3)
+  position              Decimal             @default(0) @db.Decimal(20, 8)
+  version               Int                 @default(1)
+  createdAt             DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt             DateTime            @updatedAt @db.Timestamptz(3)
+  deletedAt             DateTime?           @db.Timestamptz(3)
+  organization          Organization        @relation("Task_organization", fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  project               Project?            @relation("Task_project", fields: [organizationId, projectId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
+  column                ProjectColumn?      @relation("Task_column", fields: [organizationId, projectId, columnId], references: [organizationId, projectId, id], onDelete: Restrict, onUpdate: Restrict)
+  createdBy             OrganizationMember  @relation("Task_createdBy", fields: [organizationId, createdById], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
+  assignee              OrganizationMember? @relation("Task_assignee", fields: [organizationId, assigneeId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
+  recurrenceRule        RecurrenceRule?     @relation("Task_recurrenceRule", fields: [organizationId, recurrenceRuleId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
+  subtaskRows           Subtask[]           @relation("Subtask_task")
+  taskCommentRows       TaskComment[]       @relation("TaskComment_task")
+  taskAttachmentRows    TaskAttachment[]    @relation("TaskAttachment_task")
+  notificationRows      Notification[]      @relation("Notification_task")
+  taskTagRows           TaskTag[]           @relation("TaskTag_task")
+  dependencies          TaskDependency[]    @relation("TaskDependency_task")
+  dependents            TaskDependency[]    @relation("TaskDependency_dependsOn")
+  calendarEventRows     CalendarEvent[]     @relation("CalendarEvent_task")
 
   @@unique([organizationId, id])
   @@unique([organizationId, projectId, id])
@@ -470,14 +473,14 @@ model TaskAttachment {
 model Tag {
   id             String       @id @default(uuid()) @db.Uuid
   organizationId String       @db.Uuid
-  projectId      String?       @db.Uuid
+  projectId      String?      @db.Uuid
   name           String       @db.VarChar(60)
   color          String       @db.Char(7)
   createdAt      DateTime     @default(now()) @db.Timestamptz(3)
   updatedAt      DateTime     @updatedAt @db.Timestamptz(3)
   deletedAt      DateTime?    @db.Timestamptz(3)
   organization   Organization @relation("Tag_organization", fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
-  project        Project?      @relation("Tag_project", fields: [organizationId, projectId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
+  project        Project?     @relation("Tag_project", fields: [organizationId, projectId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
   taskTagRows    TaskTag[]    @relation("TaskTag_tag")
 
   @@unique([organizationId, id])
@@ -488,7 +491,7 @@ model Tag {
 model TaskTag {
   id             String       @id @default(uuid()) @db.Uuid
   organizationId String       @db.Uuid
-  projectId      String?       @db.Uuid
+  projectId      String?      @db.Uuid
   taskId         String       @db.Uuid
   tagId          String       @db.Uuid
   createdAt      DateTime     @default(now()) @db.Timestamptz(3)
@@ -537,29 +540,30 @@ model RecurrenceRule {
 }
 
 model CalendarEvent {
-  id               String             @id @default(uuid()) @db.Uuid
-  organizationId   String             @db.Uuid
-  workspaceId      String             @db.Uuid
-  projectId        String?            @db.Uuid
-  taskId           String?            @db.Uuid
-  ownerMemberId    String             @db.Uuid
-  recurrenceRuleId String?            @db.Uuid
-  title            String             @db.VarChar(300)
-  description      String?
-  startsAt         DateTime           @db.Timestamptz(3)
-  endsAt           DateTime           @db.Timestamptz(3)
-  timeZone         String             @db.VarChar(100)
-  allDay           Boolean            @default(false)
-  version          Int                @default(1)
-  createdAt        DateTime           @default(now()) @db.Timestamptz(3)
-  updatedAt        DateTime           @updatedAt @db.Timestamptz(3)
-  deletedAt        DateTime?          @db.Timestamptz(3)
-  organization     Organization       @relation("CalendarEvent_organization", fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
-  workspace        Workspace          @relation("CalendarEvent_workspace", fields: [organizationId, workspaceId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
-  project          Project?           @relation("CalendarEvent_project", fields: [organizationId, workspaceId, projectId], references: [organizationId, workspaceId, id], onDelete: Restrict, onUpdate: Restrict)
-  task             Task?              @relation("CalendarEvent_task", fields: [organizationId, projectId, taskId], references: [organizationId, projectId, id], onDelete: Restrict, onUpdate: Restrict)
-  owner            OrganizationMember @relation("CalendarEvent_owner", fields: [organizationId, ownerMemberId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
-  recurrenceRule   RecurrenceRule?    @relation("CalendarEvent_recurrenceRule", fields: [organizationId, recurrenceRuleId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
+  calendarExceptionRows CalendarException[]
+  id                    String              @id @default(uuid()) @db.Uuid
+  organizationId        String              @db.Uuid
+  workspaceId           String              @db.Uuid
+  projectId             String?             @db.Uuid
+  taskId                String?             @db.Uuid
+  ownerMemberId         String              @db.Uuid
+  recurrenceRuleId      String?             @db.Uuid
+  title                 String              @db.VarChar(300)
+  description           String?
+  startsAt              DateTime            @db.Timestamptz(3)
+  endsAt                DateTime            @db.Timestamptz(3)
+  timeZone              String              @db.VarChar(100)
+  allDay                Boolean             @default(false)
+  version               Int                 @default(1)
+  createdAt             DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt             DateTime            @updatedAt @db.Timestamptz(3)
+  deletedAt             DateTime?           @db.Timestamptz(3)
+  organization          Organization        @relation("CalendarEvent_organization", fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  workspace             Workspace           @relation("CalendarEvent_workspace", fields: [organizationId, workspaceId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
+  project               Project?            @relation("CalendarEvent_project", fields: [organizationId, workspaceId, projectId], references: [organizationId, workspaceId, id], onDelete: Restrict, onUpdate: Restrict)
+  task                  Task?               @relation("CalendarEvent_task", fields: [organizationId, projectId, taskId], references: [organizationId, projectId, id], onDelete: Restrict, onUpdate: Restrict)
+  owner                 OrganizationMember  @relation("CalendarEvent_owner", fields: [organizationId, ownerMemberId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
+  recurrenceRule        RecurrenceRule?     @relation("CalendarEvent_recurrenceRule", fields: [organizationId, recurrenceRuleId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
 
   @@unique([organizationId, id])
   @@index([organizationId, workspaceId, deletedAt, startsAt, id])
@@ -746,7 +750,6 @@ model OutboxEvent {
   @@index([organizationId, publishedAt, availableAt, id])
 }
 
-
 model AuthAudit {
   id        String   @id @default(uuid()) @db.Uuid
   userId    String?  @db.Uuid
@@ -756,4 +759,28 @@ model AuthAudit {
   user      User?    @relation(fields: [userId], references: [id], onDelete: Restrict)
 
   @@index([userId, createdAt])
+}
+
+model CalendarException {
+  id              String         @id @default(uuid()) @db.Uuid
+  organizationId  String         @db.Uuid
+  eventId         String?        @db.Uuid
+  taskId          String?        @db.Uuid
+  originalStartAt DateTime       @db.Timestamptz(3)
+  canceled        Boolean        @default(false)
+  startsAt        DateTime       @db.Timestamptz(3)
+  endsAt          DateTime       @db.Timestamptz(3)
+  title           String?        @db.VarChar(300)
+  description     String?
+  allDay          Boolean?
+  status          TaskStatus?
+  createdAt       DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime       @updatedAt @db.Timestamptz(3)
+  organization    Organization   @relation(fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  event           CalendarEvent? @relation(fields: [organizationId, eventId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
+  task            Task?          @relation(fields: [organizationId, taskId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@unique([organizationId, eventId, originalStartAt], map: "CalendarException_org_event_original_key")
+  @@unique([organizationId, taskId, originalStartAt], map: "CalendarException_org_task_original_key")
+  @@index([organizationId, startsAt, endsAt], map: "CalendarException_org_range_idx")
 }
