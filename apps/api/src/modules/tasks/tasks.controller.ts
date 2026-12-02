@@ -92,7 +92,7 @@ export class TasksController {
             );
           if (!id) throw new NotFoundException("Маршрут не найден");
           if (!kind && method === "GET")
-            return this.tasks.detail(tx, organizationId, id);
+            return this.tasks.detail(tx, organizationId, id, m);
           if (!kind && method === "PATCH") {
             const data = parse(taskEngineUpdateSchema, req.body);
             return this.tasks.mutate(
@@ -129,6 +129,7 @@ export class TasksController {
               id,
               kind as "subtasks" | "comments",
               parse(taskEngineChildQuerySchema, req.query),
+              m,
             );
           if (kind && ["subtasks", "comments", "tags"].includes(kind)) {
             const op =
@@ -182,18 +183,16 @@ export class TasksController {
         429: "RATE_LIMITED",
       };
       if (status === 429) res.setHeader("Retry-After", "60");
-      return res
-        .status(status)
-        .json({
-          error: {
-            code: codes[status] ?? "INTERNAL_ERROR",
-            requestId,
-            message:
-              e instanceof HttpException
-                ? e.message
-                : "Сервис задач временно недоступен",
-          },
-        });
+      return res.status(status).json({
+        error: {
+          code: codes[status] ?? "INTERNAL_ERROR",
+          requestId,
+          message:
+            e instanceof HttpException
+              ? e.message
+              : "Сервис задач временно недоступен",
+        },
+      });
     }
   }
 }

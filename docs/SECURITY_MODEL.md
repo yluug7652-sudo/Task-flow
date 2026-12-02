@@ -1,12 +1,13 @@
-# TASKFLOW security model — PHASE 4
+# TASKFLOW security model — PHASE 5
 
-## Реальность против плана — PHASE 4
+## Реальность против плана — PHASE 5
 Реально реализованы auth API/UI, verified principal, request-time route guard, own sessions,
 Argon2id, one-time hashed purpose/TTL tokens, CSRF, Redis rate limits, auth audit, scoped org context.
 Прежние FORCE RLS25 tables/composite FK/append-only tenant audit продолжают действовать.
 AuthAudit — новая глобальная append-only таблица: login failures могут возникнуть без tenant.
 Ни один auth audit API не exposed. Файловая почта реально проверена, SMTP только adapter, без live provider.
-Не реализованы: бизнес CRUD/private-resource ACL, upload scan, OAuth, billing, AI, queues/WS,
+Также реализованы Task Engine, Projects/Board CRUD и private-resource ACL (нормативная PHASE5 матрица ниже).
+Не реализованы: upload scan, OAuth, billing, AI, queues/WS,
 production secret manager/least-privilege grants/deploy. Полный аудит остаётся PHASE13.
 
 ## Реализованные механизмы auth
@@ -32,7 +33,7 @@ production secret manager/least-privilege grants/deploy. Полный аудит
   и session-bound token на ВСЕХ POST, включая anonymous login/reset/register.
   CORS exact WEB_ORIGIN + credentials, no trust proxy/X-Forwarded-For.
   Browser использует same-origin Next BFF; он пересылает только cookie/origin/content-type/csrf.
-  Только auth/context paths, никаких arbitrary upstreams. Private layout+Next proxy проверяют auth,
+  Allowlist auth/context/tasks/projects/workspaces, никаких arbitrary upstreams. Private layout+Next proxy проверяют auth,
   endpoint authorization остаётся в Nest, не в frontend.
 - Redis fixed-window atomic Lua counters, hashed IP/email keys, TTL; fail closed503, 429 Retry-After.
   Login5/min/IP +10/15min/email и bounded progressive delay100..900ms;
@@ -90,22 +91,14 @@ SystemRole.ADMIN — отдельный operations principal: admin endpoints gu
 не автоматический пользователь всех организаций и не RLS bypass. Break-glass только отдельная
 privileged операция с коротким сроком, approval/audit, не публичный query flag.
 
-| Scoped действие | Workspace ADMIN | Workspace MEMBER | Workspace VIEWER | Project MANAGER | Project CONTRIBUTOR | Project VIEWER |
-|---|---|---|---|---|---|---|
-| Workspace settings/membership | да | нет | нет | нет | нет | нет |
-| Create project | да | да | нет | нет | нет | нет |
-| Read project | все в workspace | visibility/explicit membership | visibility/explicit membership | да | да | да |
-| Project settings/membership/columns | да | если project manager | нет | да | нет | нет |
-| Task write/move/attachment | да | effective project role | нет | да | да | нет |
-| Read/comment | да | effective project role | read only | да | да | read only |
-| Remove another user's comment | scoped admin | нет | нет | да | нет | нет |
-
-Workspace-level VIEWER и org GUEST ограничивают права сверху. Сначала org eligibility, затем workspace
-access, затем project permission — не простое сложение ролей. ORG visibility доступна ACTIVE non-guest
-members; для записи требуется explicit workspace membership. На ORGANIZATION project workspace MEMBER
-наследует CONTRIBUTOR, VIEWER — VIEWER; PRIVATE project требует ProjectMember либо Workspace ADMIN.
-Guest всегда read-only, даже при ошибочно повышенной локальной роли. Author может редактировать
-свой комментарий, только пока сохраняется project write access. Notification — только recipient.
+### Действующий scoped доступ PHASE5 (workspace lifecycle — план PHASE7)
+Доступ к workspace определяется visibility либо явным WorkspaceMember. Сохранённая workspace role
+не даёт неявного project write/private bypass и не заменяет явный ProjectMember.
+ORGANIZATION project nonmember — только VIEWER. PRIVATE project — явный ProjectMember.
+GUEST всегда read-only независимо от project role. Точная актуальная матрица находится в секции PHASE5.
+Авторство продолжает ограничивать изменение/удаление комментария: собственный автор либо org OWNER/ADMIN,
+и только при сохранённом project write access. Project MANAGER сам по себе не может менять чужой комментарий.
+Notification recipient rules и полное workspace membership management остаются design contract до соответствующих фаз.
 
 Last OWNER нельзя удалить/понизить/приостановить; ownership transfer — отдельная transaction с
 organization FOR UPDATE/advisory lock, проверкой current owner и audit. Database сейчас гарантирует
@@ -218,8 +211,8 @@ Auth tests isolate Redis in unique config-controlled namespaces (TTL cleanup), s
 ## Реально реализованная Task Engine policy — PHASE4
 
 Scope — shared standalone tasks организации, не приватный личный список. `projectId=null`
-поддерживается новой миграцией без скрытого Project/Workspace bootstrap и без начала PHASE5.
-Org OWNER не получает private project bypass: все проектные записи исключены из этого API.
+поддерживается миграцией PHASE4 без скрытого Project/Workspace bootstrap.
+Org OWNER не получает private project bypass: detail/child routes проверяют PHASE5 scoped project ACL.
 Task/Tag.projectId и TaskTag.projectId стали nullable; ДОПОЛНИТЕЛЬНЫЕ обязательные
 FK (organizationId,taskId)/(organizationId,tagId) сохраняют tenant barrier даже при NULL projectId.
 Прежние project composite FK остаются; case-insensitive partial UNIQUE защищает standalone tag names.
@@ -233,7 +226,7 @@ FK (organizationId,taskId)/(organizationId,tagId) сохраняют tenant barr
 | Менять/удалять комментарий | да, включая модерацию | только автор | нет |
 
 Роль и actorMemberId берутся из TenantDatabaseService, а не payload. SystemRole.ADMIN
-не bypass. Каждый parent lookup включает orgId + projectId:null + deletedAt:null;
+не bypass. Каждый parent lookup включает orgId + deletedAt:null; связанный project дополнительно проверяется по PHASE5 ACL;
 каждый child lookup дополнительно taskId. Нет membership403, чужой resource в своей org404.
 Suspended membership/deleted user/org блокируются существующим tenant gate.
 GUEST UI не показывает write controls, но сервер независимо отклоняет все write methods.
@@ -253,6 +246,39 @@ TaskTag detach физически удаляет только связь, это
 PG integration проверяет real HTTP RBAC/IDOR/concurrent writes/private-project exclusion/child scope/
 soft delete/cursor tampering/tenant FK/audit-outbox/Unicode body caps. Browser проверяет plain-text
 XSS, optimistic rollback, unsaved metadata preservation, keyboard/axe. Это не penetration test.
-Нет object storage/AV, recurrence worker, dependency graph engine, realtime или полного проектного ACL;
+Нет object storage/AV, recurrence worker и realtime; graph engine и project ACL добавлены в PHASE5;
 до их фаз соответствующие API не exposed. HSTS/TLS/non-owner DB grants/backup/retention и
 production edge limiter остаются обязательными deployment prerequisites.
+
+## Нормативная реализованная project ACL — PHASE5
+Эта секция уточняет более раннюю архитектурную матрицу; ни workspace ADMIN, ни org OWNER/ADMIN
+не обходят приватный project. Сначала ACTIVE organization membership+undeleted user/org (tenant tx,
+FORCE RLS), затем живое workspace (ORGANIZATION либо явный WorkspaceMember), затем project visibility:
+PRIVATE → явный ProjectMember; ORGANIZATION → read, nonmember effective VIEWER.
+GUEST всегда VIEWER, даже при старом сохранённом MANAGER/CONTRIBUTOR.
+
+| Действие | MANAGER | CONTRIBUTOR | VIEWER / GUEST |
+|---|---|---|---|
+| Project/board/tasks/children/deps/activity read | да | да | да, только доступный scope |
+| Task CRUD, tags/comments/subtasks, drag, dependencies | да | да | нет |
+| Metadata/access, columns, members, archive/delete | да | нет | нет |
+| Archived task/board/dependency write | нет | нет | нет |
+| Manager unarchive/settings | да | нет | нет |
+
+Project/member IDs и роль из URL/клиента не авторитетны. Все старые прямые task detail/child
+routes заново проверяют project ACL; скрытая из списка project task не является обходом.
+Frontend SSR также получает реальную роль (не доверяет `?role=`). После удаления project ответы404,
+даже если child UUID известен. Stale/foreign resource IDs не раскрывают содержимое.
+Запись: project lock FIRST → task lock → повторная проверка aggregate/task version. Attach
+берёт writable target project lock + standalone task lock, проверяет автора/admin и taskVersion;
+дети/теги/комментарии сохраняются, UI явно предупреждает об изменении доступа.
+Мягкое удаление задачи удаляет её dependency edges в той же tx. Same-project graph mutation
+serializes on project lock; recursive UNION scoped по org/project запрещает self/long/concurrent cycle.
+Every board/task change increments project revision; same-version concurrent reorder даёт один200/один409.
+Последний эффективный ACTIVE non-GUEST manager не удаляется/не понижается; stale guest не блокирует cleanup.
+Audit/outbox атомарны, без title/body/email payload; activity не имитируется. Dispatcher ещё не запущен.
+DB indexes покрывают live board/order, live project list, resource activity и dependency graph.
+Project listing batches role/counts + done groupBy, без N+1. Max2000 live tasks ограничивает reorder work.
+Новые20 PG HTTP регрессий +48 исторических: tenant/role/IDOR, guest, suspension, private workspace,
+ACL every child, attach, cycles/races, status mapping, stale pagination, CSRF,120-per-user rate limit,
+RLS/transactional audit. Это regression evidence, не внешний pentest и не production certification.

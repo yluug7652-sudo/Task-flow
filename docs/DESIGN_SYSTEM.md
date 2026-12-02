@@ -172,3 +172,19 @@ Drawer screenshots use viewport capture: full-page screenshot at scrolled body o
 and even exposes normally offscreen skip link. Geometry is fixed top0 in the actual viewport.
 Error/loading captures are deterministic TEST-only network failure/delay interception; production
 does not mock API. Task rows shown in screenshots were created through real UI and persisted in PG.
+
+## PHASE5 Projects / Kanban extension and visual review
+Same Quiet Current CSS variables/tokens, no new design library or duplicated raw colors.
+Real project rows/progress, project summary, tab-like section navigation, board columns/cards,
+membership roles, settings/column controls, content-free actual activity and task/dependency sheet.
+Native progress named for screen readers. Responsive filter grids prevent compressed mobile/tablet search;
+board scrolls horizontally inside labelled keyboard-focusable region, not the document.
+Pointer capture unifies mouse/touch; dedicated44px drag handle has touch-action:none. Keyboard:
+Space/Enter pickup, arrows column/place, Enter commit, Escape cancel; live region announces placement.
+Focus restored after persistence/rollback; sheet/dialog trap/focus behavior inherited from Radix primitives.
+Filtered/partially loaded/nonmanual views disable drag with explicit text; card has precise move select.
+Screenshot capture resets window scroll before full-page output: otherwise Chromium places sticky/fixed
+topbar/sidebar at the pre-capture scroll offset; that was a capture artifact, not page layout.
+9 real project states ×1440/834/390 saved, axe WCAG2/2.1 AA scans; browser includes keyboard, mouse and
+real Chromium CDP touch pointer sequence + persisted reload. Full keyboard/screen-reader and cross-browser
+certification remain out of scope. Visual review recorded in docs/checks/phase5/visual-review.md.

@@ -108,7 +108,7 @@ export function ModulePage({ href = "/" }: { href?: string }) {
               : item.summary}
           </p>
         </div>
-        <Badge tone="primary">PHASE 4 · Задачи</Badge>
+        <Badge tone="primary">PHASE 5 · Проекты и канбан</Badge>
       </div>
       <section
         aria-labelledby="empty-title"

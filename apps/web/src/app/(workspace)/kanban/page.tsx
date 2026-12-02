@@ -1,5 +1,5 @@
-import { ModulePage } from "@/components/module-page";
+import { ProjectsRoute } from "@/components/projects-route";
 export const metadata = { title: "Канбан" };
-export default function Page() {
-  return <ModulePage href="/kanban" />;
+export default async function Page() {
+  return <ProjectsRoute boardPicker />;
 }

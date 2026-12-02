@@ -1,0 +1,33 @@
+apps/api/src/modules/projects/project-access.ts 876ms
+apps/api/src/modules/projects/projects.controller.ts 16ms
+apps/api/src/modules/projects/projects.module.ts 2ms
+apps/api/src/modules/projects/projects.service.ts 91ms
+apps/api/src/modules/tasks/tasks.controller.ts 10ms
+apps/api/src/modules/tasks/tasks.module.ts 1ms (unchanged)
+apps/api/src/modules/tasks/tasks.service.ts 38ms
+apps/api/test-integration/projects.test.cjs 81ms
+apps/web/e2e/auth.spec.ts 12ms (unchanged)
+apps/web/e2e/design-system.spec.ts 22ms (unchanged)
+apps/web/e2e/projects.spec.ts 26ms
+apps/web/e2e/tasks.spec.ts 19ms (unchanged)
+apps/web/playwright.config.ts 2ms (unchanged)
+apps/web/src/app/(workspace)/kanban/page.tsx 2ms
+apps/web/src/app/(workspace)/projects/[projectId]/page.tsx 3ms
+apps/web/src/app/(workspace)/projects/page.tsx 1ms
+apps/web/src/app/(workspace)/tasks/page.tsx 4ms
+apps/web/src/app/api/[...path]/route.ts 4ms
+apps/web/src/components/app-shell.tsx 18ms
+apps/web/src/components/kanban-board.test.tsx 9ms
+apps/web/src/components/kanban-board.tsx 13ms
+apps/web/src/components/module-page.tsx 7ms (unchanged)
+apps/web/src/components/project-hub.tsx 49ms
+apps/web/src/components/projects-route.tsx 3ms
+apps/web/src/components/projects-workspace.tsx 12ms
+apps/web/src/components/task-workspace.tsx 45ms
+apps/web/src/lib/navigation.ts 2ms (unchanged)
+apps/web/src/lib/project-client.ts 5ms
+packages/shared/src/index.ts 1ms (unchanged)
+packages/shared/src/projects-engine.ts 10ms
+packages/shared/src/task-engine.ts 5ms (unchanged)
+packages/shared/test/projects-contracts.test.cjs 3ms
+Done in 1.6s using pnpm v12.25.1

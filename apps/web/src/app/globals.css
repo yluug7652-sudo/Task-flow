@@ -380,3 +380,17 @@ svg {
 .task-detail-sheet { max-width: calc(var(--spacing) * 168); padding-bottom: calc(var(--spacing) * 10); }
 
 .task-search-input { padding-left: calc(var(--spacing) * 10); }
+
+
+/* PHASE5 board/progress use the same Quiet Current design token source. */
+.project-row,.kanban-card { box-shadow: inset 0 0 0 var(--stroke-width) var(--border); }
+.project-progress { display:block;width:100%;height:calc(var(--spacing) * 1.5);overflow:hidden;border:0;border-radius:var(--radius-full);appearance:none;background:var(--surface-hover); }
+.project-progress::-webkit-progress-bar {background:var(--surface-hover);border-radius:var(--radius-full);}
+.project-progress::-webkit-progress-value {background:var(--gradient-brand);border-radius:var(--radius-full);}
+.project-progress::-moz-progress-bar {background:var(--gradient-brand);border-radius:var(--radius-full);}
+.kanban-column { flex:1 0 calc(var(--spacing) * 66); max-width:calc(var(--spacing) * 88); }
+.kanban-stack {min-height:calc(var(--spacing) * 32);}
+.kanban-handle {touch-action:none;cursor:grab!important;}
+.kanban-handle[aria-pressed="true"] {cursor:grabbing!important;background:var(--primary-tint);color:var(--primary);}
+.kanban-drag-preview {max-width:calc(var(--spacing) * 64);transform:translate(var(--motion-distance),var(--motion-distance));overflow-wrap:anywhere;}
+.kanban-scroll {scrollbar-color:var(--control-edge) var(--sidebar);overscroll-behavior-x:contain;}

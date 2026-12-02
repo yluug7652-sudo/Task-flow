@@ -19,7 +19,7 @@ const routes = [
   "/admin",
   "/design-system",
 ];
-const screenshots = "../../docs/checks/phase4/screens";
+const screenshots = "../../docs/checks/phase5/screens";
 test("all routes answer, have real headings, no invented product records", async ({
   page,
 }) => {
@@ -28,8 +28,19 @@ test("all routes answer, have real headings, no invented product records", async
   for (const route of routes) {
     const response = await page.goto(route);
     expect(response?.status()).toBe(200);
-    await expect(page.locator("main h1")).toBeVisible();
-    if (!["/", "/tasks", "/design-system", "/settings"].includes(route))
+    await expect(
+      page.locator("main").getByRole("heading", { level: 1 }),
+    ).toBeVisible();
+    if (
+      ![
+        "/",
+        "/tasks",
+        "/projects",
+        "/kanban",
+        "/design-system",
+        "/settings",
+      ].includes(route)
+    )
       await expect(page.getByText(/Появится в фазе/)).toBeVisible();
   }
   expect(errors).toEqual([]);
@@ -45,7 +56,9 @@ for (const width of [1440, 834, 390]) {
     ]) {
       await page.goto(route!);
       await page.evaluate(() => document.fonts.ready);
-      await expect(page.locator("main h1")).toBeVisible();
+      await expect(
+        page.locator("main").getByRole("heading", { level: 1 }),
+      ).toBeVisible();
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
@@ -55,7 +68,7 @@ for (const width of [1440, 834, 390]) {
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
         .analyze();
       await fs.writeFile(
-        `../../docs/checks/phase4/axe-${name}-${width}.json`,
+        `../../docs/checks/phase5/axe-${name}-${width}.json`,
         JSON.stringify(a11y, null, 2),
       );
       expect(a11y.violations).toEqual([]);
@@ -85,7 +98,7 @@ for (const width of [1440, 834, 390]) {
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
         .analyze();
       await fs.writeFile(
-        `../../docs/checks/phase4/axe-${name}-${width}.json`,
+        `../../docs/checks/phase5/axe-${name}-${width}.json`,
         JSON.stringify(result, null, 2),
       );
       expect(result.violations).toEqual([]);
@@ -271,10 +284,12 @@ test("Проекты naming and fixed sidebar remain correct on a long page", as
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/projects");
-  await expect(page.locator("main h1")).toHaveText("Проекты");
+  await expect(
+    page.locator("main").getByRole("heading", { level: 1 }),
+  ).toHaveText("Проекты");
   await expect(page).toHaveTitle("Проекты · TASKFLOW");
   await expect(page.locator("main")).toContainText(
-    "Раздел «Проекты» появится в фазе 5.",
+    "Объединяйте задачи общей целью.",
   );
   const sidebar = page.getByRole("complementary");
   await expect(
@@ -326,17 +341,17 @@ test("Проекты naming and fixed sidebar remain correct on a long page", as
   await expect(
     sidebar.getByRole("button", { name: "О текущей версии" }),
   ).toBeInViewport();
-  await expect(sidebar.getByText("PHASE 4", { exact: false })).toBeVisible();
+  await expect(sidebar.getByText("PHASE 5", { exact: false })).toBeVisible();
   await sidebar.getByRole("button", { name: "О текущей версии" }).click();
   await expect(
-    page.getByText("PHASE 4 — задачи, подзадачи и обсуждения"),
+    page.getByText("PHASE 5 — проекты, доступ и канбан"),
   ).toBeVisible();
   await expect(
     page.getByText("Вход и безопасность появятся в фазе 3."),
   ).toHaveCount(0);
   await page.keyboard.press("Escape");
   await fs.writeFile(
-    "../../docs/checks/phase4/sidebar-geometry.json",
+    "../../docs/checks/phase5/sidebar-geometry.json",
     JSON.stringify({ before, after }, null, 2),
   );
   await page.screenshot({
@@ -359,7 +374,7 @@ test("account security screen is responsive and accessible", async ({
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
       .analyze();
     await writeFile(
-      "../../docs/checks/phase4/axe-settings-" + width + ".json",
+      "../../docs/checks/phase5/axe-settings-" + width + ".json",
       JSON.stringify(axe, null, 2),
     );
     expect(axe.violations).toEqual([]);
@@ -369,7 +384,7 @@ test("account security screen is responsive and accessible", async ({
       ),
     ).toBe(true);
     await page.screenshot({
-      path: "../../docs/checks/phase4/screens/settings-" + width + ".png",
+      path: "../../docs/checks/phase5/screens/settings-" + width + ".png",
       fullPage: true,
     });
   }

@@ -1,0 +1,12 @@
+$ pnpm --filter @taskflow/api db:generate
+$ prisma generate
+◇ injected env (15) from ../../.env
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (v7.10.1) to ./../../node_modules/.pnpm/@prisma+client@7.10.1_prisma@7.10.1_@types+node@22.20.7_@types+react-dom@19.3.0_@types+_a5713023828eafa5721e4aa7f237b18d/node_modules/@prisma/client in 242ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+

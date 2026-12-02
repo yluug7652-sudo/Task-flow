@@ -64,10 +64,18 @@ export function TaskWorkspace({
   organizations,
   initial,
   initialError,
+  initialDetail,
 }: {
   organizations: Membership[];
   initial: TaskEnginePage<TaskEngineItem>;
   initialError: string;
+  initialDetail?: {
+    task: TaskEngineItem;
+    subtasks: TaskEnginePage<TaskEngineSubtask>;
+    comments: TaskEnginePage<TaskEngineComment>;
+    role: string;
+    archived: boolean;
+  };
 }) {
   const [organizationId, setOrganizationId] = useState(
     organizations[0]?.organization.id ?? "",
@@ -75,7 +83,6 @@ export function TaskWorkspace({
   const member = organizations.find(
     (m) => m.organization.id === organizationId,
   );
-  const writable = !!member && member.role !== "GUEST";
   const [result, setResult] = useState(initial),
     [loading, setLoading] = useState(false),
     [error, setError] = useState(initialError);
@@ -90,19 +97,30 @@ export function TaskWorkspace({
     [sort, setSort] = useState("created-desc");
   const [applied, setApplied] = useState(""),
     [filtersOpen, setFiltersOpen] = useState(false);
-  const [selected, setSelected] = useState<string | null>(null),
-    [task, setTask] = useState<TaskEngineItem | null>(null);
+  const [selected, setSelected] = useState<string | null>(
+      initialDetail?.task.id ?? null,
+    ),
+    [task, setTask] = useState<TaskEngineItem | null>(
+      initialDetail?.task ?? null,
+    );
+  const writable =
+    !!member &&
+    member.role !== "GUEST" &&
+    (!task?.projectId ||
+      (initialDetail?.role !== "VIEWER" && !initialDetail?.archived));
   const [detailLoading, setDetailLoading] = useState(false),
     [detailError, setDetailError] = useState("");
-  const [subtasks, setSubtasks] =
-    useState<TaskEnginePage<TaskEngineSubtask>>(blankPage);
-  const [comments, setComments] =
-    useState<TaskEnginePage<TaskEngineComment>>(blankPage);
+  const [subtasks, setSubtasks] = useState<TaskEnginePage<TaskEngineSubtask>>(
+    initialDetail?.subtasks ?? blankPage,
+  );
+  const [comments, setComments] = useState<TaskEnginePage<TaskEngineComment>>(
+    initialDetail?.comments ?? blankPage,
+  );
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [dirty, setDirty] = useState(false),
     [discardPrompt, setDiscardPrompt] = useState(false);
   const detailRevision = useRef(0);
-  const childDisabled = busy || dirty;
+  const childDisabled = busy || dirty || !writable;
   function startEdit(value: {
     kind: "subtasks" | "comments";
     id: string;
@@ -843,6 +861,17 @@ export function TaskWorkspace({
           ) : (
             task && (
               <>
+                <p className="mb-4 break-all text-xs text-subtle">
+                  ID: {task.id} · Версия: {task.version}
+                </p>
+                {task.projectId && (
+                  <a
+                    href={`/projects/${task.projectId}?org=${organizationId}`}
+                    className="state mb-5 inline-flex min-h-11 items-center text-sm text-primary"
+                  >
+                    ← Доска проекта
+                  </a>
+                )}
                 <form
                   key={task.id + ":" + task.version}
                   onSubmit={save}

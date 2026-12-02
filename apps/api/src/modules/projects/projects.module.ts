@@ -1,5 +1,12 @@
-import { Module } from '@nestjs/common';
-
-// Architectural boundary only; endpoints are added in the approved implementation phase.
-@Module({})
+import { Module } from "@nestjs/common";
+import { DatabaseModule } from "../../database/database.module";
+import { AuthModule } from "../auth/auth.module";
+import { TasksModule } from "../tasks/tasks.module";
+import { ProjectsController } from "./projects.controller";
+import { ProjectsService } from "./projects.service";
+@Module({
+  imports: [DatabaseModule, AuthModule, TasksModule],
+  controllers: [ProjectsController],
+  providers: [ProjectsService],
+})
 export class ProjectsModule {}

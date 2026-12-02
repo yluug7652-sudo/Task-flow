@@ -1,5 +1,5 @@
-import { ModulePage } from "@/components/module-page";
+import { ProjectsRoute } from "@/components/projects-route";
 export const metadata = { title: "Проекты" };
-export default function Page() {
-  return <ModulePage href="/projects" />;
+export default async function Page() {
+  return <ProjectsRoute />;
 }

@@ -122,15 +122,25 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                     key={item.href}
                     href={item.href}
                     onClick={onNavigate}
-                    aria-current={pathname === item.href ? "page" : undefined}
+                    aria-current={
+                      pathname === item.href ||
+                      (item.href !== "/" &&
+                        pathname.startsWith(item.href + "/"))
+                        ? "page"
+                        : undefined
+                    }
                     className={cn(
                       "state relative flex min-h-11 items-center gap-3 rounded-sm px-3 text-sm",
-                      pathname === item.href
+                      pathname === item.href ||
+                        (item.href !== "/" &&
+                          pathname.startsWith(item.href + "/"))
                         ? "text-primary"
                         : "text-muted hover:bg-surface hover:text-foreground",
                     )}
                   >
-                    {pathname === item.href && (
+                    {(pathname === item.href ||
+                      (item.href !== "/" &&
+                        pathname.startsWith(item.href + "/"))) && (
                       <motion.span
                         layoutId={
                           onNavigate ? "mobile-active" : "desktop-active"
@@ -148,7 +158,9 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                       aria-hidden="true"
                     />
                     <span className="relative">{item.label}</span>
-                    {pathname === item.href && (
+                    {(pathname === item.href ||
+                      (item.href !== "/" &&
+                        pathname.startsWith(item.href + "/"))) && (
                       <span
                         aria-hidden="true"
                         className="absolute bottom-3 left-0 top-3 w-0.5 bg-primary"
@@ -177,7 +189,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           <ArrowUpRight size={14} className="ml-auto" aria-hidden="true" />
         </Button>
         <p className="px-3 pt-2 text-xs text-subtle">
-          Версия 0.4 <span className="px-1">·</span> PHASE 4
+          Версия 0.5 <span className="px-1">·</span> PHASE 5
         </p>
       </div>
       <Dialog open={help} onOpenChange={setHelp}>
@@ -203,6 +215,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               "PHASE 2 — интерфейс и компоненты",
               "PHASE 3 — вход и управление сессиями",
               "PHASE 4 — задачи, подзадачи и обсуждения",
+              "PHASE 5 — проекты, доступ и канбан",
             ].map((text) => (
               <li className="flex items-center gap-3" key={text}>
                 <Check size={16} className="text-primary" aria-hidden="true" />
@@ -212,7 +225,8 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           </ul>
           <p className="mt-5 text-sm text-muted">
             Регистрация, подтверждение почты и восстановление пароля работают.
-            Задачи сохраняются в базе. Проекты и канбан появятся в фазе 5.
+            Задачи, проекты и порядок доски сохраняются в базе. Совместная
+            работа в реальном времени появится в фазе 8.
           </p>
         </DialogContent>
       </Dialog>
@@ -234,7 +248,11 @@ export function AppShell({ children }: React.PropsWithChildren) {
     commandTrigger.current = document.activeElement as HTMLElement;
     setCommand(true);
   }, []);
-  const current = allNavigation.find((item) => item.href === pathname);
+  const current =
+    allNavigation.find((item) => item.href === pathname) ??
+    allNavigation.find(
+      (item) => item.href !== "/" && pathname.startsWith(item.href + "/"),
+    );
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -304,7 +322,7 @@ export function AppShell({ children }: React.PropsWithChildren) {
                   </kbd>
                   <span className="hidden h-5 w-px bg-border sm:block" />
                   <Badge tone="primary" className="hidden sm:inline-flex">
-                    PHASE 4
+                    PHASE 5
                   </Badge>
                   <BrandMark className="size-8 lg:hidden" />
                 </div>
@@ -331,10 +349,17 @@ export function AppShell({ children }: React.PropsWithChildren) {
                   prefetch={false}
                   key={item.href}
                   href={item.href}
-                  aria-current={pathname === item.href ? "page" : undefined}
+                  aria-current={
+                    pathname === item.href ||
+                    (item.href !== "/" && pathname.startsWith(item.href + "/"))
+                      ? "page"
+                      : undefined
+                  }
                   className={cn(
                     "mobile-nav-link state flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-sm px-1 text-xs",
-                    pathname === item.href
+                    pathname === item.href ||
+                      (item.href !== "/" &&
+                        pathname.startsWith(item.href + "/"))
                       ? "bg-primary-tint text-primary"
                       : "text-muted hover:bg-surface",
                   )}
@@ -412,7 +437,7 @@ export function AppShell({ children }: React.PropsWithChildren) {
                             {item.label}
                           </span>
                           <span className="text-xs text-muted">
-                            {item.phase <= 4
+                            {item.phase <= 5
                               ? "Доступно"
                               : `Фаза ${item.phase}`}
                           </span>

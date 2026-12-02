@@ -39,7 +39,7 @@ Next Server Components делают серверные вызовы API с бе�
 | ProjectsModule | Project, ProjectMember, ProjectColumn; доски и сортировка, PHASE 5 |
 | TasksModule | Task, Subtask, TaskComment, TaskAttachment, Tag, TaskTag, TaskDependency; PHASE 4 |
 | CalendarModule | CalendarEvent, RecurrenceRule; TZ/recurrence/reminders, PHASE 6 |
-| GoalsModule | Goal, GoalProject; вложенные цели, числовой прогресс, связь с Jobs продукта |
+| GoalsModule | Goal, GoalProject; вложенные цели, числовой прогресс, связь с проектами продукта |
 | NotificationsModule | Notification, email preferences; PHASE 8 |
 | AnalyticsModule | Tenant-scoped aggregate queries, read models; PHASE 10 |
 | BillingModule | Subscription, BillingAdapter и webhook idempotency; PHASE 11 |
@@ -91,7 +91,7 @@ AuthToken, OutboxEvent, а также служебная SystemMetadata из PHA
 5. Runtime startup отклоняет SUPERUSER/BYPASSRLS. Local role — schema owner с FORCE RLS; production
    должен иметь отдельную non-owner runtime роль без DDL/TRUNCATE и отдельного migrator.
 
-Это tenant isolation, НЕ готовый workspace/project ACL: позже каждый resource service обязан
+Это tenant isolation; PHASE5 Projects/Tasks services дополнительно реализуют workspace/project ACL. Каждый resource service обязан
 проверять private visibility, role, deletedAt и ресурсные FK до чтения/записи. Ручное подставление
 userId/orgId доверенным серверным кодом остаётся его ответственностью. RLS не заменяет auth/session.
 Сервис сессий для `/me/organizations` установит только проверенный userId транзакционно; такой
@@ -137,16 +137,33 @@ AiProvider/BillingAdapter — typed interfaces без реализации и ф
 - ADR-006: optimistic versions + durable outbox; at-least-once consumers идемпотентны.
 - ADR-007: minimal provider interfaces; интеграции считаются недоступными без реальной настройки.
 
-PHASE 2 (дизайн-система/навигация/адаптивность) не начата. Нужен отдельный OK пользователя.
+Исторический архитектурный этап завершён; актуальный статус — docs/DEVELOPMENT_STATUS.md (PHASE5).
 
 
 ## PHASE4 Task Engine implementation
 TasksModule owns standalone org Task CRUD + child Subtask/TaskComment + tag links.
-Task projectId nullable avoids fake prerequisite projects in PHASE4. Project-linked rows fail closed
-until PHASE5 project ACL integration. TasksController authenticates + CSRF/rate/strict shared Zod;
+Task projectId nullable avoids fake prerequisite projects in PHASE4. Project-linked rows now use PHASE5 project ACL on all detail/child paths. TasksController authenticates + CSRF/rate/strict shared Zod;
 TasksService executes ONLY through TenantDatabaseService. Unit task-policy isolates role rules.
 Task revision is aggregate revision, including children. Parent row lock prevents delete/write races.
 AuditLog + OutboxEvent atomically commit; event dispatch is NOT implemented (PHASE8).
 Next BFF forwards GET/POST/PATCH/DELETE plus query string, bounded64KiB streaming request.
 SSR initial task page, client list filters/keyset pagination, accessible detail sheet, local optimistic
 completion with rollback, explicit create/save and revision conflicts. No fictitious records or writes.
+
+## PHASE5 implementation / ADR-008 canonical project board
+ProjectsModule is live, imports TasksModule only for existing task helpers; no circular Nest injection.
+project-access.ts is a shared service helper imported by TasksService too. Canonical board is Project +
+ProjectColumn + Task, not a dummy Board table and not multiple boards. ProjectColumn.status has explicit
+TaskStatus mapping; all5 committed migrations applied. Existing phase4 domain had no supported active
+project-linked creation; added status defaults TODO for legacy architecture-only column rows.
+One transaction-local RLS context and same project-first lock protocol across both modules prevents graph/
+reorder/direct-task races. Project aggregate revision invalidates board cursors and optimistic mutations.
+Read list uses one project query incl actor relation/count + grouped DONE totals; board bounded pages50,
+columns20 and aggregate live-task cap2000. No all-user task load or unbounded dense reorder.
+Explicit minimal workspace list/create is prerequisite only; full organization lifecycle/invites→PHASE7.
+Project dependency graph within one project only. Attach from standalone is explicit scope/privacy change.
+No cache of sensitive ACL-scoped content yet; no fake shared room. PHASE8 adds authenticated realtime/
+outbox dispatch; no PHASE6 calendar/recurrence implementation is included.
+Frontend route SSR authenticates cookie, passes real board/project role; Next BFF forwards only allowlisted
+auth/tasks/context/projects/workspaces with streaming64KiB body cap. Client shared Zod prevalidates project
+mutations; server repeats validation and all authorization. Full task deep link reuses engine UI.

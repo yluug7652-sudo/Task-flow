@@ -1,7 +1,7 @@
 # TASKFLOW REST + WebSocket контракт v1
 
-## Что реально работает — PHASE 4
-`GET /health`, auth endpoints, `GET /organizations/:organizationId/context` и Task Engine ниже.
+## Что реально работает — PHASE 5
+`GET /health`, auth endpoints, `GET /organizations/:organizationId/context` и действующие Task Engine/Projects/Board endpoints ниже.
 Browser использует same-origin Next proxy `/api/<путь>`; Nest API остаётся на loopback.
 Доменные `/v1` и WebSocket ниже — будущий design contract, не реализованная логика.
 
@@ -154,10 +154,10 @@ Payload — минимальная invalidation, не полная private entit
 WS mutations на старте не предусмотрены: все записи через REST/CSRF/versioned commands.
 
 
-## Действующий Task Engine — PHASE4
+## Действующий Task Engine — PHASE4 + PHASE5 ACL
 `T=/organizations/:organizationId/tasks`; browser добавляет `/api`, не `/v1`.
 Standalone-задачи доступны ACTIVE участникам организации, включая GUEST read-only.
-`projectId=null`: проектные записи намеренно исключены до реализации scoped ACL в PHASE5.
+Список `/organizations/{org}/tasks` возвращает standalone records; detail/child routes также принимают project-linked ID после PHASE5 ACL. `projectId` в ответе — UUID либо null.
 
 | Метод + путь | Strict JSON / ответ |
 |---|---|
@@ -192,7 +192,7 @@ fingerprint связывает org+filters/sort либо org+parent+child-kind. 
 Возможны обычные изменения состава между страницами при конкурентной записи; это не snapshot.
 Child lists принимают только limit/cursor, сортируются createdAt asc/id asc, limit+1.
 
-TaskEngineItem: `id,organizationId,projectId:null,createdById,title,description,status,priority,dueAt,
+TaskEngineItem: `id,organizationId,projectId:string|null,createdById,title,description,status,priority,dueAt,
 completedAt,version,createdAt,updatedAt,tags:[{id,name}],counts:{subtasks,comments}`.
 Нет токенов/секретов/полных Prisma dumps. Detail не загружает неограниченные child collections.
 Название1..300, описание<=8000, комментарий1..4000, tag1..60, максимум20 tags/task.
@@ -204,6 +204,47 @@ INTERNAL_ERROR при недоступной инфраструктуре, 429 R
 Неидемпотентный create/comment нельзя автоматически повторять после неопределённого network outcome.
 AuditLog и OutboxEvent создаются в одной transaction с mutation; WS/dispatch worker пока не работают.
 
-Отложено: зависимости и project-linked ACL — PHASE5; правила повторений/таймзоны — PHASE6,
+Зависимости и project-linked ACL реализованы в PHASE5. Отложены правила повторений/таймзоны — PHASE6,
 исполнение/напоминания — PHASE8; attachments upload/scan/storage pipeline — PHASE14 до public release.
 Сейчас для этих возможностей нет фиктивных кнопок/API. Существующая Prisma-модель — не реализация.
+
+## Действующий Projects/Board API — PHASE5 (выше /v1 таблица является будущим design contract)
+Реальный prefix без `/v1`: `O=/organizations/{org}`, `P=O/projects/{projectId}`.
+Browser prefix `/api` — same-origin BFF; доверенные cookies/Origin/CSRF передаются private API.
+Для POST/PATCH/DELETE обязательны действующая сессия, CSRF и `version` проекта, кроме workspace/
+project create. Строгие Zod schemas: `packages/shared/src/projects-engine.ts`.
+
+| HTTP + route | Input/result |
+|---|---|
+| GET/POST O/workspaces | page / `{name}` → workspace; создание явно, ORGANIZATION visibility |
+| GET/POST O/projects | `{q?,limit?,cursor?}` → page; `{workspaceId,name,description?,visibility?,dueAt?}` → ProjectItem |
+| GET/PATCH/DELETE P | ProjectItem; PATCH `{version,name?,description?,visibility?,dueAt?,archived?}`; DELETE `{version}` soft |
+| GET P/board | `{q?,priority?,limit?,cursor?}` → `{project,columns,tasks,pageInfo}` |
+| POST P/columns | `{version,name,status}` → ProjectItem |
+| PATCH/DELETE P/columns/{id} | `{version,name?,status?}` / `{version}` → ProjectItem; nonempty delete409 |
+| PATCH P/columns/order | `{version,columnIds:[all IDs]}` → ProjectItem |
+| POST P/tasks | `{version,title,description?,priority?,dueAt?,columnId?}` → `{project,task}` |
+| POST P/tasks/{taskId}/attach | `{version,taskVersion,columnId?}` → `{project,task}`; only standalone, creator or org admin |
+| PATCH P/board/move | `{version,taskId,columnId,beforeTaskId?:UUID|null}` → `{project,task}` |
+| GET/POST P/members | page / `{version,email,role}` → ProjectItem; exact existing organization email only |
+| PATCH/DELETE P/members/{memberId} | organization membership ID, `{version,role}` / `{version}` → ProjectItem |
+| GET P/activity | page of `{id,action,createdAt}`, content-free actual audit records |
+| GET/POST P/tasks/{id}/dependencies | `{data:[{id,dependsOnTaskId,title}]}` / `{version,dependsOnTaskId}` → ProjectItem |
+| DELETE P/tasks/{id}/dependencies/{edgeId} | `{version}` → ProjectItem |
+
+ProjectItem: id/org/workspace/name/description/visibility/dueAt/archivedAt/version/createdAt/updatedAt,
+effective role and `{total,done,percent}` real progress. BoardTask extends TaskEngineItem with
+`columnId:string|null,position:string`; ColumnItem `{id,name,status,position:string}`.
+Page: `{data,pageInfo:{hasMore,nextCursor}}`, default25/max50; board uses tasks instead of data.
+Board pagination cursor binds organization/project/filter/revision; stale or substituted cursor400:
+refresh first page. Mutations stale revision409; manager/member/column foreign scope404, denied write403.
+All routes share `{error:{code,message,requestId}}`, bounded64KiB and fail-closed Redis limiter120/user/min.
+No user-selected SQL order/Decimal. Dense order normalized under project lock; one concurrent version wins.
+Direct task status edits map to first column with that status or400 with full rollback.
+Nonempty column status changes atomically update all live mapped tasks and their revisions.
+Limits:20 columns/project;2000 live tasks/project;50 outgoing dependencies/task. No silent truncation of board:
+client loads pages, drag only with complete unfiltered/manual view; loaded-only display sorting labelled.
+Archived projects are read-only for contributors/tasks/dependencies; manager settings remain authorized.
+Delete returns final ProjectItem, then all reads/direct task/child access404. Tasks retained for safe soft delete.
+Actual WebSocket transport is NOT enabled: manual refresh now; authenticated ACL-aware rooms/outbox delivery
+remain PHASE8 contract, not a fake realtime indicator.

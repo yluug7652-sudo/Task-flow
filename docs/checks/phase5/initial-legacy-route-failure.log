@@ -1,0 +1,77 @@
+$ pnpm --filter @taskflow/web test:e2e
+$ playwright test
+[WebServer] $ node --env-file=../../.env dist/main.js
+[WebServer] $ next start --hostname 127.0.0.1
+
+Running 22 tests using 1 worker
+
+  ✓   1 [auth] › e2e/auth.spec.ts:6:1 › full browser lifecycle: register → verify email → login → reset → new login → revoke session (4.5s)
+  ✓   2 [auth] › e2e/auth.spec.ts:94:3 › auth screens and axe at 1440 (2.3s)
+  ✓   3 [auth] › e2e/auth.spec.ts:94:3 › auth screens and axe at 834 (2.2s)
+  ✓   4 [auth] › e2e/auth.spec.ts:94:3 › auth screens and axe at 390 (2.1s)
+  ✓   5 [auth] › e2e/auth.spec.ts:128:1 › invalid verification and cross-origin/CSRF APIs fail safely (293ms)
+  ✓   6 [projects] › e2e/projects.spec.ts:108:1 › project lifecycle: member, keyboard/mouse drag, persistence, progress, dependencies and full task ACL UI (3.8s)
+  ✓   7 [projects] › e2e/projects.spec.ts:263:1 › project real states screenshots/axe and optimistic server conflict rollback (13.2s)
+  ✓   8 [projects] › e2e/projects.spec.ts:356:1 › touch pointer drag persists through a real browser CDP touch sequence (1.5s)
+  ✓   9 [projects] › e2e/projects.spec.ts:456:1 › board filtering disables drag and column/member mutations use real persisted resources (2.3s)
+  ✘  10 [design-system] › e2e/design-system.spec.ts:23:1 › all routes answer, have real headings, no invented product records (5.4s)
+  ✓  11 [design-system] › e2e/design-system.spec.ts:38:3 › responsive screenshots and axe at 1440px (3.1s)
+  ✓  12 [design-system] › e2e/design-system.spec.ts:38:3 › responsive screenshots and axe at 834px (2.8s)
+  ✓  13 [design-system] › e2e/design-system.spec.ts:38:3 › responsive screenshots and axe at 390px (2.7s)
+  ✓  14 [design-system] › e2e/design-system.spec.ts:105:1 › command palette filters, routes and restores focus; keyboard tabs work (1.0s)
+  ✓  15 [design-system] › e2e/design-system.spec.ts:146:1 › showcase form, select, checkbox, switch, skeleton, layers and toast really interact (2.1s)
+  ✓  16 [design-system] › e2e/design-system.spec.ts:223:1 › mobile drawer routes and closes, bottom navigation is reachable (913ms)
+  ✓  17 [design-system] › e2e/design-system.spec.ts:248:1 › reduced motion disables CSS animation and Framer transforms (407ms)
+  ✓  18 [design-system] › e2e/design-system.spec.ts:269:1 › Проекты naming and fixed sidebar remain correct on a long page (639ms)
+  ✓  19 [design-system] › e2e/design-system.spec.ts:348:1 › account security screen is responsive and accessible (1.4s)
+  ✓  20 [tasks] › e2e/tasks.spec.ts:44:1 › task lifecycle: create/edit/status/priority/deadline/tag/subtask/comment/search/delete persists (2.6s)
+  ✓  21 [tasks] › e2e/tasks.spec.ts:184:1 › task screenshots/a11y: actual empty, populated, detail and filter states at desktop/tablet/mobile (6.6s)
+  ✓  22 [tasks] › e2e/tasks.spec.ts:301:1 › task UI error/retry and optimistic conflict rollback remain explicit (3.2s)
+
+
+  1) [design-system] › e2e/design-system.spec.ts:23:1 › all routes answer, have real headings, no invented product records 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/Появится в фазе/)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/Появится в фазе/) with timeout 5000ms
+      - waiting for getByText(/Появится в фазе/)
+
+
+      31 |     await expect(page.locator("main h1")).toBeVisible();
+      32 |     if (!["/", "/tasks", "/design-system", "/settings"].includes(route))
+    > 33 |       await expect(page.getByText(/Появится в фазе/)).toBeVisible();
+         |                                                       ^
+      34 |   }
+      35 |   expect(errors).toEqual([]);
+      36 | });
+        at /workspace/taskflow/apps/web/e2e/design-system.spec.ts:33:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../docs/checks/phase5/playwright-artifacts/design-system-all-routes-a-7408e-no-invented-product-records-design-system/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../docs/checks/phase5/playwright-artifacts/design-system-all-routes-a-7408e-no-invented-product-records-design-system/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../docs/checks/phase5/playwright-artifacts/design-system-all-routes-a-7408e-no-invented-product-records-design-system/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../docs/checks/phase5/playwright-artifacts/design-system-all-routes-a-7408e-no-invented-product-records-design-system/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [design-system] › e2e/design-system.spec.ts:23:1 › all routes answer, have real headings, no invented product records 
+  21 passed (1.2m)
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /workspace/taskflow/apps/web
+
+[ELIFECYCLE] Command failed with exit code 1.

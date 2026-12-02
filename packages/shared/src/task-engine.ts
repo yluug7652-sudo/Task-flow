@@ -60,7 +60,7 @@ export type TaskEngineUpdate = z.infer<typeof taskEngineUpdateSchema>;
 export type TaskEngineItem = {
   id: string;
   organizationId: string;
-  projectId: null;
+  projectId: string | null;
   createdById: string;
   title: string;
   description: string | null;

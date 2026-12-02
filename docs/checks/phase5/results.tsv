@@ -1,0 +1,18 @@
+command	exit_code	seconds	log
+pnpm install --frozen-lockfile	0	0.09	docs/checks/phase5/install.log
+pnpm --filter @taskflow/api exec prisma validate	0	0.64	docs/checks/phase5/validate.log
+pnpm db:generate	0	0.96	docs/checks/phase5/generate.log
+pnpm db:deploy	0	0.77	docs/checks/phase5/migrate.log
+pnpm db:status	0	0.76	docs/checks/phase5/migration-status.log
+pnpm --filter @taskflow/web exec next typegen	0	0.21	docs/checks/phase5/typegen.log
+pnpm --filter @taskflow/shared build	0	0.46	docs/checks/phase5/shared-build.log
+pnpm typecheck	0	2.62	docs/checks/phase5/typecheck.log
+pnpm lint	0	2.97	docs/checks/phase5/lint.log
+pnpm test	0	5.66	docs/checks/phase5/unit.log
+pnpm test:integration	0	26.01	docs/checks/phase5/integration.log
+pnpm build	0	6.47	docs/checks/phase5/build.log
+pnpm check:services docs/checks/phase5	0	1.20	docs/checks/phase5/smoke.log
+redis-cli ping	0	0.00	docs/checks/phase5/redis.log
+pnpm test:e2e	0	66.60	docs/checks/phase5/playwright.log
+pnpm -r list --depth 0	0	0.08	docs/checks/phase5/dependencies.log
+python -c "from pathlib import Path; assert 'deprecated:' not in Path('pnpm-lock.yaml').read_text(); print('No deprecated packages')"	0	0.02	docs/checks/phase5/deprecations.log

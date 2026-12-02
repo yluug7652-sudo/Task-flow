@@ -8,7 +8,10 @@ async function proxy(
   if (!(
     path[0] === "auth" ||
     (path[0] === "organizations" &&
-      (path[2] === "tasks" || (path[2] === "context" && path.length === 3)))
+      (path[2] === "tasks" ||
+        path[2] === "projects" ||
+        path[2] === "workspaces" ||
+        (path[2] === "context" && path.length === 3)))
   ))
     return NextResponse.json({ message: "Not found" }, { status: 404 });
   const headers = new Headers();

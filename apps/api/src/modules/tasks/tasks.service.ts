@@ -17,8 +17,9 @@ import {
   AuthorizedMembership,
 } from "../../database/tenant-database.service";
 import { requireTaskWriter, requireTaskOwner } from "./task-policy";
+import { accessProject } from "../projects/project-access";
 type Tx = Prisma.TransactionClient;
-const include = {
+export const taskInclude = {
   taskTagRows: {
     where: { tag: { deletedAt: null } },
     take: 20,
@@ -32,6 +33,7 @@ const include = {
     },
   },
 };
+const include = taskInclude;
 const cursorSchema = z.strictObject({
   id: z.uuid(),
   value: z.iso.datetime().nullable(),
@@ -96,7 +98,7 @@ function after(
     ],
   };
 }
-function dto(
+export function taskDto(
   row: Task & {
     taskTagRows: { tag: { id: string; name: string } }[];
     _count: { subtaskRows: number; taskCommentRows: number };
@@ -123,6 +125,7 @@ function dto(
     },
   };
 }
+const dto = taskDto;
 @Injectable()
 export class TasksService {
   constructor(private readonly tenant: TenantDatabaseService) {}
@@ -161,12 +164,21 @@ export class TasksService {
       },
     });
   }
-  async find(tx: Tx, org: string, id: string) {
+  async find(
+    tx: Tx,
+    org: string,
+    id: string,
+    membership?: AuthorizedMembership,
+  ) {
     const row = await tx.task.findFirst({
-      where: { id, organizationId: org, projectId: null, deletedAt: null },
+      where: { id, organizationId: org, deletedAt: null },
       include,
     });
     if (!row) throw new NotFoundException("Задача не найдена");
+    if (row.projectId) {
+      if (!membership) throw new NotFoundException("Задача не найдена");
+      await accessProject(tx, org, membership, row.projectId);
+    }
     return row;
   }
   async list(tx: Tx, org: string, q: TaskEngineQuery) {
@@ -253,8 +265,8 @@ export class TasksService {
     await this.audit(tx, org, m, "task.created", row.id, row.version);
     return dto(row);
   }
-  async detail(tx: Tx, org: string, id: string) {
-    return dto(await this.find(tx, org, id));
+  async detail(tx: Tx, org: string, id: string, m?: AuthorizedMembership) {
+    return dto(await this.find(tx, org, id, m));
   }
   async children(
     tx: Tx,
@@ -262,8 +274,9 @@ export class TasksService {
     id: string,
     kind: "subtasks" | "comments",
     q: { limit: number; cursor?: string },
+    m?: AuthorizedMembership,
   ) {
-    await this.find(tx, org, id);
+    await this.find(tx, org, id, m);
     const fp = taskCursorFingerprint({ org, id, kind }),
       c = cursorDecode(q.cursor, fp);
     if (c?.value === null)
@@ -322,9 +335,14 @@ export class TasksService {
     childId?: string,
   ) {
     requireTaskWriter(m);
-    // Parent row lock serializes all child changes against parent deletion and optimistic revision.
-    await tx.$queryRaw`SELECT id FROM "Task" WHERE id=${id}::uuid AND "organizationId"=${org}::uuid AND "projectId" IS NULL AND "deletedAt" IS NULL FOR UPDATE`;
-    const row = await this.find(tx, org, id);
+    // Project lock FIRST; a concurrent standalone attach is detected after taking the task lock.
+    const initial = await this.find(tx, org, id, m);
+    if (initial.projectId)
+      await accessProject(tx, org, m, initial.projectId, true);
+    await tx.$queryRaw`SELECT id FROM "Task" WHERE id=${id}::uuid AND "organizationId"=${org}::uuid AND "deletedAt" IS NULL FOR UPDATE`;
+    const row = await this.find(tx, org, id, m);
+    if (initial.projectId !== row.projectId)
+      throw new ConflictException("Задача перемещена. Обновите данные.");
     if (row.version !== version)
       throw new ConflictException(
         "Задача изменилась. Обновите данные и повторите.",
@@ -344,9 +362,28 @@ export class TasksService {
           ? { completedAt: fields.status === "DONE" ? new Date() : null }
           : {}),
       };
+      if (row.projectId && fields.status) {
+        const column = await tx.projectColumn.findFirst({
+          where: {
+            organizationId: org,
+            projectId: row.projectId,
+            status: fields.status,
+          },
+          orderBy: [{ position: "asc" }, { id: "asc" }],
+        });
+        if (!column)
+          throw new BadRequestException("Нет колонки для этого статуса");
+        changes.columnId = column.id;
+      }
     } else if (op === "delete") {
-      requireTaskOwner(m, row.createdById);
+      if (!row.projectId) requireTaskOwner(m, row.createdById);
       changes.deletedAt = new Date();
+      await tx.taskDependency.deleteMany({
+        where: {
+          organizationId: org,
+          OR: [{ taskId: id }, { dependsOnTaskId: id }],
+        },
+      });
     } else if (op === "subtasks.create") {
       await tx.subtask.create({
         data: { organizationId: org, taskId: id, title: String(data.title) },
@@ -405,7 +442,7 @@ export class TasksService {
       let tag = await tx.tag.findFirst({
         where: {
           organizationId: org,
-          projectId: null,
+          projectId: row.projectId,
           name: { equals: String(data.name), mode: "insensitive" },
         },
       });
@@ -413,6 +450,7 @@ export class TasksService {
         tag = await tx.tag.create({
           data: {
             organizationId: org,
+            projectId: row.projectId,
             name: String(data.name),
             color: "#B6A4FF",
           },
@@ -430,7 +468,12 @@ export class TasksService {
             tagId: tag.id,
           },
         },
-        create: { organizationId: org, taskId: id, tagId: tag.id },
+        create: {
+          organizationId: org,
+          projectId: row.projectId,
+          taskId: id,
+          tagId: tag.id,
+        },
         update: {},
       });
     } else if (op === "tags.delete") {
@@ -445,6 +488,31 @@ export class TasksService {
       include,
     });
     await this.audit(tx, org, m, action, id, updated.version);
+    if (row.projectId) {
+      const p = await tx.project.update({
+        where: { id: row.projectId },
+        data: { version: { increment: 1 } },
+      });
+      await tx.auditLog.create({
+        data: {
+          organizationId: org,
+          actorMemberId: m.id,
+          action: "project.task.changed",
+          resourceType: "Project",
+          resourceId: p.id,
+          requestId: randomUUID(),
+          metadata: { version: p.version },
+        },
+      });
+      await tx.outboxEvent.create({
+        data: {
+          organizationId: org,
+          eventType: "project.task.changed",
+          resourceId: p.id,
+          resourceVersion: p.version,
+        },
+      });
+    }
     return op === "delete"
       ? { deleted: true, id, version: updated.version }
       : dto(updated);

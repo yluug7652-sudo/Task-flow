@@ -1,8 +1,8 @@
 # TASKFLOW
 
-PHASE 4: работающий движок задач и аутентификация поверх Quiet Current UI. Это **не готовый продукт**.
-Регистрация/подтверждение email/вход/сброс/выход/сессии работают. PHASE4 не начата.
-Бизнес-функции по-прежнему показывают честные пустые состояния.
+PHASE 5: реальные проекты, доступ и канбан поверх Task Engine, аутентификации и Quiet Current UI.
+Это **не готовый продукт**. Реализованы задачи/подзадачи/теги/комментарии, проекты/участники/
+колонки/прогресс/зависимости и доступный перенос. Календарь и следующие модули ещё недоступны.
 
 Дизайн: [DESIGN.md](DESIGN.md) → [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
 
@@ -74,7 +74,7 @@ Local sample credentials are public examples, not production secrets.
 Never commit `.env`, use these credentials in production, or expose DB/Redis ports.
 Docker images/CI execution have not been verified on the initial worker: Docker absent.
 Native PostgreSQL 15/Redis 7 are used there. API CORS uses one explicit origin.
-Auth/CSRF/Redis limits are implemented. Business RBAC/ACL, deployment, backups and full security audit remain later phases.
+Auth/CSRF/Redis limits are implemented. Task/project RBAC/ACL are implemented. Deployment, backups and full security audit remain later phases.
 No AI/billing/OAuth credentials needed. Local file mail needs no key; production requires real SMTP_URL/sender and HTTPS/Secure cookies.
 
 ## Продолжение на worker
@@ -147,13 +147,33 @@ web — Vitest/jsdom. Все прямые версии: `docs/DEPENDENCIES.md`.
 Auth tests isolate Redis in unique config-controlled namespaces (TTL cleanup), so integration traffic cannot exhaust browser token buckets. Request headers cannot choose a namespace; no FLUSHDB is used.
 
 
-## PHASE4: Task Engine
+## PHASE4: Task Engine (история; PHASE5 расширяет scoped доступ)
 `/tasks`: real shared organization tasks, quick create, detail sheet, status/priority/deadline,
 subtasks, tags, comments, search/filter/sort/keyset pagination, soft delete, audit/revision conflicts.
 POST/PATCH/DELETE are CSRF protected; API contract: docs/API.md, access matrix: SECURITY_MODEL.md.
-Standalone tasks do NOT require creating a dummy Project; project tasks wait for PHASE5 ACL.
+Standalone tasks do NOT require creating a dummy Project; project-linked tasks now use the PHASE5 scoped ACL on every detail/child route.
 No seed/demo records in app. Tests create clearly isolated actual fixtures through auth/API/UI.
 47 unit +48 PG integration +18 Playwright; logs/screens under docs/checks/phase4.
 No new dependency required. JSON body cap64KiB. API ports integration4100(auth) +4200(tasks).
-Attachments → PHASE14 secure storage/scan; dependencies → PHASE5; recurrence rules → PHASE6,
+Attachments → PHASE14 secure storage/scan; dependencies implemented in PHASE5; recurrence rules → PHASE6,
 execution/reminders → PHASE8. These features are intentionally unavailable, not fake controls.
+
+## PHASE5: проекты и канбан
+`/projects` — реальный список и создание; сначала явно создайте пространство.
+`/kanban` — выбор проекта; `/projects/{id}?org={org}` — его каноническая доска.
+Одна доска на проект, до20 колонок и2000 активных задач. API pages25/default50/max.
+MANAGER/CONTRIBUTOR/VIEWER; приватный проект требует явного участия, без OWNER bypass.
+Участник добавляется по точному email уже существующего пользователя организации; внешний invite→PHASE7.
+Мышь/тач: ручка карточки. Клавиатура: Space→стрелки→Enter, Escape отменяет.
+При фильтре/неручной сортировке/неполной странице drag отключён; перенос доступен в карточке.
+Порядок хранится сервером, stale version409 откатывает оптимистичный UI. Загрузите остальные страницы
+или обновите доску после400 stale cursor. Сортировка по названию/приоритету/сроку — загруженные записи.
+Зависимости только внутри проекта; циклы проверяются транзакционно. Связанная полная карточка
+поддерживает прежние шаги/теги/обсуждения; project role проверяется заново сервером.
+Прогресс считает все живые задачи, не только загруженную/отфильтрованную страницу.
+WebSocket/outbox dispatcher ещё нет: обновление вручную, realtime delivery→PHASE8.
+68 PG integration,54 unit и22 browser сценария — финальные логи `docs/checks/phase5/`.
+Новые direct dependencies не нужны. Все5 миграций реально применены; отдельная clean ZIP replay проверка.
+Интеграции используют4100/4200/4300, browser/smoke —3000/4000. Все тесты создают уникальные реальные
+fixtures. Browser member prerequisite использует runtime PG role + transaction-local tenant context;
+это test-only setup, не публичный endpoint/обход RLS, и не требует DB superuser.

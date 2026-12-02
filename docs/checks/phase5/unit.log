@@ -1,0 +1,218 @@
+$ pnpm --filter @taskflow/shared test && pnpm --filter @taskflow/api test && pnpm --filter @taskflow/web test
+$ pnpm build && node --test test/*.test.cjs
+$ tsc -p tsconfig.json
+TAP version 13
+# Subtest: pagination defaults and bounded limits
+ok 1 - pagination defaults and bounded limits
+  ---
+  duration_ms: 1.611002
+  type: 'test'
+  ...
+# Subtest: task writes forbid tenant/author injection and require nonempty versioned patches
+ok 2 - task writes forbid tenant/author injection and require nonempty versioned patches
+  ---
+  duration_ms: 1.294811
+  type: 'test'
+  ...
+# Subtest: calendar validates ordering, IANA zone and linked project
+ok 3 - calendar validates ordering, IANA zone and linked project
+  ---
+  duration_ms: 9.691897
+  type: 'test'
+  ...
+# Subtest: uploads are bounded and reject path traversal/executable types
+ok 4 - uploads are bounded and reject path traversal/executable types
+  ---
+  duration_ms: 0.539051
+  type: 'test'
+  ...
+# Subtest: invites normalize email and cannot grant owner role
+ok 5 - invites normalize email and cannot grant owner role
+  ---
+  duration_ms: 0.5058
+  type: 'test'
+  ...
+# Subtest: billing unavailable state is explicit and AI requires confirmation
+ok 6 - billing unavailable state is explicit and AI requires confirmation
+  ---
+  duration_ms: 0.60257
+  type: 'test'
+  ...
+# Subtest: realtime and error envelopes reject unrecognized fields and event types
+ok 7 - realtime and error envelopes reject unrecognized fields and event types
+  ---
+  duration_ms: 0.819531
+  type: 'test'
+  ...
+# Subtest: move command rejects direct position/tenant writes
+ok 8 - move command rejects direct position/tenant writes
+  ---
+  duration_ms: 0.25991
+  type: 'test'
+  ...
+# Subtest: recurrence has bounded interval/count and mutually exclusive termination
+ok 9 - recurrence has bounded interval/count and mutually exclusive termination
+  ---
+  duration_ms: 0.714771
+  type: 'test'
+  ...
+# Subtest: accepts a healthy database response
+ok 10 - accepts a healthy database response
+  ---
+  duration_ms: 1.20057
+  type: 'test'
+  ...
+# Subtest: rejects unavailable or malformed readiness
+ok 11 - rejects unavailable or malformed readiness
+  ---
+  duration_ms: 0.1552
+  type: 'test'
+  ...
+# Subtest: project contracts reject unknown tenant/owner scope and invalid fields
+ok 12 - project contracts reject unknown tenant/owner scope and invalid fields
+  ---
+  duration_ms: 2.987022
+  type: 'test'
+  ...
+# Subtest: board/membership/dependency contracts are versioned, strict and bounded
+ok 13 - board/membership/dependency contracts are versioned, strict and bounded
+  ---
+  duration_ms: 1.764601
+  type: 'test'
+  ...
+# Subtest: task create trims, bounds title and rejects scope/privileged fields
+ok 14 - task create trims, bounds title and rejects scope/privileged fields
+  ---
+  duration_ms: 2.717532
+  type: 'test'
+  ...
+# Subtest: task update requires positive revision and at least one allowed change
+ok 15 - task update requires positive revision and at least one allowed change
+  ---
+  duration_ms: 0.767801
+  type: 'test'
+  ...
+# Subtest: task filters enforce bounded pagination, allowlists and scalar input
+ok 16 - task filters enforce bounded pagination, allowlists and scalar input
+  ---
+  duration_ms: 0.771741
+  type: 'test'
+  ...
+# Subtest: task engine date, status and priority are strict
+ok 17 - task engine date, status and priority are strict
+  ---
+  duration_ms: 0.57816
+  type: 'test'
+  ...
+# Subtest: child writes require parent revision and bounded content
+ok 18 - child writes require parent revision and bounded content
+  ---
+  duration_ms: 0.785881
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 91.78782
+$ pnpm build && node --test test/*.test.cjs
+$ nest build
+TAP version 13
+# Subtest: Argon2id parameters and verification preserve long passwords
+ok 1 - Argon2id parameters and verification preserve long passwords
+  ---
+  duration_ms: 366.680022
+  type: 'test'
+  ...
+# Subtest: opaque 256-bit secrets are unique and stored by SHA256 only
+ok 2 - opaque 256-bit secrets are unique and stored by SHA256 only
+  ---
+  duration_ms: 0.5142
+  type: 'test'
+  ...
+# Subtest: CSRF is bound to session and strict origin
+ok 3 - CSRF is bound to session and strict origin
+  ---
+  duration_ms: 0.58038
+  type: 'test'
+  ...
+# Subtest: production host cookies are secure HttpOnly SameSite Lax with no Domain
+ok 4 - production host cookies are secure HttpOnly SameSite Lax with no Domain
+  ---
+  duration_ms: 0.50912
+  type: 'test'
+  ...
+# Subtest: auth limiter fails closed when Redis is not connected
+ok 5 - auth limiter fails closed when Redis is not connected
+  ---
+  duration_ms: 81.767293
+  type: 'test'
+  ...
+# Subtest: API refuses a superuser/BYPASSRLS connection
+ok 6 - API refuses a superuser/BYPASSRLS connection
+  ---
+  duration_ms: 18.915534
+  type: 'test'
+  ...
+# Subtest: API refuses a BYPASSRLS role
+ok 7 - API refuses a BYPASSRLS role
+  ---
+  duration_ms: 12.435079
+  type: 'test'
+  ...
+# Subtest: billing/delete reserved for owner, admin cannot self-escalate
+ok 8 - billing/delete reserved for owner, admin cannot self-escalate
+  ---
+  duration_ms: 0.629131
+  type: 'test'
+  ...
+# Subtest: guests have no content-write or member-management permission
+ok 9 - guests have no content-write or member-management permission
+  ---
+  duration_ms: 0.09291
+  type: 'test'
+  ...
+# Subtest: task writes deny GUEST and allow MEMBER/ADMIN/OWNER
+ok 10 - task writes deny GUEST and allow MEMBER/ADMIN/OWNER
+  ---
+  duration_ms: 0.858511
+  type: 'test'
+  ...
+# Subtest: task/comment destructive rights require author or org admin
+ok 11 - task/comment destructive rights require author or org admin
+  ---
+  duration_ms: 0.15657
+  type: 'test'
+  ...
+# Subtest: pagination fingerprint binds tenant, filters and resource
+ok 12 - pagination fingerprint binds tenant, filters and resource
+  ---
+  duration_ms: 0.36112
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 622.525098
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/workspace/taskflow/apps/web[39m
+
+ [32m✓[39m src/components/kanban-board.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 68[2mms[22m[39m
+ [32m✓[39m src/components/task-workspace.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 126[2mms[22m[39m
+ [32m✓[39m src/components/ui/primitives.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 522[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m24 passed[39m[22m[90m (24)[39m
+[2m   Start at [22m 20:40:48
+[2m   Duration [22m 1.12s[2m (environment 34%, tests 30%, import 24%, setup 9%, transform 2%)[22m
+

@@ -21,7 +21,7 @@ export const navigation = [
     label: "Обзор",
     icon: LayoutDashboard,
     group: "Обзор",
-    phase: 4,
+    phase: 5,
     summary: "Личный фокус, дедлайны и активность в одном месте.",
   },
   {

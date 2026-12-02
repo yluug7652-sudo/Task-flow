@@ -7,5 +7,6 @@ import { TasksService } from "./tasks.service";
   imports: [DatabaseModule, AuthModule],
   controllers: [TasksController],
   providers: [TasksService],
+  exports: [TasksService],
 })
 export class TasksModule {}

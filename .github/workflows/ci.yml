@@ -48,4 +48,6 @@ jobs:
         if: always()
         with:
           name: taskflow-checks
-          path: docs/checks/
+          path: |
+            docs/checks/
+            !docs/checks/**/playwright-artifacts/**

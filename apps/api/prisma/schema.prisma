@@ -350,6 +350,7 @@ model ProjectColumn {
   organizationId String       @db.Uuid
   projectId      String       @db.Uuid
   name           String       @db.VarChar(100)
+  status         TaskStatus   @default(TODO)
   position       Decimal      @db.Decimal(20, 8)
   createdAt      DateTime     @default(now()) @db.Timestamptz(3)
   updatedAt      DateTime     @updatedAt @db.Timestamptz(3)
