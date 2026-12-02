@@ -1,0 +1,7 @@
+
+dependencies:
++ zod 4.6.7
+
+✓ Lockfile passes supply-chain policies
+
+Done in 4.4s using pnpm v12.25.1

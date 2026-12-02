@@ -1,8 +1,10 @@
 # TASKFLOW
 
-PHASE 1: архитектурный фундамент, **не готовый продукт**.
-Полная schema, tenant isolation и контракты подготовлены; бизнес-функции ещё не реализованы.
-PHASE 2 требует отдельного подтверждения.
+PHASE 2: дизайн-система и app shell поверх архитектурного фундамента, **не готовый продукт**.
+Навигация и `/design-system` работают; бизнес-функции показывают честные пустые состояния.
+PHASE 3 (аутентификация) НЕ начата и требует отдельного подтверждения.
+
+Дизайн: [DESIGN.md](DESIGN.md) → [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
 
 ## Требования
 - Node.js 22 LTS (>=22.12), Corepack, pnpm 12.25.1.
@@ -44,11 +46,13 @@ pnpm test
 pnpm test:integration  # real PostgreSQL, transactional rollback fixtures
 pnpm build
 pnpm check:services
+pnpm --filter @taskflow/web exec playwright install --with-deps chromium
+pnpm test:e2e  # production web, Chromium + axe + screenshots
 pnpm db:status
 ```
 Service smoke tests start production builds, check HTTP responses, then stop both server processes.
 Use idle default ports 3000/4000; manual ports require editing the smoke test.
-Smoke output defaults to `docs/checks/current/`; pass a directory as a positional argument to keep phase evidence. Full UI/browser QA is not claimed.
+Smoke output defaults to `docs/checks/current/`; pass a directory as a positional argument to keep phase evidence. PHASE 2 browser evidence: `docs/checks/phase2`; Chromium only, not full cross-browser or screen-reader certification.
 
 ## Миграции
 `pnpm db:migrate --name <name>` creates/applies a development migration.
@@ -89,8 +93,9 @@ copy `.env.example` again after extraction. Git history is included.
 ESLint 10.16.0 использует recommended TS, официальный Next core-web-vitals и React Hooks rules.
 Не используем eslint-config-next, т.к. его транзитивные плагины пока требуют ESLint <=9;
 так избегаем deprecated ESLint 9 и не отключаем проверки peers или lint.
-Framer Motion, BullMQ, WebSocket и Playwright не установлены до соответствующих фаз:
-в PHASE 0/1 для них ещё нет runtime-потребителей. Базовые unit-тесты используют node:test.
+В PHASE 2 установлены Framer Motion, cmdk, Manrope, Vitest/Testing Library и Playwright/axe.
+BullMQ и WebSocket transport остаются будущими фазами. Shared/API unit используют node:test;
+web — Vitest/jsdom. Все прямые версии: `docs/DEPENDENCIES.md`.
 
 ## PHASE 1: архитектура и важные изменения
 - `docs/ARCHITECTURE.md`, `docs/API.md`, `docs/SECURITY_MODEL.md`: design contracts и границы реализации.
@@ -104,3 +109,16 @@ Framer Motion, BullMQ, WebSocket и Playwright не установлены до 
 - `TenantDatabaseService` проверяет active membership внутри RLS-scoped transaction; для private
   workspace/project нужны будущие resource ACL. Auth/CSRF/rate limits ещё не реализованы.
 - `docs/checks/phase1` — реальные логи текущей фазы; `docs/checks` без подпапки — исторические PHASE 0.
+
+
+## PHASE 2: дизайн-система
+- `apps/web/src/app/globals.css` — единственный источник токенов.
+- `apps/web/src/components/ui/` — shadcn-style компоненты поверх Radix, cmdk, Framer Motion.
+- `/` — честное состояние приложения; `/design-system` — интерактивная витрина.
+- Sidebar/topbar/mobile drawer/bottom-nav; Ctrl K или ⌘K открывает все разделы.
+- Доступны все §6 routes, но без auth/CRUD/API данных. Формы витрины — только local state.
+- Только dark theme; self-hosted Manrope, внешние font/avatar requests не нужны.
+- `pnpm test` включает web; `pnpm test:e2e` проверяет 1440/834/390, axe, клавиатуру,
+  реальные клики, focus restoration и reduced motion. Скриншоты: `docs/checks/phase2/screens`.
+- Для чистого checkout: `pnpm install --frozen-lockfile && pnpm db:generate && pnpm build`;
+  затем browser install и `pnpm test:e2e`. Typecheck с Next types выполняется после generate/build.
