@@ -1,0 +1,11 @@
+$ pnpm --filter @taskflow/api db:migrate --create-only --name architecture
+$ prisma migrate dev --create-only --name architecture
+◇ injected env (15) from ../../.env
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "taskflow", schema "public" at "127.0.0.1:5432"
+
+Prisma Migrate created the following migration without applying it 20261202175119_architecture
+
+You can now edit it and apply it by running prisma migrate dev.

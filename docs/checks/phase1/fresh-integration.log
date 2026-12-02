@@ -1,0 +1,120 @@
+$ pnpm --filter @taskflow/api test:integration
+$ node --env-file=../../.env --test test-integration/*.test.cjs
+TAP version 13
+# Subtest: runtime DB identity cannot bypass FORCE RLS
+ok 1 - runtime DB identity cannot bypass FORCE RLS
+  ---
+  duration_ms: 73.33942
+  type: 'test'
+  ...
+# Subtest: RLS sees only scoped tenant and resets after transaction
+ok 2 - RLS sees only scoped tenant and resets after transaction
+  ---
+  duration_ms: 56.69072
+  type: 'test'
+  ...
+# Subtest: RLS blocks cross-tenant writes even with a known UUID
+ok 3 - RLS blocks cross-tenant writes even with a known UUID
+  ---
+  duration_ms: 16.23656
+  type: 'test'
+  ...
+# Subtest: compound FK rejects cross-organization project ID
+ok 4 - compound FK rejects cross-organization project ID
+  ---
+  duration_ms: 14.26935
+  type: 'test'
+  ...
+# Subtest: compound FK rejects cross-organization assignee ID
+ok 5 - compound FK rejects cross-organization assignee ID
+  ---
+  duration_ms: 15.10857
+  type: 'test'
+  ...
+# Subtest: project member must belong to the same workspace
+ok 6 - project member must belong to the same workspace
+  ---
+  duration_ms: 13.40452
+  type: 'test'
+  ...
+# Subtest: task dependency cannot point to itself
+ok 7 - task dependency cannot point to itself
+  ---
+  duration_ms: 10.87116
+  type: 'test'
+  ...
+# Subtest: calendar interval CHECK rejects negative interval
+ok 8 - calendar interval CHECK rejects negative interval
+  ---
+  duration_ms: 18.13023
+  type: 'test'
+  ...
+# Subtest: membership uniqueness is enforced
+ok 9 - membership uniqueness is enforced
+  ---
+  duration_ms: 12.39101
+  type: 'test'
+  ...
+# Subtest: audit rows cannot be updated
+ok 10 - audit rows cannot be updated
+  ---
+  duration_ms: 15.74648
+  type: 'test'
+  ...
+# Subtest: user-scoped directory reveals only own active organizations
+ok 11 - user-scoped directory reveals only own active organizations
+  ---
+  duration_ms: 13.21853
+  type: 'test'
+  ...
+# Subtest: tenant helper denies a non-member before invoking callback
+ok 12 - tenant helper denies a non-member before invoking callback
+  ---
+  duration_ms: 13.50886
+  type: 'test'
+  ...
+# Subtest: tenant helper accepts active membership and returns authorized role
+ok 13 - tenant helper accepts active membership and returns authorized role
+  ---
+  duration_ms: 12.91176
+  type: 'test'
+  ...
+# Subtest: audit rows cannot be deleted
+ok 14 - audit rows cannot be deleted
+  ---
+  duration_ms: 12.27149
+  type: 'test'
+  ...
+# Subtest: a suspended member cannot enter a tenant transaction
+ok 15 - a suspended member cannot enter a tenant transaction
+  ---
+  duration_ms: 19.78116
+  type: 'test'
+  ...
+# Subtest: a soft-deleted organization cannot enter a tenant transaction
+ok 16 - a soft-deleted organization cannot enter a tenant transaction
+  ---
+  duration_ms: 12.23758
+  type: 'test'
+  ...
+# Subtest: tag links cannot cross projects within an organization
+ok 17 - tag links cannot cross projects within an organization
+  ---
+  duration_ms: 13.1547
+  type: 'test'
+  ...
+# Subtest: real helper transaction resets pooled context after commit
+ok 18 - real helper transaction resets pooled context after commit
+  ---
+  duration_ms: 17.47964
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 675.6922

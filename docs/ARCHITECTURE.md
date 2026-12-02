@@ -1,0 +1,133 @@
+# TASKFLOW — архитектура, PHASE 1
+
+## Статус и границы
+Это архитектурный baseline, не готовый SaaS. Реально существуют `/health`, Prisma schema/migrations,
+FORCE RLS, tenant transaction helper, role permission predicates, Zod-контракты и пустые Nest-модули.
+Новые бизнес-маршруты, аутентификация, gateway, worker, AI, платежи и UI НЕ реализованы.
+Контракты ниже и в API.md задают последующие фазы, а не имитируют работающие функции.
+
+## Контейнеры и направление зависимостей
+```mermaid
+flowchart LR
+  B[Browser] --> W[Next.js / Vercel]
+  B --> A[NestJS modular monolith / REST + WS]
+  W --> A
+  A --> P[(PostgreSQL / Prisma)]
+  A --> R[(Redis)]
+  J[BullMQ worker / same domain modules] --> P
+  J --> R
+  J --> E[Email / storage / AI / billing adapters]
+```
+Worker — отдельный процесс/деплой общей кодовой базы, не микросервис.
+На PHASE 1 запущены только web, API и локальные PG/Redis; остальные стрелки — целевая архитектура.
+Web не соединяется с DB/Redis и не получает приватные ключи. API — единственный серверный вход для данных.
+Next Server Components делают серверные вызовы API с безопасным проксированием сессии, не прямые DB-запросы.
+
+## Владение модулями
+| Nest-модуль | Владеет / последующая реализация |
+|---|---|
+| AuthModule | User, Account, Session, AuthToken, UserSettings; регистрация/сессии, PHASE 3 |
+| OrganizationsModule | Organization, OrganizationMember, OrganizationInvitation; tenant membership, PHASE 7 |
+| WorkspacesModule | Workspace, WorkspaceMember; scoped permissions, PHASE 7 |
+| ProjectsModule | Project, ProjectMember, ProjectColumn; доски и сортировка, PHASE 5 |
+| TasksModule | Task, Subtask, TaskComment, TaskAttachment, Tag, TaskTag, TaskDependency; PHASE 4 |
+| CalendarModule | CalendarEvent, RecurrenceRule; TZ/recurrence/reminders, PHASE 6 |
+| GoalsModule | Goal, GoalProject; вложенные цели, числовой прогресс, связь с Jobs продукта |
+| NotificationsModule | Notification, email preferences; PHASE 8 |
+| AnalyticsModule | Tenant-scoped aggregate queries, read models; PHASE 10 |
+| BillingModule | Subscription, BillingAdapter и webhook idempotency; PHASE 11 |
+| AiModule | AIUsage, AiProvider; только подтверждаемые предложения, PHASE 9 |
+| IntegrationsModule | Integration, encrypted credentials, provider registry |
+| AuditModule | Append-only AuditLog и редактирование/удаление запрещены |
+| RealtimeModule | Authenticated WS subscriptions и versioned invalidations, PHASE 7/8 |
+| QueuesModule | OutboxEvent -> BullMQ delivery, idempotent retries, PHASE 8 |
+| DatabaseModule | PrismaService (не экспортируется), TenantDatabaseService (экспортируется) |
+| HealthModule | Отдельный SQL-only readiness pool; единственный действующий endpoint |
+
+Файлы модулей: `apps/api/src/modules/*/*.module.ts`. Доменные модули пока без controllers/services.
+Межмодульная запись идёт через public service API владельца; запрещены циклические импорты и доступ
+к чужим repositories. Shared содержит DTO/schemas/types, но не Nest/Prisma, секреты и бизнес-сервисы.
+Config содержит build/lint defaults. При реализации каждый модуль импортирует DatabaseModule явно.
+
+## Модель данных: 31 модель
+Все PK — UUID; timestamps — timestamptz(3), UTC; пользовательский TZ хранится отдельно.
+FK физические, onUpdate Restrict; tenant-данные не каскадно удаляются вслед за организациями.
+
+| Группа | Связи и ограничения |
+|---|---|
+| Identity | User 1:N Account/Session/AuthToken, 1:1 UserSettings. Нормализованный уникальный email; provider+providerAccountId unique; только token hashes, encrypted provider tokens |
+| Tenancy | User N:M Organization через OrganizationMember (org+user unique). Приглашение принадлежит org и отправителю-member той же org; tokenHash unique |
+| Workspace | Workspace org+slug unique; WorkspaceMember ссылается на OrganizationMember той же org |
+| Project | Project принадлежит Workspace; ProjectMember ссылается на Project И WorkspaceMember того же workspace. ProjectColumn привязана к Project |
+| Tasks | Task -> Project, creator/assignee -> OrgMember той же org. Column относится именно к Project задачи. Subtask/Comment/Attachment -> Task той же org |
+| Tags/dependencies | Tag scoped to Project. TaskTag и TaskDependency через составные ключи гарантируют один Project; CHECK запрещает self-dependency |
+| Calendar | Event -> Workspace, optional Project того же workspace, optional Task того же Project; CHECK endsAt>startsAt, task requires project. RecurrenceRule tenant-scoped |
+| Goals | Parent Goal и GoalProject не могут пересекать workspace; CHECK parent!=self, target>0, current>=0. Длинные циклы запрещает будущий service |
+| Notifications | Recipient — member той же org, optional task FK; настройки доставки в UserSettings |
+| Billing | 1 Subscription на org; unique provider+external subscription; FREE/PRO/TEAM/BUSINESS, provider unavailable не считается успешной оплатой |
+| Audit/AI/integrations | Tenant-scoped AuditLog/AIUsage/Integration; AI usage requestId unique в org; provider tokens encrypted, не в config JSON |
+| Infrastructure | SystemMetadata; OutboxEvent для транзакционной доставки без dual-write |
+
+Точные типы, enums, индексы и FK — `apps/api/prisma/schema.prisma`. CHECK/RLS/trigger — architecture
+migration SQL: Prisma не выражает их в schema. Нельзя пересоздавать БД через `db push`, теряя эту защиту.
+Модели §8 присутствуют все; дополняющие: OrganizationInvitation, ProjectColumn, Tag, GoalProject,
+AuthToken, OutboxEvent, а также служебная SystemMetadata из PHASE 0.
+
+## Tenant boundary: реализованный фундамент
+1. `organizationId` NOT NULL на каждом tenant aggregate и каждом join record; parent FK включает org.
+2. FORCE RLS на Organization и 24 tenant-таблицах. Без transaction-local org context строки скрыты,
+   запись отклоняется. Membership/org directory SELECT разрешён только `app.user_id` без org context.
+3. TenantDatabaseService задаёт локальный org/user контекст параметризованным SQL ВНУТРИ `$transaction`,
+   проверяет ACTIVE membership + undeleted User/Organization и берёт FOR SHARE locks до callback.
+4. Внутри callback используются ТОЛЬКО переданный `tx` и авторизованный membership. Root Prisma наружу
+   не экспортируется. Нельзя продолжать работу на другом connection или задавать context через SET session.
+5. Runtime startup отклоняет SUPERUSER/BYPASSRLS. Local role — schema owner с FORCE RLS; production
+   должен иметь отдельную non-owner runtime роль без DDL/TRUNCATE и отдельного migrator.
+
+Это tenant isolation, НЕ готовый workspace/project ACL: позже каждый resource service обязан
+проверять private visibility, role, deletedAt и ресурсные FK до чтения/записи. Ручное подставление
+userId/orgId доверенным серверным кодом остаётся его ответственностью. RLS не заменяет auth/session.
+Сервис сессий для `/me/organizations` установит только проверенный userId транзакционно; такой
+публичный endpoint пока отсутствует. Создание первой org — отдельная будущая атомарная bootstrap
+операция: предвыбранный org UUID + Organization + OWNER membership + FREE Subscription, без открытого bypass helper.
+
+## Транзакции, события, конкуренция
+- Команда в одной DB transaction: авторизация -> versioned update -> AuditLog -> OutboxEvent.
+  Снаружи транзакции — provider calls, тяжёлые загрузки и Redis; никаких долгих сетевых запросов под locks.
+- version Int положителен. PATCH содержит ожидаемую version; atomic update с фильтром version,
+  increment version, count=0 -> conflict/not found после безопасной проверки. Не last-write-wins.
+- Worker забирает outbox с FOR UPDATE SKIP LOCKED, публикует eventId как jobId, повторная доставка
+  безопасна. Outbox relay/system-tenant executor и сами jobs пока не реализованы.
+- Канбан использует Decimal(20,8) position: сервер рассчитывает между соседями; периодическая
+  tenant/project transaction перебалансировки. Decimal в JSON — строка, BigInt — десятичная строка.
+- Связные операции, last-owner transfer, зависимости/goal cycle detection — транзакционные проверки
+  с locks/advisory lock на aggregate. SQL сейчас запрещает только self-cycle, не транзитивные циклы.
+
+## Удаление, производительность, adapters
+Soft delete: User, Organization, Workspace, Project, Task, Subtask, Comment, Attachment, Tag,
+RecurrenceRule, Goal, Integration. Unique keys/slug/email сохраняются зарезервированными после удаления;
+переиспользование требует отдельной будущей product policy. Membership — suspension, Session — revocation.
+AuditLog append-only trigger; retention/DSR — controlled privileged workflow, не обычный DELETE.
+
+В каждом списке keyset pagination (createdAt,id), limit default25/max100, tenant-leading indexes.
+Task assignee/status/due indexes, unread notifications and calendar range indexes уже заложены.
+Analytics — агрегаты по диапазонам, не загрузка всех tasks. Relation select/include ограничены;
+N+1 проверяется integration/query-count тестами при реализации. Cache key всегда содержит org/user/ACL
+version; Redis пока только инфраструктура. Web: route splitting/lazy heavy views, server pagination.
+
+AiProvider/BillingAdapter — typed interfaces без реализации и фиктивного success. AI service позже
+валидирует вход/выход Zod, бюджет/токены/лимиты и записывает AIUsage даже при ошибке; предлагает,
+но не удаляет/не переносит задачи. Billing не принимает client plan как подтверждение оплаты:
+подписанный идемпотентный webhook — источник изменения paid state. Email/storage adapters добавляются
+в своих фазах; paid API без ключей не вызываются. Никакие ключи не попадают в shared/web/outbox payload.
+
+## Решения
+- ADR-001: модульный монолит сейчас; сервисы не дробим до доказанной потребности.
+- ADR-002: organization = tenant; workspace/project = внутренние ACL, не отдельные tenants.
+- ADR-003: composite FK + FORCE RLS + verified membership transaction; deny by default.
+- ADR-004: opaque revocable cookie sessions, не localStorage JWT.
+- ADR-005: UTC + explicit IANA TZ; recurrence generation bounded by query window.
+- ADR-006: optimistic versions + durable outbox; at-least-once consumers идемпотентны.
+- ADR-007: minimal provider interfaces; интеграции считаются недоступными без реальной настройки.
+
+PHASE 2 (дизайн-система/навигация/адаптивность) не начата. Нужен отдельный OK пользователя.

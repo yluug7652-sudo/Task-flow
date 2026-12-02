@@ -1,0 +1,22 @@
+$ pnpm --filter @taskflow/api db:deploy
+$ prisma migrate deploy
+◇ injected env (14) from ../../.env
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "taskflow_phase1_verify", schema "public" at "127.0.0.1:5432"
+
+2 migrations found in prisma/migrations
+
+Applying migration `20261202173442_init_infrastructure`
+Applying migration `20261202175119_architecture`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261202173442_init_infrastructure/
+    └─ migration.sql
+  └─ 20261202175119_architecture/
+    └─ migration.sql
+
+All migrations have been successfully applied.

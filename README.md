@@ -1,7 +1,8 @@
 # TASKFLOW
 
-PHASE 0: рабочая техническая основа SaaS, **не готовый продукт**.
-Архитектура и бизнес-модули намеренно не реализованы до подтверждения PHASE 1.
+PHASE 1: архитектурный фундамент, **не готовый продукт**.
+Полная schema, tenant isolation и контракты подготовлены; бизнес-функции ещё не реализованы.
+PHASE 2 требует отдельного подтверждения.
 
 ## Требования
 - Node.js 22 LTS (>=22.12), Corepack, pnpm 12.25.1.
@@ -40,20 +41,21 @@ pnpm --filter @taskflow/shared build
 pnpm typecheck
 pnpm lint
 pnpm test
+pnpm test:integration  # real PostgreSQL, transactional rollback fixtures
 pnpm build
 pnpm check:services
 pnpm db:status
 ```
 Service smoke tests start production builds, check HTTP responses, then stop both server processes.
 Use idle default ports 3000/4000; manual ports require editing the smoke test.
-Output is saved under `docs/checks/`. Full UI/browser QA is not claimed.
+Smoke output defaults to `docs/checks/current/`; pass a directory as a positional argument to keep phase evidence. Full UI/browser QA is not claimed.
 
 ## Миграции
 `pnpm db:migrate --name <name>` creates/applies a development migration.
 `pnpm db:deploy` applies committed migrations without generating a new one.
 Prisma CLI loads root `.env` via `apps/api/prisma.config.ts`.
 Prisma 7 uses an explicit `@prisma/adapter-pg` runtime adapter.
-The only initial table is infrastructure metadata; business schema is PHASE 1.
+The full PHASE 1 schema is documented in docs/ARCHITECTURE.md.
 Never use `migrate reset` against data you need.
 
 ## Структура
@@ -88,4 +90,17 @@ ESLint 10.16.0 использует recommended TS, официальный Next 
 Не используем eslint-config-next, т.к. его транзитивные плагины пока требуют ESLint <=9;
 так избегаем deprecated ESLint 9 и не отключаем проверки peers или lint.
 Framer Motion, BullMQ, WebSocket и Playwright не установлены до соответствующих фаз:
-в PHASE 0 для них ещё нет потребителей. Базовые unit-тесты используют node:test.
+в PHASE 0/1 для них ещё нет runtime-потребителей. Базовые unit-тесты используют node:test.
+
+## PHASE 1: архитектура и важные изменения
+- `docs/ARCHITECTURE.md`, `docs/API.md`, `docs/SECURITY_MODEL.md`: design contracts и границы реализации.
+- 31 Prisma model, composite tenant FK, FORCE RLS на Organization и 24 tenant-таблицах.
+- Только `/health` реально exposed; доменные модули пока без контроллеров.
+- Bootstrap DB admin и приложение теперь РАЗНЫЕ роли. Никогда не используйте SUPERUSER/BYPASSRLS в DATABASE_URL.
+- Новый локальный Compose volume получает app role/shadow DB из init script; старый volume автоматически
+  не переинициализируется. Не удаляйте volume: controlled role migration выполняет DB administrator.
+- Prisma migrate dev использует SHADOW_DATABASE_URL (выделенная disposable shadow DB).
+- Не `db push`: оно не восстанавливает custom RLS/CHECK/audit trigger; используйте committed migrations.
+- `TenantDatabaseService` проверяет active membership внутри RLS-scoped transaction; для private
+  workspace/project нужны будущие resource ACL. Auth/CSRF/rate limits ещё не реализованы.
+- `docs/checks/phase1` — реальные логи текущей фазы; `docs/checks` без подпапки — исторические PHASE 0.

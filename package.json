@@ -12,12 +12,13 @@
     "build": "pnpm --filter @taskflow/shared build && pnpm --filter @taskflow/api build && pnpm --filter @taskflow/web build",
     "typecheck": "pnpm -r typecheck",
     "lint": "pnpm -r lint",
-    "test": "pnpm --filter @taskflow/shared test",
+    "test": "pnpm --filter @taskflow/shared test && pnpm --filter @taskflow/api test",
     "db:generate": "pnpm --filter @taskflow/api db:generate",
     "db:migrate": "pnpm --filter @taskflow/api db:migrate",
     "db:deploy": "pnpm --filter @taskflow/api db:deploy",
     "db:status": "pnpm --filter @taskflow/api db:status",
-    "check:services": "bash scripts/check-services.sh"
+    "check:services": "bash scripts/check-services.sh",
+    "test:integration": "pnpm --filter @taskflow/api test:integration"
   },
   "devDependencies": {
     "typescript": "6.0.3",

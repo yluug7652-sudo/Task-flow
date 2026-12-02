@@ -11,7 +11,9 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
-    "db:status": "prisma migrate status"
+    "db:status": "prisma migrate status",
+    "test": "pnpm build && node --test test/*.test.cjs",
+    "test:integration": "node --env-file=../../.env --test test-integration/*.test.cjs"
   },
   "dependencies": {
     "@nestjs/common": "12.6.3",

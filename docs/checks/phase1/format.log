@@ -1,0 +1,5 @@
+◇ injected env (15) from ../../.env
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Formatted prisma/schema.prisma in 32ms 🚀

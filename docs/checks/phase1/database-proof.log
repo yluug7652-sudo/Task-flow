@@ -1,0 +1,31 @@
+           migration_name           | applied 
+------------------------------------+---------
+ 20261202173442_init_infrastructure | t
+ 20261202175119_architecture        | t
+(2 rows)
+
+ rolname  | rolsuper | rolbypassrls | rolcreatedb | rolcreaterole 
+----------+----------+--------------+-------------+---------------
+ taskflow | f        | f            | f           | f
+(1 row)
+
+ forced_rls_tables 
+-------------------
+                25
+(1 row)
+
+ policies 
+----------
+       27
+(1 row)
+
+      tgname       
+-------------------
+ audit_append_only
+(1 row)
+
+ fixture_users_remaining | fixture_orgs_remaining 
+-------------------------+------------------------
+                       0 |                      0
+(1 row)
+

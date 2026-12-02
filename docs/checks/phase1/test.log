@@ -1,0 +1,115 @@
+$ pnpm --filter @taskflow/shared test && pnpm --filter @taskflow/api test
+$ pnpm build && node --test test/*.test.cjs
+$ tsc -p tsconfig.json
+TAP version 13
+# Subtest: pagination defaults and bounded limits
+ok 1 - pagination defaults and bounded limits
+  ---
+  duration_ms: 2.1825
+  type: 'test'
+  ...
+# Subtest: task writes forbid tenant/author injection and require nonempty versioned patches
+ok 2 - task writes forbid tenant/author injection and require nonempty versioned patches
+  ---
+  duration_ms: 1.8246
+  type: 'test'
+  ...
+# Subtest: calendar validates ordering, IANA zone and linked project
+ok 3 - calendar validates ordering, IANA zone and linked project
+  ---
+  duration_ms: 13.10984
+  type: 'test'
+  ...
+# Subtest: uploads are bounded and reject path traversal/executable types
+ok 4 - uploads are bounded and reject path traversal/executable types
+  ---
+  duration_ms: 0.83737
+  type: 'test'
+  ...
+# Subtest: invites normalize email and cannot grant owner role
+ok 5 - invites normalize email and cannot grant owner role
+  ---
+  duration_ms: 0.70424
+  type: 'test'
+  ...
+# Subtest: billing unavailable state is explicit and AI requires confirmation
+ok 6 - billing unavailable state is explicit and AI requires confirmation
+  ---
+  duration_ms: 0.91726
+  type: 'test'
+  ...
+# Subtest: realtime and error envelopes reject unrecognized fields and event types
+ok 7 - realtime and error envelopes reject unrecognized fields and event types
+  ---
+  duration_ms: 1.28604
+  type: 'test'
+  ...
+# Subtest: move command rejects direct position/tenant writes
+ok 8 - move command rejects direct position/tenant writes
+  ---
+  duration_ms: 0.42068
+  type: 'test'
+  ...
+# Subtest: recurrence has bounded interval/count and mutually exclusive termination
+ok 9 - recurrence has bounded interval/count and mutually exclusive termination
+  ---
+  duration_ms: 1.07267
+  type: 'test'
+  ...
+# Subtest: accepts a healthy database response
+ok 10 - accepts a healthy database response
+  ---
+  duration_ms: 1.5499
+  type: 'test'
+  ...
+# Subtest: rejects unavailable or malformed readiness
+ok 11 - rejects unavailable or malformed readiness
+  ---
+  duration_ms: 0.20702
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 129.56988
+$ pnpm build && node --test test/*.test.cjs
+$ nest build
+TAP version 13
+# Subtest: API refuses a superuser/BYPASSRLS connection
+ok 1 - API refuses a superuser/BYPASSRLS connection
+  ---
+  duration_ms: 23.87582
+  type: 'test'
+  ...
+# Subtest: API refuses a BYPASSRLS role
+ok 2 - API refuses a BYPASSRLS role
+  ---
+  duration_ms: 17.58112
+  type: 'test'
+  ...
+# Subtest: billing/delete reserved for owner, admin cannot self-escalate
+ok 3 - billing/delete reserved for owner, admin cannot self-escalate
+  ---
+  duration_ms: 0.95225
+  type: 'test'
+  ...
+# Subtest: guests have no content-write or member-management permission
+ok 4 - guests have no content-write or member-management permission
+  ---
+  duration_ms: 0.15177
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 258.38253
