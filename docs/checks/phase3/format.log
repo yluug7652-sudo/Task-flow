@@ -1,0 +1,45 @@
+Progress: resolved 0, reused 1, downloaded 0, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /root/.local/share/pnpm/store/v11
+  Virtual store is at:             ../../root/.cache/pnpm/dlx/5e1f1a8869911308bc31a6bd4170a88d/mx6hv6wh-8s0/node_modules/.pnpm
+Progress: resolved 1, reused 1, downloaded 0, added 1, done
+Packages: +1 (100% reused)
++
+
+dependencies:
++ prettier 3.10.1
+
+apps/api/src/modules/auth/auth.config.ts 68ms
+apps/api/src/modules/auth/auth.controller.ts 50ms
+apps/api/src/modules/auth/auth.limiter.ts 10ms
+apps/api/src/modules/auth/auth.mail.ts 10ms
+apps/api/src/modules/auth/auth.module.ts 2ms
+apps/api/src/modules/auth/auth.security.ts 11ms
+apps/api/src/modules/auth/auth.service.ts 48ms
+apps/api/src/main.ts 4ms
+apps/api/src/app.module.ts 5ms
+apps/api/test/auth.test.cjs 25ms
+apps/api/test-integration/auth.test.cjs 43ms
+apps/web/src/lib/auth-client.ts 3ms
+apps/web/src/lib/server-auth.ts 3ms
+apps/web/src/proxy.ts 3ms
+apps/web/src/components/auth-form.tsx 21ms
+apps/web/src/components/session-settings.tsx 13ms
+apps/web/src/components/app-shell.tsx 21ms
+apps/web/src/components/module-page.tsx 16ms
+apps/web/src/app/(workspace)/layout.tsx 1ms
+apps/web/src/app/(workspace)/settings/page.tsx 2ms
+apps/web/src/app/login/page.tsx 1ms
+apps/web/src/app/register/page.tsx 1ms
+apps/web/src/app/forgot-password/page.tsx 1ms
+apps/web/src/app/reset-password/page.tsx 1ms
+apps/web/src/app/verify-email/page.tsx 1ms
+apps/web/src/app/resend-verification/page.tsx 1ms
+apps/web/src/app/api/[...path]/route.ts 4ms
+apps/web/next.config.ts 2ms
+apps/web/playwright.config.ts 2ms
+apps/web/e2e/auth.setup.ts 5ms
+apps/web/e2e/auth.spec.ts 19ms
+apps/web/e2e/design-system.spec.ts 25ms
+packages/shared/src/auth.ts 3ms
+Done in 732ms using pnpm v12.25.1

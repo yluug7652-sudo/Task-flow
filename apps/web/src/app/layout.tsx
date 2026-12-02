@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { AppShell } from "@/components/app-shell";
 import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "TASKFLOW — ваш рабочий ритм", template: "%s · TASKFLOW" },
@@ -12,7 +11,7 @@ export default function RootLayout({
   return (
     <html lang="ru">
       <body>
-        <AppShell>{children}</AppShell>
+        {children}
       </body>
     </html>
   );

@@ -1,3 +1,10 @@
+# PHASE 3 update
+AuthModule теперь рабочая граница с AuthController/Service/Limiter/Mailer.
+Global AuthAudit добавлен32-й Prisma model; scope/failures не привязаны искусственно к tenant.
+Next same-origin BFF + request-time proxy + protected layout, Nest повторно authorizes endpoint.
+Registration bootstrap атомарен, session/reset/rotation serialize по user row lock.
+Business modules/WS/queues ниже остаются design, не реализацией.
+
 # TASKFLOW — архитектура, PHASE 1
 
 ## Статус и границы

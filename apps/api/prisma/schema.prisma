@@ -126,6 +126,7 @@ model User {
   sessionRows            Session[]            @relation("Session_user")
   userSettingsRows       UserSettings?        @relation("UserSettings_user")
   organizationMemberRows OrganizationMember[] @relation("OrganizationMember_user")
+  authAuditRows          AuthAudit[]
   authTokenRows          AuthToken[]          @relation("AuthToken_user")
 }
 
@@ -742,4 +743,16 @@ model OutboxEvent {
 
   @@unique([organizationId, id])
   @@index([organizationId, publishedAt, availableAt, id])
+}
+
+
+model AuthAudit {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String?  @db.Uuid
+  action    String   @db.VarChar(100)
+  requestId String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, createdAt])
 }

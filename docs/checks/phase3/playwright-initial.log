@@ -1,0 +1,288 @@
+$ pnpm --filter @taskflow/web test:e2e
+$ playwright test
+[WebServer] $ node --env-file=../../.env dist/main.js
+[WebServer] $ next start --hostname 127.0.0.1
+
+Running 14 tests using 1 worker
+
+  ✓   1 [auth] › e2e/auth.spec.ts:6:1 › full browser lifecycle: register → verify email → login → reset → new login → revoke session (3.4s)
+  ✓   2 [auth] › e2e/auth.spec.ts:46:35 › auth screens and axe at 1440 (2.8s)
+  ✓   3 [auth] › e2e/auth.spec.ts:46:35 › auth screens and axe at 834 (2.6s)
+  ✓   4 [auth] › e2e/auth.spec.ts:46:35 › auth screens and axe at 390 (2.6s)
+  ✘   5 [auth] › e2e/auth.spec.ts:58:1 › invalid verification and cross-origin/CSRF APIs fail safely (305ms)
+  ✘   6 [design-system] › e2e/design-system.spec.ts:22:1 › all routes answer, have real headings, no invented product records (942ms)
+  ✘   7 [design-system] › e2e/design-system.spec.ts:37:3 › responsive screenshots and axe at 1440px (5.1s)
+  ✘   8 [design-system] › e2e/design-system.spec.ts:37:3 › responsive screenshots and axe at 834px (5.1s)
+  ✘   9 [design-system] › e2e/design-system.spec.ts:37:3 › responsive screenshots and axe at 390px (5.1s)
+  ✘  10 [design-system] › e2e/design-system.spec.ts:104:1 › command palette filters, routes and restores focus; keyboard tabs work (5.1s)
+  ✘  11 [design-system] › e2e/design-system.spec.ts:145:1 › showcase form, select, checkbox, switch, skeleton, layers and toast really interact (45.0s)
+  ✓  12 [design-system] › e2e/design-system.spec.ts:222:1 › mobile drawer routes and closes, bottom navigation is reachable (1.1s)
+  ✓  13 [design-system] › e2e/design-system.spec.ts:247:1 › reduced motion disables CSS animation and Framer transforms (446ms)
+  ✓  14 [design-system] › e2e/design-system.spec.ts:268:1 › Проекты naming and fixed sidebar remain correct on a long page (657ms)
+
+
+  1) [auth] › e2e/auth.spec.ts:58:1 › invalid verification and cross-origin/CSRF APIs fail safely ──
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected substring: "недействительна"
+    Error: strict mode violation: getByRole('alert') resolved to 2 elements:
+        1) <p role="alert" class="rounded-md bg-danger-tint p-4 text-sm text-danger">Ссылка недействительна или устарела</p> aka getByText('Ссылка недействительна или устарела')
+        2) <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div> aka locator('[id="__next-route-announcer__"]')
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 5000ms
+      - waiting for getByRole('alert')
+        - locator resolved to <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div>
+        - unexpected value ""
+
+
+      58 | test('invalid verification and cross-origin/CSRF APIs fail safely',async({page,request})=>{
+      59 |  await page.goto('/verify-email[ACTION_TOKEN_MARKER]'+'x'.repeat(43));
+    > 60 |  await page.getByRole('button',{name:'Подтвердить email'}).click();await expect(page.getByRole('alert')).toContainText('недействительна');
+         |                                                                                                          ^
+      61 |  const denied=await request.post('/api/auth/login',{data:{email:'someone@example.test',password:'invalid'}});expect(denied.status()).toBe(403);
+      62 |  const csrf=await request.get('/api/auth/csrf');const {token}=await csrf.json();
+      63 |  const cross=await request.post('/api/auth/login',{data:{email:'someone@example.test',password:'invalid'},headers:{Origin:'https://evil.example','X-CSRF-Token':token}});
+        at /workspace/taskflow/apps/web/e2e/auth.spec.ts:60:106
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../docs/checks/phase3/playwright-artifacts/auth-invalid-verification--c8f63-rigin-CSRF-APIs-fail-safely-auth/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../docs/checks/phase3/playwright-artifacts/auth-invalid-verification--c8f63-rigin-CSRF-APIs-fail-safely-auth/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../docs/checks/phase3/playwright-artifacts/auth-invalid-verification--c8f63-rigin-CSRF-APIs-fail-safely-auth/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../docs/checks/phase3/playwright-artifacts/auth-invalid-verification--c8f63-rigin-CSRF-APIs-fail-safely-auth/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [design-system] › e2e/design-system.spec.ts:22:1 › all routes answer, have real headings, no invented product records 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 503
+
+      27 |   for (const route of routes) {
+      28 |     const response = await page.goto(route);
+    > 29 |     expect(response?.status()).toBe(200);
+         |                                ^
+      30 |     await expect(page.locator("main h1")).toBeVisible();
+      31 |     if (!["/", "/design-system"].includes(route))
+      32 |       await expect(page.getByText(/Появится в фазе/)).toBeVisible();
+        at /workspace/taskflow/apps/web/e2e/design-system.spec.ts:29:32
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../docs/checks/phase3/playwright-artifacts/design-system-all-routes-a-7408e-no-invented-product-records-design-system/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../docs/checks/phase3/playwright-artifacts/design-system-all-routes-a-7408e-no-invented-product-records-design-system/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../docs/checks/phase3/playwright-artifacts/design-system-all-routes-a-7408e-no-invented-product-records-design-system/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../docs/checks/phase3/playwright-artifacts/design-system-all-routes-a-7408e-no-invented-product-records-design-system/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [design-system] › e2e/design-system.spec.ts:37:3 › responsive screenshots and axe at 1440px ───
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('main h1')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('main h1') with timeout 5000ms
+      - waiting for locator('main h1')
+
+
+      45 |       await page.goto(route!);
+      46 |       await page.evaluate(() => document.fonts.ready);
+    > 47 |       await expect(page.locator("main h1")).toBeVisible();
+         |                                             ^
+      48 |       expect(
+      49 |         await page.evaluate(
+      50 |           () => document.documentElement.scrollWidth <= innerWidth,
+        at /workspace/taskflow/apps/web/e2e/design-system.spec.ts:47:45
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../docs/checks/phase3/playwright-artifacts/design-system-responsive-screenshots-and-axe-at-1440px-design-system/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../docs/checks/phase3/playwright-artifacts/design-system-responsive-screenshots-and-axe-at-1440px-design-system/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../docs/checks/phase3/playwright-artifacts/design-system-responsive-screenshots-and-axe-at-1440px-design-system/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../docs/checks/phase3/playwright-artifacts/design-system-responsive-screenshots-and-axe-at-1440px-design-system/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [design-system] › e2e/design-system.spec.ts:37:3 › responsive screenshots and axe at 834px ────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('main h1')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('main h1') with timeout 5000ms
+      - waiting for locator('main h1')
+
+
+      45 |       await page.goto(route!);
+      46 |       await page.evaluate(() => document.fonts.ready);
+    > 47 |       await expect(page.locator("main h1")).toBeVisible();
+         |                                             ^
+      48 |       expect(
+      49 |         await page.evaluate(
+      50 |           () => document.documentElement.scrollWidth <= innerWidth,
+        at /workspace/taskflow/apps/web/e2e/design-system.spec.ts:47:45
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../docs/checks/phase3/playwright-artifacts/design-system-responsive-screenshots-and-axe-at-834px-design-system/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../docs/checks/phase3/playwright-artifacts/design-system-responsive-screenshots-and-axe-at-834px-design-system/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../docs/checks/phase3/playwright-artifacts/design-system-responsive-screenshots-and-axe-at-834px-design-system/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../docs/checks/phase3/playwright-artifacts/design-system-responsive-screenshots-and-axe-at-834px-design-system/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [design-system] › e2e/design-system.spec.ts:37:3 › responsive screenshots and axe at 390px ────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('main h1')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('main h1') with timeout 5000ms
+      - waiting for locator('main h1')
+
+
+      45 |       await page.goto(route!);
+      46 |       await page.evaluate(() => document.fonts.ready);
+    > 47 |       await expect(page.locator("main h1")).toBeVisible();
+         |                                             ^
+      48 |       expect(
+      49 |         await page.evaluate(
+      50 |           () => document.documentElement.scrollWidth <= innerWidth,
+        at /workspace/taskflow/apps/web/e2e/design-system.spec.ts:47:45
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../docs/checks/phase3/playwright-artifacts/design-system-responsive-screenshots-and-axe-at-390px-design-system/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../docs/checks/phase3/playwright-artifacts/design-system-responsive-screenshots-and-axe-at-390px-design-system/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../docs/checks/phase3/playwright-artifacts/design-system-responsive-screenshots-and-axe-at-390px-design-system/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../docs/checks/phase3/playwright-artifacts/design-system-responsive-screenshots-and-axe-at-390px-design-system/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [design-system] › e2e/design-system.spec.ts:104:1 › command palette filters, routes and restores focus; keyboard tabs work 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog', { name: 'Быстрый переход' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog', { name: 'Быстрый переход' }) with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'Быстрый переход' })
+
+
+      109 |   await expect(
+      110 |     page.getByRole("dialog", { name: "Быстрый переход" }),
+    > 111 |   ).toBeVisible();
+          |     ^
+      112 |   expect(
+      113 |     (
+      114 |       await new AxeBuilder({ page })
+        at /workspace/taskflow/apps/web/e2e/design-system.spec.ts:111:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../docs/checks/phase3/playwright-artifacts/design-system-command-pale-90c7d-es-focus-keyboard-tabs-work-design-system/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../docs/checks/phase3/playwright-artifacts/design-system-command-pale-90c7d-es-focus-keyboard-tabs-work-design-system/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../docs/checks/phase3/playwright-artifacts/design-system-command-pale-90c7d-es-focus-keyboard-tabs-work-design-system/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../docs/checks/phase3/playwright-artifacts/design-system-command-pale-90c7d-es-focus-keyboard-tabs-work-design-system/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [design-system] › e2e/design-system.spec.ts:145:1 › showcase form, select, checkbox, switch, skeleton, layers and toast really interact 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByRole('tab', { name: 'Компоненты', exact: true })
+
+
+      147 | }) => {
+      148 |   await page.goto("/design-system");
+    > 149 |   await page.getByRole("tab", { name: "Компоненты", exact: true }).click();
+          |                                                                    ^
+      150 |   await page.getByRole("button", { name: "Проверить форму" }).click();
+      151 |   await expect(page.locator("main").getByRole("alert")).toContainText(
+      152 |     "минимум два",
+        at /workspace/taskflow/apps/web/e2e/design-system.spec.ts:149:68
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../docs/checks/phase3/playwright-artifacts/design-system-showcase-for-769a6-s-and-toast-really-interact-design-system/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../docs/checks/phase3/playwright-artifacts/design-system-showcase-for-769a6-s-and-toast-really-interact-design-system/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../docs/checks/phase3/playwright-artifacts/design-system-showcase-for-769a6-s-and-toast-really-interact-design-system/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../docs/checks/phase3/playwright-artifacts/design-system-showcase-for-769a6-s-and-toast-really-interact-design-system/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7 failed
+    [auth] › e2e/auth.spec.ts:58:1 › invalid verification and cross-origin/CSRF APIs fail safely ───
+    [design-system] › e2e/design-system.spec.ts:22:1 › all routes answer, have real headings, no invented product records 
+    [design-system] › e2e/design-system.spec.ts:37:3 › responsive screenshots and axe at 1440px ────
+    [design-system] › e2e/design-system.spec.ts:37:3 › responsive screenshots and axe at 834px ─────
+    [design-system] › e2e/design-system.spec.ts:37:3 › responsive screenshots and axe at 390px ─────
+    [design-system] › e2e/design-system.spec.ts:104:1 › command palette filters, routes and restores focus; keyboard tabs work 
+    [design-system] › e2e/design-system.spec.ts:145:1 › showcase form, select, checkbox, switch, skeleton, layers and toast really interact 
+  7 passed (1.5m)
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /workspace/taskflow/apps/web
+
+[ELIFECYCLE] Command failed with exit code 1.

@@ -17,7 +17,7 @@ const fs = require('node:fs');
 assert.deepEqual(JSON.parse(fs.readFileSync(process.argv[2],'utf8')), {status:'ok',database:'up'});
 console.log('API readiness + live PostgreSQL query: PASS');
 JS
-curl --fail --silent --show-error --retry 20 --retry-connrefused --retry-delay 1 --retry-max-time 45 http://127.0.0.1:3000/ > "$LOG_DIR/web-response.html"
+curl --fail --silent --show-error --retry 20 --retry-connrefused --retry-delay 1 --retry-max-time 45 http://127.0.0.1:3000/login > "$LOG_DIR/web-response.html"
 node - "$LOG_DIR/web-response.html" <<'JS'
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

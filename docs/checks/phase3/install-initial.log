@@ -1,0 +1,8 @@
+Already up to date
+
+✓ Lockfile passes supply-chain policies
+✓ 2 dependencies were built: argon2@0.45.2 and prisma@7.10.1
+✓ 1 dependency build came from the side-effects cache: @prisma/engines@7.10.1
+· Lockfile is up to date, resolution step is skipped
+
+Done in 309ms using pnpm v12.25.1

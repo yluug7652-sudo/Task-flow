@@ -1,13 +1,65 @@
-# TASKFLOW security model — PHASE 1
+# TASKFLOW security model — PHASE 3
 
-## Реальность против плана
-**Сейчас проверены:** составные FK, FORCE RLS на 25 таблицах, scoped transaction membership gate,
-locks против mid-transaction membership revocation, минимальные server permission predicates,
-строгие общие DTO, DB CHECK/UNIQUE, append-only audit trigger, отказ API от DB superuser/BYPASSRLS.
-**Ещё не реализованы:** auth/session endpoints, HTTP auth/ACL guards, CSRF/rate-limit middleware,
-upload scanner, secrets manager, security headers/CSP, email/OAuth/billing/AI, WS/queues, audit event writer.
-Единственный exposed endpoint — SQL-only `/health`; модули домена пусты. Это security design,
-не сертификат защищённости готового продукта; полный аудит в PHASE 13.
+## Реальность против плана — PHASE 3
+Реально реализованы auth API/UI, verified principal, request-time route guard, own sessions,
+Argon2id, one-time hashed purpose/TTL tokens, CSRF, Redis rate limits, auth audit, scoped org context.
+Прежние FORCE RLS25 tables/composite FK/append-only tenant audit продолжают действовать.
+AuthAudit — новая глобальная append-only таблица: login failures могут возникнуть без tenant.
+Ни один auth audit API не exposed. Файловая почта реально проверена, SMTP только adapter, без live provider.
+Не реализованы: бизнес CRUD/private-resource ACL, upload scan, OAuth, billing, AI, queues/WS,
+production secret manager/least-privilege grants/deploy. Полный аудит остаётся PHASE13.
+
+## Реализованные механизмы auth
+- Opaque256-bit secrets; SHA256 hash at rest для Session/AuthToken, unique tokenHash; lookup по hash.
+  CSRF token сравнивается timingSafeEqual. Production cookie `__Host-taskflow_session`,
+  `__Host-taskflow_csrf`: Secure, HttpOnly, SameSite=Lax, Path=/, без Domain.
+  HTTP local dev: `taskflow_session`/`taskflow_csrf`, HttpOnly, Secure=false — только loopback.
+  Production startup отказывается от insecure cookies/HTTP origin/file transport.
+- 7days idle/30days absolute TTL configurable с верхними bounds; lastSeen обновляется на authenticated request.
+  Login/explicit rotate создают новую random secret; предыдущая session при повторном login/rotate отзывается.
+  Revoke/logout проверяются в DB на каждом запросе. Reset отзывает ВСЕ сессии.
+  Auth-service user row FOR UPDATE сериализует login, rotate, reset, token issuance/consumption.
+  Конкурентный replay verification проверен: ровно один200, второй400.
+- Argon2id memory64MiB/time3/parallelism1, пароли12..128 символов без silent truncation.
+  Dummy hash verify для несуществующего аккаунта; одинаковый401 для password/unverified/unknown.
+  Register hash выполняется и для duplicate; register/recovery generic202, email case-normalized.
+  SMTP/network timing полностью не выравнивается; это не доказательство отсутствия timing side channels.
+- Verification24h/reset30min defaults, SHA256, purpose-bound; conditional usedAt+expiry marking в transaction.
+  Resend инвалидирует предыдущий token. New password не подтверждает email автоматически.
+  Ссылки используют URL fragment, не query; fragment удаляется UI перед POST, токен только в памяти до ответа.
+  GET не подтверждает аккаунт/не сбрасывает пароль, mail scanners не потребляют токен.
+- CSRF seed HttpOnly + HMAC(seed, session secret), returned via JSON same-origin; strict exact Origin
+  и session-bound token на ВСЕХ POST, включая anonymous login/reset/register.
+  CORS exact WEB_ORIGIN + credentials, no trust proxy/X-Forwarded-For.
+  Browser использует same-origin Next BFF; он пересылает только cookie/origin/content-type/csrf.
+  Только auth/context paths, никаких arbitrary upstreams. Private layout+Next proxy проверяют auth,
+  endpoint authorization остаётся в Nest, не в frontend.
+- Redis fixed-window atomic Lua counters, hashed IP/email keys, TTL; fail closed503, 429 Retry-After.
+  Login5/min/IP +10/15min/email и bounded progressive delay100..900ms;
+  register5/hour/IP +3/hour/email; recovery/resend5/hour/IP +3/hour/email;
+  token use20/min/IP; global/member auth reads120/min configurable.
+  E2E process явно повышает только IP/member limits до100/2000 для многосценарного прогона;
+  production defaults неизменны; login-email real rate-limit тестируется по настоящему порогу10.
+- Bootstrap User+org+OWNER+tenant/global audit+token атомарны; scope только generated UUID, без client roles.
+  `/organizations/:id/context` передаёт userId только из verified session в TenantDatabaseService;
+  HTTP foreign-org/suspension и foreign-session IDOR реально проверены.
+- No-store responses; JSON16KiB cap; baseline CSP/Referrer-Policy:no-referrer/nosniff/frame DENY.
+  React escaping, no raw HTML; CSP пока допускает unsafe-inline для Next hydration/styles.
+  Это baseline, не строгий nonce CSP и не завершённый XSS/security audit.
+- AuthAudit и AuditLog immutable triggers; success/failure auth actions без email/password/token metadata.
+  SMTP TLS validation/requireTLS в production, bounded connect/socket timeouts; live SMTP не проверен.
+
+### Ограничения deployment
+Same-origin app/BFF — поддержанная схема. В Nest trust proxy выключен: spoofed forwarded headers
+не меняют ключ лимита, но BFF/SSR объединяют IP в loopback bucket. Это консервативно ограничивает throughput;
+перед публичным multi-instance запуском нужен audited trusted-edge per-client limiter/forwarding design.
+Не включать произвольный trust proxy ради обхода лимита. Redis общий на инстансы, не per-process.
+Cookie secure flags тестированы unit, браузерный полный путь — локальный HTTP, не live HTTPS deployment.
+SMTP sender/DNS/SPF/DKIM/DMARC, delivery retries, HSTS на TLS edge, strict CSP, password breach checks,
+MFA, auth retention/purge и production DB grants не считаются проверенными.
+`.local/mail` содержит реальные DEV action links, private0700/files0600, исключена из git/ZIP.
+Тестовые аккаунты отдельные @example.test, integration soft-deletes/revokes их; append-only audit остаётся.
+Не публиковать mail directory, Playwright storageState или failure traces с cookie.
 
 ## Trust boundaries / threat model
 - Browser, URL ids, client claims, attachments, provider output и websocket payload — недоверенные.
@@ -91,7 +143,7 @@ trigger дополнительно блокирует UPDATE/DELETE, но owner/
 Не повторно инициализировать существующий Docker volume с удалением данных. При старом superuser
 app account администратор должен провести controlled role migration; bootstrap не делает destructive reset.
 
-## Sessions и password design (PHASE 3)
+## Первоначальный session design (история PHASE1; актуальная реализация выше)
 - Opaque random 256-bit session secret в `__Host-taskflow_session`: Secure, HttpOnly, Path=/,
   без Domain; hash/HMAC SHA-256 token at rest, constant-time comparison, rotation при login/privilege changes.
 - TTL: idle7 дней, absolute30 дней как начальные CONFIGURABLE security defaults; revoke/logout all sessions,
@@ -118,7 +170,7 @@ Redis atomic per-IP/per-user/per-org limits; доверять X-Forwarded-For т
 | Mutations | 60/min/member, дополнительный org quota |
 | AI | 10/min/member + tokens/cost/org entitlement budget |
 | WS | 5 connections/min/IP, 30 messages/min/socket, 50 rooms/socket |
-Это архитектурные defaults, не действующий middleware и не фиксированные тарифные лимиты.
+Auth defaults реализованы выше; прочие доменные/AI/WS пределы остаются архитектурным планом, не тарифами.
 Redis unavailable: auth/mutation/AI fail closed или bounded local emergency limiter; публичный health
 не выдаёт private system details. 429 включает Retry-After. Avoid permanent account lockout DoS.
 
@@ -156,6 +208,8 @@ restore verified backup; backups/TLS/alerts/restore rehearsal — PHASE 14, се
 Integration-тесты используют реальный PG и rollback fixtures: tenant reads/writes, cross-org FK,
 same-workspace/project edges, UNIQUE/CHECK, append-only update/delete, own directory, membership gate,
 suspension/deleted org denial. Unit-тесты проверяют DTO и базовые role predicates/startup restriction.
-Это не browser penetration test и не доказательство готовой авторизации: HTTP guards/ACL/auth ещё нет.
+PHASE3 добавляет auth HTTP/browser security tests выше; это не полный penetration test или аудит будущих private-resource ACL.
 Перед выпуском: auth/IDOR matrix E2E, cache/WS revocation tests, dependency audit, fuzzing, upload scan,
 webhook replay/AI budget tests, DB non-owner grants checks, backups/retention/restore и security review.
+
+Auth tests isolate Redis in unique config-controlled namespaces (TTL cleanup), so integration traffic cannot exhaust browser token buckets. Request headers cannot choose a namespace; no FLUSHDB is used.

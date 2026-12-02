@@ -1,0 +1,7 @@
+
+dependencies:
++ express 5.3.0
+
+✓ Lockfile passes supply-chain policies
+
+Done in 305ms using pnpm v12.25.1

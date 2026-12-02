@@ -1,0 +1,235 @@
+NEW isolated PostgreSQL database: taskflow_phase3_replay_1796238441
+
+$ pnpm db:deploy
+$ pnpm --filter @taskflow/api db:deploy
+$ prisma migrate deploy
+◇ injected env (14) from ../../.env
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "taskflow_phase3_replay_1796238441", schema "public" at "127.0.0.1:5432"
+
+3 migrations found in prisma/migrations
+
+Applying migration `20261202173442_init_infrastructure`
+Applying migration `20261202175119_architecture`
+Applying migration `20261202185238_authentication_audit`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261202173442_init_infrastructure/
+    └─ migration.sql
+  └─ 20261202175119_architecture/
+    └─ migration.sql
+  └─ 20261202185238_authentication_audit/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+
+$ pnpm db:status
+$ pnpm --filter @taskflow/api db:status
+$ prisma migrate status
+◇ injected env (14) from ../../.env
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "taskflow_phase3_replay_1796238441", schema "public" at "127.0.0.1:5432"
+
+3 migrations found in prisma/migrations
+
+Database schema is up to date!
+
+$ pnpm test:integration
+$ pnpm --filter @taskflow/api test:integration
+$ node --env-file=../../.env --test test-integration/*.test.cjs
+TAP version 13
+# Subtest: register atomically creates owner organization; verification and login are required
+ok 1 - register atomically creates owner organization; verification and login are required
+  ---
+  duration_ms: 1429.256099
+  type: 'test'
+  ...
+# Subtest: enumeration-safe duplicate registration and unknown recovery have identical bodies
+ok 2 - enumeration-safe duplicate registration and unknown recovery have identical bodies
+  ---
+  duration_ms: 292.215517
+  type: 'test'
+  ...
+# Subtest: expired, wrong-purpose and replayed tokens cannot be consumed; concurrent use wins once
+ok 3 - expired, wrong-purpose and replayed tokens cannot be consumed; concurrent use wins once
+  ---
+  duration_ms: 440.808162
+  type: 'test'
+  ...
+# Subtest: password reset revokes every session, old password fails, new password works
+ok 4 - password reset revokes every session, old password fails, new password works
+  ---
+  duration_ms: 1559.57807
+  type: 'test'
+  ...
+# Subtest: rotation invalidates old cookie and CSRF binding; logout and revoke others are enforced
+ok 5 - rotation invalidates old cookie and CSRF binding; logout and revoke others are enforced
+  ---
+  duration_ms: 549.242792
+  type: 'test'
+  ...
+# Subtest: session IDOR and foreign organization scope are denied without revealing foreign sessions
+ok 6 - session IDOR and foreign organization scope are denied without revealing foreign sessions
+  ---
+  duration_ms: 602.630218
+  type: 'test'
+  ...
+# Subtest: idle/absolute expiry and soft-deleted users invalidate server sessions
+ok 7 - idle/absolute expiry and soft-deleted users invalidate server sessions
+  ---
+  duration_ms: 856.602356
+  type: 'test'
+  ...
+# Subtest: login Redis rate limiting is real, returns Retry-After, ignores spoofed forwarded IP
+ok 8 - login Redis rate limiting is real, returns Retry-After, ignores spoofed forwarded IP
+  ---
+  duration_ms: 5824.280735
+  type: 'test'
+  ...
+# Subtest: cross-origin, missing CSRF, overposting and huge JSON are rejected
+ok 9 - cross-origin, missing CSRF, overposting and huge JSON are rejected
+  ---
+  duration_ms: 8.907553
+  type: 'test'
+  ...
+# Subtest: auth audit persists success/failure and cannot be updated or deleted
+ok 10 - auth audit persists success/failure and cannot be updated or deleted
+  ---
+  duration_ms: 302.307728
+  type: 'test'
+  ...
+# Subtest: resending verification replaces the previous link
+ok 11 - resending verification replaces the previous link
+  ---
+  duration_ms: 165.601122
+  type: 'test'
+  ...
+# Subtest: suspended HTTP membership is denied by the actual session-derived RLS gate
+ok 12 - suspended HTTP membership is denied by the actual session-derived RLS gate
+  ---
+  duration_ms: 295.696514
+  type: 'test'
+  ...
+# Subtest: runtime DB identity cannot bypass FORCE RLS
+ok 13 - runtime DB identity cannot bypass FORCE RLS
+  ---
+  duration_ms: 68.173243
+  type: 'test'
+  ...
+# Subtest: RLS sees only scoped tenant and resets after transaction
+ok 14 - RLS sees only scoped tenant and resets after transaction
+  ---
+  duration_ms: 53.873395
+  type: 'test'
+  ...
+# Subtest: RLS blocks cross-tenant writes even with a known UUID
+ok 15 - RLS blocks cross-tenant writes even with a known UUID
+  ---
+  duration_ms: 14.563847
+  type: 'test'
+  ...
+# Subtest: compound FK rejects cross-organization project ID
+ok 16 - compound FK rejects cross-organization project ID
+  ---
+  duration_ms: 11.580681
+  type: 'test'
+  ...
+# Subtest: compound FK rejects cross-organization assignee ID
+ok 17 - compound FK rejects cross-organization assignee ID
+  ---
+  duration_ms: 14.124808
+  type: 'test'
+  ...
+# Subtest: project member must belong to the same workspace
+ok 18 - project member must belong to the same workspace
+  ---
+  duration_ms: 14.480698
+  type: 'test'
+  ...
+# Subtest: task dependency cannot point to itself
+ok 19 - task dependency cannot point to itself
+  ---
+  duration_ms: 11.27275
+  type: 'test'
+  ...
+# Subtest: calendar interval CHECK rejects negative interval
+ok 20 - calendar interval CHECK rejects negative interval
+  ---
+  duration_ms: 16.416867
+  type: 'test'
+  ...
+# Subtest: membership uniqueness is enforced
+ok 21 - membership uniqueness is enforced
+  ---
+  duration_ms: 11.27866
+  type: 'test'
+  ...
+# Subtest: audit rows cannot be updated
+ok 22 - audit rows cannot be updated
+  ---
+  duration_ms: 14.373118
+  type: 'test'
+  ...
+# Subtest: user-scoped directory reveals only own active organizations
+ok 23 - user-scoped directory reveals only own active organizations
+  ---
+  duration_ms: 12.864739
+  type: 'test'
+  ...
+# Subtest: tenant helper denies a non-member before invoking callback
+ok 24 - tenant helper denies a non-member before invoking callback
+  ---
+  duration_ms: 12.72754
+  type: 'test'
+  ...
+# Subtest: tenant helper accepts active membership and returns authorized role
+ok 25 - tenant helper accepts active membership and returns authorized role
+  ---
+  duration_ms: 13.526808
+  type: 'test'
+  ...
+# Subtest: audit rows cannot be deleted
+ok 26 - audit rows cannot be deleted
+  ---
+  duration_ms: 12.83811
+  type: 'test'
+  ...
+# Subtest: a suspended member cannot enter a tenant transaction
+ok 27 - a suspended member cannot enter a tenant transaction
+  ---
+  duration_ms: 15.587497
+  type: 'test'
+  ...
+# Subtest: a soft-deleted organization cannot enter a tenant transaction
+ok 28 - a soft-deleted organization cannot enter a tenant transaction
+  ---
+  duration_ms: 10.88675
+  type: 'test'
+  ...
+# Subtest: tag links cannot cross projects within an organization
+ok 29 - tag links cannot cross projects within an organization
+  ---
+  duration_ms: 11.431891
+  type: 'test'
+  ...
+# Subtest: real helper transaction resets pooled context after commit
+ok 30 - real helper transaction resets pooled context after commit
+  ---
+  duration_ms: 14.130868
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12609.292539

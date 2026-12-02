@@ -32,6 +32,7 @@ jobs:
           set -a; source .env; set +a
           PGHOST=127.0.0.1 PGPASSWORD="$POSTGRES_PASSWORD" bash infrastructure/postgres/01-app-role.sh
       - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @taskflow/api exec prisma validate
       - run: pnpm db:generate
       - run: pnpm db:deploy
       - run: pnpm --filter @taskflow/shared build

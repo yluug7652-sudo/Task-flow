@@ -1,8 +1,8 @@
 # TASKFLOW
 
-PHASE 2: дизайн-система и app shell поверх архитектурного фундамента, **не готовый продукт**.
-Навигация и `/design-system` работают; бизнес-функции показывают честные пустые состояния.
-PHASE 3 (аутентификация) НЕ начата и требует отдельного подтверждения.
+PHASE 3: работающая аутентификация поверх Quiet Current UI. Это **не готовый продукт**.
+Регистрация/подтверждение email/вход/сброс/выход/сессии работают. PHASE4 не начата.
+Бизнес-функции по-прежнему показывают честные пустые состояния.
 
 Дизайн: [DESIGN.md](DESIGN.md) → [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
 
@@ -26,7 +26,7 @@ pnpm --filter @taskflow/web start
 ```
 Web: http://127.0.0.1:3000; API: http://127.0.0.1:4000/health.
 Health returns `{"status":"ok","database":"up"}` only after a real SQL query.
-No sign-up, user data or external paid services exist at this phase.
+Start at http://127.0.0.1:3000/register. Open the real verification link in `.local/mail/*.json`, then log in. This is local file delivery, NOT external email.
 
 ## Разработка
 ```bash
@@ -74,8 +74,8 @@ Local sample credentials are public examples, not production secrets.
 Never commit `.env`, use these credentials in production, or expose DB/Redis ports.
 Docker images/CI execution have not been verified on the initial worker: Docker absent.
 Native PostgreSQL 15/Redis 7 are used there. API CORS uses one explicit origin.
-Production auth, RBAC, rate limits, deploy, backups and security audit belong to later phases.
-No AI/email/billing/OAuth credentials are needed now.
+Auth/CSRF/Redis limits are implemented. Business RBAC/ACL, deployment, backups and full security audit remain later phases.
+No AI/billing/OAuth credentials needed. Local file mail needs no key; production requires real SMTP_URL/sender and HTTPS/Secure cookies.
 
 ## Продолжение на worker
 Worker id: `ws-Q5GEhA9MDgdVk8hQZY4SF6`; source: `/workspace/taskflow`.
@@ -97,7 +97,7 @@ ESLint 10.16.0 использует recommended TS, официальный Next 
 BullMQ и WebSocket transport остаются будущими фазами. Shared/API unit используют node:test;
 web — Vitest/jsdom. Все прямые версии: `docs/DEPENDENCIES.md`.
 
-## PHASE 1: архитектура и важные изменения
+## PHASE 1: архитектура и важные изменения (история)
 - `docs/ARCHITECTURE.md`, `docs/API.md`, `docs/SECURITY_MODEL.md`: design contracts и границы реализации.
 - 31 Prisma model, composite tenant FK, FORCE RLS на Organization и 24 tenant-таблицах.
 - Только `/health` реально exposed; доменные модули пока без контроллеров.
@@ -111,7 +111,7 @@ web — Vitest/jsdom. Все прямые версии: `docs/DEPENDENCIES.md`.
 - `docs/checks/phase1` — реальные логи текущей фазы; `docs/checks` без подпапки — исторические PHASE 0.
 
 
-## PHASE 2: дизайн-система
+## PHASE 2: дизайн-система (история)
 - `apps/web/src/app/globals.css` — единственный источник токенов.
 - `apps/web/src/components/ui/` — shadcn-style компоненты поверх Radix, cmdk, Framer Motion.
 - `/` — честное состояние приложения; `/design-system` — интерактивная витрина.
@@ -122,3 +122,26 @@ web — Vitest/jsdom. Все прямые версии: `docs/DEPENDENCIES.md`.
   реальные клики, focus restoration и reduced motion. Скриншоты: `docs/checks/phase2/screens`.
 - Для чистого checkout: `pnpm install --frozen-lockfile && pnpm db:generate && pnpm build`;
   затем browser install и `pnpm test:e2e`. Typecheck с Next types выполняется после generate/build.
+
+
+## PHASE 3: authentication workflow
+- Public `/login`, `/register`, `/forgot-password`, `/reset-password`, `/verify-email`, `/resend-verification`.
+- Все app routes требуют verified server session. `/settings`: own session list, rotate, revoke, logout.
+- Browser `/api/auth/*` → same-origin Next BFF → private Nest `/auth/*`.
+  Direct API expects explicit Origin + CSRF on every POST. No test bypass endpoints.
+- Use **127.0.0.1**, not localhost: WEB_ORIGIN must exactly match, without trailing slash/path.
+- Development email: private `.local/mail/*.json` (contains real local single-use action links).
+  Verification/reset links use fragments; open in browser then explicitly confirm.
+  Never commit/serve mail or `.local/e2e-state.json`. ZIP excludes them.
+- Production: MAIL_TRANSPORT=smtp, SMTP_URL from provider secret manager, MAIL_FROM verified sender,
+  WEB_ORIGIN=https://your-app, AUTH_COOKIE_SECURE=true; API refuses insecure/file-mail production startup.
+  SMTP TLS transport is implemented, NOT live-provider verified; no production deployment claim.
+- Redis required; auth fails closed if unavailable. Behind BFF IP counters conservatively share loopback;
+  do not enable untrusted proxy headers; see SECURITY_MODEL deployment limitations before public launch.
+- Tests require idle3000/4000/4100. Integration starts real API4100. Playwright starts API4000+web3000,
+  authenticates a real test identity through real file email, then runs auth + all previous UI regressions.
+  Test subprocess raises IP/member limits only (production defaults unchanged); email10/15min limit tested.
+- Auth integration fixtures soft-delete/revoke; immutable audit intentionally remains in dev DB.
+  Test filenames/data are not production mocks. No password, raw session token or mail content in report artifacts.
+
+Auth tests isolate Redis in unique config-controlled namespaces (TTL cleanup), so integration traffic cannot exhaust browser token buckets. Request headers cannot choose a namespace; no FLUSHDB is used.

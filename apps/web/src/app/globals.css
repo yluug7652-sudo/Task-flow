@@ -129,7 +129,7 @@ button,
 input,
 textarea,
 select {
-  font: inherit;
+  font-family: inherit;
 }
 button,
 a {
@@ -362,4 +362,15 @@ svg {
   bottom: 0;
   height: var(--focus-width);
   background: var(--primary);
+}
+
+/* Authentication: an operational split, same Quiet Current values. */
+@layer components {
+ .auth-layout { @apply min-h-dvh lg:grid lg:grid-cols-2; }
+ .auth-story { @apply hidden min-h-dvh flex-col bg-sidebar p-12 xl:p-16 lg:flex; }
+ .auth-main { @apply flex min-h-dvh flex-col items-center justify-center px-6 py-10 sm:px-12 lg:items-center lg:px-12; }
+ .auth-orbit { @apply relative mt-12 flex h-44 max-w-sheet items-center justify-center overflow-hidden; background:var(--gradient-glow); }
+ .auth-orbit-core { @apply z-10 inline-flex size-24 rotate-6 items-center justify-center rounded-xl bg-raised text-primary; box-shadow:var(--shadow-card); }
+ .auth-orbit>span { @apply absolute h-px w-full bg-border; transform:rotate(-12deg); }
+ .auth-orbit>span:last-child { transform:rotate(12deg); }
 }

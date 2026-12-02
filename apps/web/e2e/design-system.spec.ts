@@ -1,3 +1,4 @@
+import { writeFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs/promises";
@@ -18,7 +19,7 @@ const routes = [
   "/admin",
   "/design-system",
 ];
-const screenshots = "../../docs/checks/phase2/screens";
+const screenshots = "../../docs/checks/phase3/screens";
 test("all routes answer, have real headings, no invented product records", async ({
   page,
 }) => {
@@ -28,7 +29,7 @@ test("all routes answer, have real headings, no invented product records", async
     const response = await page.goto(route);
     expect(response?.status()).toBe(200);
     await expect(page.locator("main h1")).toBeVisible();
-    if (!["/", "/design-system"].includes(route))
+    if (!["/", "/design-system", "/settings"].includes(route))
       await expect(page.getByText(/Появится в фазе/)).toBeVisible();
   }
   expect(errors).toEqual([]);
@@ -54,7 +55,7 @@ for (const width of [1440, 834, 390]) {
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
         .analyze();
       await fs.writeFile(
-        `../../docs/checks/phase2/axe-${name}-${width}.json`,
+        `../../docs/checks/phase3/axe-${name}-${width}.json`,
         JSON.stringify(a11y, null, 2),
       );
       expect(a11y.violations).toEqual([]);
@@ -84,7 +85,7 @@ for (const width of [1440, 834, 390]) {
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
         .analyze();
       await fs.writeFile(
-        `../../docs/checks/phase2/axe-${name}-${width}.json`,
+        `../../docs/checks/phase3/axe-${name}-${width}.json`,
         JSON.stringify(result, null, 2),
       );
       expect(result.violations).toEqual([]);
@@ -325,12 +326,47 @@ test("Проекты naming and fixed sidebar remain correct on a long page", as
   await expect(
     sidebar.getByRole("button", { name: "О текущей версии" }),
   ).toBeInViewport();
+  await expect(sidebar.getByText("PHASE 3", { exact: false })).toBeVisible();
+  await sidebar.getByRole("button", { name: "О текущей версии" }).click();
+  await expect(page.getByText("PHASE 3 — вход и управление сессиями")).toBeVisible();
+  await expect(page.getByText("Вход и безопасность появятся в фазе 3.")).toHaveCount(0);
+  await page.keyboard.press("Escape");
   await fs.writeFile(
-    "../../docs/checks/phase2/sidebar-geometry.json",
+    "../../docs/checks/phase3/sidebar-geometry.json",
     JSON.stringify({ before, after }, null, 2),
   );
   await page.screenshot({
     path: `${screenshots}/sidebar-bottom-1440.png`,
     animations: "disabled",
   });
+});
+
+test("account security screen is responsive and accessible", async ({
+  page,
+}) => {
+  for (const width of [1440, 834, 390]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto("/settings");
+    await page.evaluate(() => document.fonts.ready);
+    await expect(
+      page.getByRole("heading", { name: "Активные сессии" }),
+    ).toBeVisible();
+    const axe = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+      .analyze();
+    await writeFile(
+      "../../docs/checks/phase3/axe-settings-" + width + ".json",
+      JSON.stringify(axe, null, 2),
+    );
+    expect(axe.violations).toEqual([]);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await page.screenshot({
+      path: "../../docs/checks/phase3/screens/settings-" + width + ".png",
+      fullPage: true,
+    });
+  }
 });

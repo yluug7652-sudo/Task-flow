@@ -86,6 +86,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex h-full min-h-0 flex-col">
       <Link
+        prefetch={false}
         href="/"
         onClick={onNavigate}
         aria-label="TASKFLOW — обзор"
@@ -98,7 +99,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         <Layers3 className="text-muted" size={18} aria-hidden="true" />
         <div>
           <p className="text-sm font-medium">Рабочая среда</p>
-          <p className="text-xs text-muted">Локальный просмотр</p>
+          <p className="text-xs text-muted">Личный аккаунт</p>
         </div>
         <span
           className="ml-auto size-1.5 rounded-full bg-primary"
@@ -117,6 +118,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                 .filter((item) => item.group === group)
                 .map((item) => (
                   <Link
+                    prefetch={false}
                     key={item.href}
                     href={item.href}
                     onClick={onNavigate}
@@ -175,7 +177,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           <ArrowUpRight size={14} className="ml-auto" aria-hidden="true" />
         </Button>
         <p className="px-3 pt-2 text-xs text-subtle">
-          Интерфейс v0.2 <span className="px-1">·</span> PHASE 2
+          Версия 0.3 <span className="px-1">·</span> PHASE 3
         </p>
       </div>
       <Dialog open={help} onOpenChange={setHelp}>
@@ -190,7 +192,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               Основа для будущей работы
             </DialogTitle>
             <DialogDescription className="text-sm text-muted">
-              Сейчас доступна дизайн-система и навигация. Это не готовый SaaS.
+              Доступны дизайн-система, вход и управление сессиями. Бизнес-модули ещё в разработке.
             </DialogDescription>
           </DialogHeader>
           <ul className="space-y-3 text-sm">
@@ -198,6 +200,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               "PHASE 0 — окружение подготовлено",
               "PHASE 1 — архитектура подготовлена",
               "PHASE 2 — интерфейс и компоненты",
+              "PHASE 3 — вход и управление сессиями",
             ].map((text) => (
               <li className="flex items-center gap-3" key={text}>
                 <Check size={16} className="text-primary" aria-hidden="true" />
@@ -206,8 +209,8 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             ))}
           </ul>
           <p className="mt-5 text-sm text-muted">
-            Вход и безопасность появятся в фазе 3. Личные данные ещё не
-            подключены.
+            Регистрация, подтверждение почты и восстановление пароля работают.
+            Управление задачами появится в фазе 4.
           </p>
         </DialogContent>
       </Dialog>
@@ -299,7 +302,7 @@ export function AppShell({ children }: React.PropsWithChildren) {
                   </kbd>
                   <span className="hidden h-5 w-px bg-border sm:block" />
                   <Badge tone="primary" className="hidden sm:inline-flex">
-                    Режим просмотра
+                    PHASE 3
                   </Badge>
                   <BrandMark className="size-8 lg:hidden" />
                 </div>
@@ -323,6 +326,7 @@ export function AppShell({ children }: React.PropsWithChildren) {
                 navigation[7]!,
               ].map((item) => (
                 <Link
+                  prefetch={false}
                   key={item.href}
                   href={item.href}
                   aria-current={pathname === item.href ? "page" : undefined}
@@ -406,7 +410,7 @@ export function AppShell({ children }: React.PropsWithChildren) {
                             {item.label}
                           </span>
                           <span className="text-xs text-muted">
-                            {item.phase === 2
+                            {item.phase <= 3
                               ? "Доступно"
                               : `Фаза ${item.phase}`}
                           </span>

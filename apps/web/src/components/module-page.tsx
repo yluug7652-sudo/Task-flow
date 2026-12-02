@@ -97,7 +97,7 @@ export function ModulePage({ href = "/" }: { href?: string }) {
         <div>
           <div className="mb-3 flex items-center gap-2 text-xs text-muted">
             <span className="size-1.5 rounded-full bg-primary" />
-            <span>Рабочая среда · Дизайн-превью</span>
+            <span>Рабочая среда · Ранняя версия</span>
           </div>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             {isHome ? "Обзор пространства" : item.label}
@@ -108,7 +108,7 @@ export function ModulePage({ href = "/" }: { href?: string }) {
               : item.summary}
           </p>
         </div>
-        <Badge tone="primary">PHASE 2 · Интерфейс</Badge>
+        <Badge tone="primary">PHASE 3 · Аутентификация</Badge>
       </div>
       <section
         aria-labelledby="empty-title"
@@ -142,7 +142,7 @@ export function ModulePage({ href = "/" }: { href?: string }) {
             </h2>
             <p className="max-w-md text-sm leading-relaxed text-muted">
               {isHome
-                ? "Система ещё не подключена к вашим задачам. Сейчас готовы архитектура, интерфейс и библиотека компонентов. Управление задачами появится в фазе 4."
+                ? "Система ещё не подключена к вашим задачам. Сейчас готовы архитектура, интерфейс, вход и управление сессиями. Управление задачами появится в фазе 4."
                 : `Раздел «${item.label}» появится в фазе ${item.phase}. Здесь пока нет подключённых данных и действий. Мы не подменяем будущую функциональность демонстрационными записями.`}
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -177,20 +177,20 @@ export function ModulePage({ href = "/" }: { href?: string }) {
             {
               step: "02",
               title: "Продуманный интерфейс",
-              detail: "Текущая фаза",
-              done: false,
+              detail: "Компоненты и навигация",
+              done: true,
             },
             {
               step: "03",
               title: "Вход и безопасность",
-              detail: "Следующий этап",
-              done: false,
+              detail: "Вход и сессии работают",
+              done: true,
             },
           ].map((v, i) => (
             <div key={v.step} className="flex items-center gap-3">
               <span
                 className={
-                  i === 1
+                  i === 2
                     ? "flex size-8 items-center justify-center rounded-sm bg-primary-tint font-mono text-xs text-primary"
                     : "flex size-8 items-center justify-center rounded-sm bg-surface font-mono text-xs text-subtle"
                 }
@@ -204,7 +204,7 @@ export function ModulePage({ href = "/" }: { href?: string }) {
               <div>
                 <p
                   className={
-                    i === 1
+                    i === 2
                       ? "text-sm font-medium text-foreground"
                       : "text-sm font-medium text-muted"
                   }
@@ -249,13 +249,14 @@ export function ModulePage({ href = "/" }: { href?: string }) {
                 {
                   href: "/settings",
                   label: "Безопасность — сначала",
-                  summary: "Вход и управление сессиями появятся в фазе 3.",
+                  summary: "Управляйте активными сессиями и доступом к аккаунту.",
                   icon: Check,
                   phase: 3,
                 },
               ]
           ).map((link) => (
             <Link
+              prefetch={false}
               key={link.href}
               href={link.href}
               className="state group rounded-lg bg-surface p-5 hover:bg-raised"
@@ -263,7 +264,7 @@ export function ModulePage({ href = "/" }: { href?: string }) {
               <div className="mb-5 flex items-center justify-between">
                 <link.icon
                   size={20}
-                  className={link.phase === 2 ? "text-primary" : "text-muted"}
+                  className={link.phase <= 3 ? "text-primary" : "text-muted"}
                   aria-hidden="true"
                 />
                 <ArrowUpRight
@@ -286,6 +287,7 @@ export function ModulePage({ href = "/" }: { href?: string }) {
           Осознанные действия.
         </span>
         <Link
+          prefetch={false}
           href="/design-system"
           className="state inline-flex min-h-11 items-center gap-2 rounded-sm px-2 text-muted hover:bg-surface hover:text-primary"
         >

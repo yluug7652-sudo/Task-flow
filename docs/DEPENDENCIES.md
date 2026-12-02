@@ -1,46 +1,52 @@
-# Установленные прямые зависимости
+# TASKFLOW dependency inventory — PHASE 3
 
-Версии зафиксированы точно; транзитивные версии — pnpm-lock.yaml.
-PHASE 2 registry snapshot: `docs/checks/phase2/registry-versions.json`.
+Exact direct versions from package manifests; lockfile records transitive packages.
 
-## taskflow
+## package.json
 
-| Пакет | Версия | Тип |
+| Package | Version | Kind |
 |---|---|---|
-| `typescript` | `6.0.3` | devDependencies |
-| `eslint` | `10.16.0` | devDependencies |
 | `@eslint/js` | `10.0.1` | devDependencies |
-| `typescript-eslint` | `8.74.0` | devDependencies |
 | `@types/node` | `22.20.7` | devDependencies |
+| `eslint` | `10.16.0` | devDependencies |
+| `typescript` | `6.0.3` | devDependencies |
+| `typescript-eslint` | `8.74.0` | devDependencies |
 
-## @taskflow/api
+## apps/api/package.json
 
-| Пакет | Версия | Тип |
+| Package | Version | Kind |
 |---|---|---|
 | `@nestjs/common` | `12.6.3` | dependencies |
+| `@nestjs/config` | `12.1.1` | dependencies |
 | `@nestjs/core` | `12.6.3` | dependencies |
 | `@nestjs/platform-express` | `12.6.3` | dependencies |
-| `@nestjs/config` | `12.1.1` | dependencies |
-| `@prisma/client` | `7.10.1` | dependencies |
 | `@prisma/adapter-pg` | `7.10.1` | dependencies |
+| `@prisma/client` | `7.10.1` | dependencies |
 | `@taskflow/shared` | `workspace:*` | dependencies |
+| `argon2` | `0.45.2` | dependencies |
 | `class-transformer` | `0.5.1` | dependencies |
 | `class-validator` | `0.15.1` | dependencies |
+| `express` | `5.3.0` | dependencies |
+| `nodemailer` | `10.6.2` | dependencies |
 | `pg` | `8.23.1` | dependencies |
+| `redis` | `6.4.0` | dependencies |
 | `reflect-metadata` | `0.2.2` | dependencies |
 | `rxjs` | `7.8.2` | dependencies |
 | `zod` | `4.6.7` | dependencies |
-| `@taskflow/config` | `workspace:*` | devDependencies |
-| `@types/pg` | `8.23.1` | devDependencies |
-| `prisma` | `7.10.1` | devDependencies |
-| `dotenv` | `18.0.10` | devDependencies |
 | `@nestjs/cli` | `12.0.15` | devDependencies |
+| `@taskflow/config` | `workspace:*` | devDependencies |
+| `@types/express` | `5.0.6` | devDependencies |
+| `@types/nodemailer` | `8.0.2` | devDependencies |
+| `@types/pg` | `8.23.1` | devDependencies |
+| `dotenv` | `18.0.10` | devDependencies |
+| `prisma` | `7.10.1` | devDependencies |
 
-## @taskflow/web
+## apps/web/package.json
 
-| Пакет | Версия | Тип |
+| Package | Version | Kind |
 |---|---|---|
 | `@fontsource-variable/manrope` | `5.3.0` | dependencies |
+| `@taskflow/shared` | `workspace:*` | dependencies |
 | `class-variance-authority` | `0.7.1` | dependencies |
 | `clsx` | `2.1.1` | dependencies |
 | `cmdk` | `1.1.1` | dependencies |
@@ -69,14 +75,14 @@ PHASE 2 registry snapshot: `docs/checks/phase2/registry-versions.json`.
 | `tailwindcss` | `4.3.5` | devDependencies |
 | `vitest` | `5.1.2` | devDependencies |
 
-## @taskflow/config
+## packages/shared/package.json
 
-| Пакет | Версия | Тип |
-|---|---|---|
-
-## @taskflow/shared
-
-| Пакет | Версия | Тип |
+| Package | Version | Kind |
 |---|---|---|
 | `zod` | `4.6.7` | dependencies |
 | `@taskflow/config` | `workspace:*` | devDependencies |
+
+## packages/config/package.json
+
+| Package | Version | Kind |
+|---|---|---|

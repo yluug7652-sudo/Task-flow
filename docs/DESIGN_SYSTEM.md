@@ -145,3 +145,12 @@ Sidebar использует `position: fixed; top: 0; bottom: 0`: его выс
 Отдельный Playwright regression проверяет top=0, bottom=innerHeight до и после
 прокрутки длинной витрины, видимость нижней справки и сохраняет bottom viewport PNG.
 Измерения: `docs/checks/phase2/sidebar-geometry.json`.
+
+
+## PHASE 3 authentication extension
+Quiet Current сохранён. Content structure: public login → register/email confirmation → workspace;
+recovery/reset — отдельная короткая ветка; sessions — действующая часть Settings.
+1440 split identity/form, 834/390 — focused centered single column. Не landing page и не новая тема.
+Все значения из globals.css; auth orbit — производная прежнего flow signature, без нового цвета.
+После первого review выровнен tablet form по центру, исправлен font shorthand, перекрывавший token typography.
+Error/success/pending states, password visibility и возврат ко входу работают, без внешних font requests.

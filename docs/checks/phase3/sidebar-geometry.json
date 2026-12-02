@@ -1,0 +1,20 @@
+{
+  "before": {
+    "position": "fixed",
+    "top": 0,
+    "bottom": 1000,
+    "height": 1000,
+    "viewport": 1000,
+    "scrollY": 0,
+    "documentHeight": 1499
+  },
+  "after": {
+    "position": "fixed",
+    "top": 0,
+    "bottom": 1000,
+    "height": 1000,
+    "viewport": 1000,
+    "scrollY": 499,
+    "documentHeight": 1499
+  }
+}

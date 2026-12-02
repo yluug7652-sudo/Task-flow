@@ -1,10 +1,42 @@
 # TASKFLOW REST + WebSocket контракт v1
 
-## Что реально работает
-**Только GET `/health`** — технический readiness без пользовательских данных.
-200 `{"status":"ok","database":"up"}` после SELECT 1; 503 — стандартная sanitized Nest error.
-Остальные маршруты и единый error envelope ниже — **design contract, ещё не реализованы**.
-Префикс `/v1` будет добавлен бизнес-контроллерам; health остаётся вне него.
+## Что реально работает — PHASE 3
+`GET /health`, auth endpoints ниже и `GET /organizations/:organizationId/context`.
+Browser использует same-origin Next proxy `/api/<путь>`; Nest API остаётся на loopback.
+Доменные `/v1` и WebSocket ниже — будущий design contract, не реализованная логика.
+
+### Действующий auth контракт
+Все ответы `Cache-Control: no-store`. Для POST сначала `GET /auth/csrf` → `{token}`;
+сохранить HttpOnly csrf cookie и отправить `Origin: <WEB_ORIGIN>`, `X-CSRF-Token: <token>`.
+CSRF привязан к текущей session cookie; получать заново после login/rotate/logout.
+Session — opaque HttpOnly cookie, никаких bearer/localStorage tokens.
+
+| Метод + путь Nest (в browser добавить /api) | Тело / результат |
+|---|---|
+| GET /auth/csrf | `{token}` и HttpOnly csrf seed cookie |
+| POST /auth/register | strict `{email,displayName,password}`; 202 generic, атомарно User+Organization+OWNER+audit+verification token |
+| POST /auth/login | strict `{email,password}`; 200 `{message}` + cookie; непроверенный email/неверный пароль/нет аккаунта → одинаковый 401 |
+| POST /auth/logout | `{}`; текущая сессия revoked, cookie очищена |
+| GET /auth/me | `{user:{id,email,displayName,emailVerified},organizations:[{role,organization:{id,name}}],currentSessionId}` |
+| GET /auth/sessions | `{sessions:[{id,createdAt,lastSeenAt,expiresAt}],currentSessionId}`; только own active, последние100 |
+| POST /auth/rotate | `{}`; старая cookie немедленно недействительна, новая случайная secret |
+| POST /auth/sessions/:id/revoke | `{}`; own-only, одинаковый200 для чужой/отсутствующей UUID без раскрытия существования |
+| POST /auth/sessions/revoke-others | `{}`; все own sessions кроме текущей, `{message,revoked}` |
+| POST /auth/forgot-password | strict `{email}`; generic202 |
+| POST /auth/resend-verification | strict `{email}`; generic202, предыдущая ссылка инвалидируется |
+| POST /auth/reset-password | strict `{token,password}`; single-use reset token, все сессии отзываются |
+| POST /auth/verify-email | strict `{token}`; single-use verification token |
+| GET /organizations/:organizationId/context | verified session → tenant transaction/member gate → `{organization:{id,name},role}`; чужая/suspended org403 |
+
+Пароль12..128 символов при register/reset; login1..128. Email lowercased, max254.
+Токены256-bit, SHA256 в DB, verification24h/reset30min по умолчанию.
+Ошибка auth сейчас sanitized Nest-style `{statusCode,message,error?}`, 429 дополнительно
+`retryAfter` и заголовок `Retry-After`. Будущий единый envelope ниже к auth пока НЕ относится.
+400 invalid DTO/token, 401 invalid session/credentials, 403 CSRF/scope, 429 Redis limit, 503 transport/DB/Redis unavailable.
+Письма dev — реальные private JSON файлы `.local/mail`; это не отправка в интернет.
+Production SMTP реализован за MailTransport, но внешний провайдер не настроен и не тестировался.
+При сбое отправки503, не fake success; после commit пользователь может запросить новое письмо.
+Delivery не является durable queue/exactly-once — очередь/ретраи относятся к PHASE8.
 
 ## Общие правила
 - JSON UTF-8, HTTPS/WSS в production. UUID path ids; datetimes ISO8601 с offset, сервер выдаёт UTC Z.
@@ -42,7 +74,7 @@
 Trace/request id создаётся сервером; клиентский header валидируется или заменяется.
 API error filter и OpenAPI generation появятся при первых бизнес-контроллерах.
 
-## Каталог запланированных маршрутов
+## Каталог запланированных маршрутов (не действующий auth URL)
 `O = /v1/organizations/{orgId}`. Доступ по SECURITY_MODEL.md; никакой route не public по умолчанию.
 
 | Область | Метод + путь | Назначение / ключевые условия |
