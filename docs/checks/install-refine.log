@@ -1,0 +1,15 @@
+Progress: resolved 0, reused 1, downloaded 0, added 0
+Progress: resolved 76, reused 254, downloaded 71, added 76, done
+Packages: +76 -5 (78% reused)
+↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-----
+
+devDependencies:
++ @nestjs/cli 12.0.15  in @taskflow/api
+↓ @types/node 26.6.11 → 22.20.7
+
+✓ Lockfile passes supply-chain policies
+✓ 1 dependency was built: prisma@7.10.1
+✗ 1 package is deprecated: eslint@9.39.5 (see "pnpm audit deprecations")
+· 1 dependency has a newer version: @types/node (see "pnpm outdated")
+
+Done in 824ms using pnpm v12.25.1

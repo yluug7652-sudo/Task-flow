@@ -1,0 +1,16 @@
+                                                           version                                                           
+-----------------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 15.20 (Debian 15.20-0+deb12u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+(1 row)
+
+           migration_name           | applied 
+------------------------------------+---------
+ 20261202173442_init_infrastructure | t
+(1 row)
+
+     tablename      
+--------------------
+ _prisma_migrations
+ SystemMetadata
+(2 rows)
+

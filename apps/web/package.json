@@ -1,0 +1,31 @@
+{
+  "name": "@taskflow/web",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "tailwind-merge": "3.7.3",
+    "radix-ui": "1.8.1",
+    "lucide-react": "1.86.0"
+  },
+  "devDependencies": {
+    "@taskflow/config": "workspace:*",
+    "@tailwindcss/postcss": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@next/eslint-plugin-next": "16.5.0",
+    "eslint-plugin-react-hooks": "7.1.1"
+  }
+}

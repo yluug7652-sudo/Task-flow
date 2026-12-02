@@ -1,0 +1,17 @@
+command	exit_code
+pnpm install --frozen-lockfile	0
+pnpm db:generate	0
+pnpm db:deploy	0
+pnpm db:status	0
+pnpm peers check	0
+pnpm --filter @taskflow/shared build	0
+pnpm typecheck	0
+pnpm lint	0
+pnpm test	0
+pnpm build	0
+pnpm check:services	0
+redis-cli ping	0
+pnpm --filter @taskflow/api exec prisma validate	0
+pnpm db:deploy	0
+pnpm db:migrate --name init_infrastructure (see migrate.log)	0
+native PostgreSQL stop/start + HTTP failure/recovery (health-negative.log)	0

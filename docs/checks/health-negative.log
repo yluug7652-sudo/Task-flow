@@ -1,0 +1,3 @@
+curl: (7) Failed to connect to 127.0.0.1 port 4000 after 0 ms: Couldn't connect to server
+{"status":"ok","database":"up"}Database stopped: health returns sanitized HTTP 503: PASS
+Database restarted: health recovers to HTTP 200: PASS
