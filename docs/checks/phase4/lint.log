@@ -1,7 +1,0 @@
-$ pnpm -r lint
-packages/shared lint$ eslint src
-packages/shared lint: Done
-apps/api lint$ eslint src prisma.config.ts
-apps/web lint$ eslint .
-apps/api lint: Done
-apps/web lint: Done

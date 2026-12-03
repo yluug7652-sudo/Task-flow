@@ -1,2 +1,0 @@
-git diff --cached --check: PASS (raw docs/checks output has whitespace attribute disabled)
-bash -n smoke/bootstrap scripts: PASS

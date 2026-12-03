@@ -1,82 +1,0 @@
-Installing dependencies...
-Hit:1 http://deb.debian.org/debian bookworm InRelease
-Hit:2 http://deb.debian.org/debian bookworm-updates InRelease
-Hit:3 http://deb.debian.org/debian-security bookworm-security InRelease
-Hit:4 https://cli.github.com/packages stable InRelease
-Hit:5 https://deb.nodesource.com/node_22.x nodistro InRelease
-Reading package lists...
-Reading package lists...
-Building dependency tree...
-Reading state information...
-libasound2 is already the newest version (1.2.8-1+b1).
-libatk-bridge2.0-0 is already the newest version (2.46.0-5).
-libatk1.0-0 is already the newest version (2.46.0-5).
-libatspi2.0-0 is already the newest version (2.46.0-5).
-libcairo2 is already the newest version (1.16.0-7).
-libdbus-1-3 is already the newest version (1.14.10-1~deb12u1).
-libdrm2 is already the newest version (2.4.114-1+b1).
-libgbm1 is already the newest version (22.3.6-1+deb12u2).
-libglib2.0-0 is already the newest version (2.74.6-2+deb12u9).
-libnspr4 is already the newest version (2:4.35-1).
-libnss3 is already the newest version (2:3.87.1-1+deb12u4).
-libpango-1.0-0 is already the newest version (1.50.12+ds-1).
-libx11-6 is already the newest version (2:1.8.4-2+deb12u2).
-libxcb1 is already the newest version (1.15-1).
-libxcomposite1 is already the newest version (1:0.4.5-1).
-libxdamage1 is already the newest version (1:1.1.6-1).
-libxext6 is already the newest version (2:1.3.4-1+b1).
-libxfixes3 is already the newest version (1:6.0.0-2).
-libxkbcommon0 is already the newest version (1.5.0-1).
-libxrandr2 is already the newest version (2:1.5.2-2+b1).
-xvfb is already the newest version (2:21.1.7-3+deb12u13).
-fonts-noto-color-emoji is already the newest version (2.042-0+deb12u1).
-fonts-unifont is already the newest version (1:15.0.01-2).
-libfontconfig1 is already the newest version (2.14.1-4).
-libfreetype6 is already the newest version (2.12.1+dfsg-5+deb12u4).
-xfonts-scalable is already the newest version (1:1.0.3-1.3).
-fonts-liberation is already the newest version (1:1.07.4-11).
-fonts-ipafont-gothic is already the newest version (00303-23).
-fonts-wqy-zenhei is already the newest version (0.9.45-8).
-fonts-tlwg-loma-otf is already the newest version (1:0.7.3-1).
-fonts-freefont-ttf is already the newest version (20120503-10).
-Suggested packages:
-  cups-common
-The following packages will be upgraded:
-  libcups2
-1 upgraded, 0 newly installed, 0 to remove and 19 not upgraded.
-Need to get 246 kB of archives.
-After this operation, 0 B of additional disk space will be used.
-Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 libcups2 amd64 2.4.2-3+deb12u11 [246 kB]
-debconf: delaying package configuration, since apt-utils is not installed
-Fetched 246 kB in 0s (21.2 MB/s)
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 41150 files and directories currently installed.)
-Preparing to unpack .../libcups2_2.4.2-3+deb12u11_amd64.deb ...
-Unpacking libcups2:amd64 (2.4.2-3+deb12u11) over (2.4.2-3+deb12u10) ...
-Setting up libcups2:amd64 (2.4.2-3+deb12u11) ...
-Processing triggers for libc-bin (2.36-9+deb12u14) ...
-Downloading Chrome for Testing 159.0.8154.6 (playwright chromium v1255)[2m from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-linux64.zip[22m
-|                                                                                |   0% of 199.3 MiB
-|■■■■■■■■                                                                        |  10% of 199.3 MiB
-|■■■■■■■■■■■■■■■■                                                                |  20% of 199.3 MiB
-|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 199.3 MiB
-|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 199.3 MiB
-|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 199.3 MiB
-|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 199.3 MiB
-|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 199.3 MiB
-|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 199.3 MiB
-|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 199.3 MiB
-|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 199.3 MiB
-Chrome for Testing 159.0.8154.6 (playwright chromium v1255) downloaded to /root/.cache/ms-playwright/chromium-1255
-Downloading Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255)[2m from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-headless-shell-linux64.zip[22m
-|                                                                                |   0% of 125.7 MiB
-|■■■■■■■■                                                                        |  10% of 125.7 MiB
-|■■■■■■■■■■■■■■■■                                                                |  20% of 125.7 MiB
-|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 125.7 MiB
-|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 125.7 MiB
-|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 125.7 MiB
-|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 125.7 MiB
-|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 125.7 MiB
-|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 125.7 MiB
-|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 125.7 MiB
-|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 125.7 MiB
-Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) downloaded to /root/.cache/ms-playwright/chromium_headless_shell-1255

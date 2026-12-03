@@ -1,4 +1,0 @@
-apps/web/src/components/calendar-workspace.tsx 147ms
-apps/web/src/components/app-shell.tsx 22ms (unchanged)
-apps/web/e2e/calendar.spec.ts 47ms (unchanged)
-Done in 308ms using pnpm v12.25.1

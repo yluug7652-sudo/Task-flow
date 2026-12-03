@@ -1,3 +1,0 @@
-TASKFLOW worker ready
-{"level":"info","event":"outbox.published","at":"2026-12-03T07:24:17.485Z","id":"43322ab1-d976-4dca-9059-8b929126eb5d","type":"organization.settings_updated","attempt":1,"outcome":"no-handler"}
-{"level":"warn","event":"reminders.plan_failed","at":"2026-12-03T07:24:17.995Z","organizationId":"306d617c-5201-4f3b-87dd-30729183d4c1","code":"MAIL_P2028"}

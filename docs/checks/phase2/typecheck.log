@@ -1,8 +1,0 @@
-$ pnpm typecheck
-$ pnpm -r typecheck
-packages/shared typecheck$ tsc --noEmit -p tsconfig.json
-apps/web typecheck$ tsc --noEmit
-packages/shared typecheck: Done
-apps/api typecheck$ tsc --noEmit -p tsconfig.json
-apps/api typecheck: Done
-apps/web typecheck: Done

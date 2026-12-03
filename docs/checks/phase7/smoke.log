@@ -1,4 +1,0 @@
-$ bash scripts/check-services.sh docs/checks/phase7
-curl: (7) Failed to connect to 127.0.0.1 port 4000 after 0 ms: Couldn't connect to server
-API readiness + live PostgreSQL query: PASS
-Web HTTP 200 + TASKFLOW HTML: PASS
