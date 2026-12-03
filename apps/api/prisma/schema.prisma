@@ -114,6 +114,12 @@ enum AIUsageStatus {
   FAILED
 }
 
+enum AiSuggestionStatus {
+  PENDING
+  APPLIED
+  DISMISSED
+}
+
 enum AuthTokenPurpose {
   EMAIL_VERIFICATION
   PASSWORD_RESET
@@ -200,6 +206,9 @@ model Organization {
   createdAt                  DateTime                 @default(now()) @db.Timestamptz(3)
   updatedAt                  DateTime                 @updatedAt @db.Timestamptz(3)
   deletedAt                  DateTime?                @db.Timestamptz(3)
+  /// PHASE9: organization-level switch for model-backed AI features (OWNER/ADMIN).
+  aiEnabled                  Boolean                  @default(true)
+  aiSuggestionRows           AiSuggestion[]           @relation("AiSuggestion_organization")
   organizationMemberRows     OrganizationMember[]     @relation("OrganizationMember_organization")
   organizationInvitationRows OrganizationInvitation[] @relation("OrganizationInvitation_organization")
   workspaceRows              Workspace[]              @relation("Workspace_organization")
@@ -254,6 +263,7 @@ model OrganizationMember {
   notificationRows    Notification[]           @relation("Notification_recipient")
   auditLogRows        AuditLog[]               @relation("AuditLog_actor")
   aIUsageRows         AIUsage[]                @relation("AIUsage_actor")
+  aiSuggestionRows    AiSuggestion[]           @relation("AiSuggestion_actor")
   integrationRows     Integration[]            @relation("Integration_connectedBy")
   reminderRows        ScheduledReminder[]      @relation("ScheduledReminder_recipient")
 
@@ -727,6 +737,8 @@ model AIUsage {
   outputTokens   Int                @default(0)
   costUsd        Decimal            @default(0) @db.Decimal(18, 8)
   errorCode      String?            @db.VarChar(100)
+  latencyMs      Int                @default(0)
+  attempts       Int                @default(0)
   createdAt      DateTime           @default(now()) @db.Timestamptz(3)
   updatedAt      DateTime           @updatedAt @db.Timestamptz(3)
   organization   Organization       @relation("AIUsage_organization", fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
@@ -736,6 +748,36 @@ model AIUsage {
   @@unique([organizationId, requestId])
   @@index([organizationId, createdAt])
   @@index([organizationId, actorMemberId, createdAt])
+}
+
+/// PHASE9: an AI result awaiting explicit human confirmation. Actions are typed, validated proposals
+/// (no delete type exists); applying re-runs normal authorization inside one transaction.
+model AiSuggestion {
+  id               String             @id @default(uuid()) @db.Uuid
+  organizationId   String             @db.Uuid
+  actorMemberId    String             @db.Uuid
+  usageId          String?            @db.Uuid
+  feature          String             @db.VarChar(50)
+  source           String             @db.VarChar(20)
+  model            String?            @db.VarChar(100)
+  status           AiSuggestionStatus @default(PENDING)
+  summary          String             @db.VarChar(1000)
+  notes            Json               @default("[]")
+  actions          Json               @default("[]")
+  answer           Json?
+  injectionSignals Int                @default(0)
+  appliedActionIds Json               @default("[]")
+  expiresAt        DateTime           @db.Timestamptz(3)
+  appliedAt        DateTime?          @db.Timestamptz(3)
+  dismissedAt      DateTime?          @db.Timestamptz(3)
+  version          Int                @default(1)
+  createdAt        DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime           @updatedAt @db.Timestamptz(3)
+  organization     Organization       @relation("AiSuggestion_organization", fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  actor            OrganizationMember @relation("AiSuggestion_actor", fields: [organizationId, actorMemberId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@unique([organizationId, id])
+  @@index([organizationId, actorMemberId, createdAt(sort: Desc)])
 }
 
 model Integration {

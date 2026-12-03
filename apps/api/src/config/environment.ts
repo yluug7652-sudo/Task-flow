@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { authEnvironment } from "../modules/auth/auth.config";
+import { aiEnvironment, refineAiEnvironment } from "../modules/ai/ai.config";
 
 const int = (min: number, max: number, fallback: number) =>
   z.coerce.number().int().min(min).max(max).default(fallback);
@@ -25,6 +26,7 @@ export const deliveryEnvironment = z.object({
 });
 export const environmentSchema = authEnvironment
   .extend(deliveryEnvironment.shape)
+  .extend(aiEnvironment.shape)
   .extend({
     NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
     DATABASE_URL: z.string().url(),
@@ -34,6 +36,7 @@ export const environmentSchema = authEnvironment
     WEB_ORIGIN: z.string().url(),
   })
   .superRefine((env, ctx) => {
+    refineAiEnvironment(env, ctx);
     if (new URL(env.WEB_ORIGIN).origin !== env.WEB_ORIGIN)
       ctx.addIssue({
         code: "custom",

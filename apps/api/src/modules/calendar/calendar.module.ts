@@ -7,5 +7,6 @@ import { CalendarService } from "./calendar.service";
   imports: [DatabaseModule, AuthModule],
   controllers: [CalendarController],
   providers: [CalendarService],
+  exports: [CalendarService],
 })
 export class CalendarModule {}

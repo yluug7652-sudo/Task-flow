@@ -1,0 +1,10 @@
+command	exit_code	seconds	log
+git status --short && git log --oneline -3 && git branch --show-current	0	0.01	docs/checks/phase9/baseline/git-status.log
+pnpm install --frozen-lockfile	0	0.51	docs/checks/phase9/baseline/install.log
+pnpm db:status	0	1.55	docs/checks/phase9/baseline/db-status.log
+pnpm --filter @taskflow/shared build	0	0.90	docs/checks/phase9/baseline/shared-build.log
+pnpm typecheck	0	5.29	docs/checks/phase9/baseline/typecheck.log
+pnpm lint	0	6.97	docs/checks/phase9/baseline/lint.log
+pnpm test	0	10.95	docs/checks/phase9/baseline/test.log
+pnpm test:integration	0	167.52	docs/checks/phase9/baseline/integration.log
+pnpm build	0	11.27	docs/checks/phase9/baseline/build.log

@@ -4,7 +4,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { apiPost, mailLink } from "./auth.setup";
 // PHASE8: real browser against real API + real worker (SSE push, outbox delivery), real PostgreSQL/Redis.
-const root = "../../docs/checks/phase8",
+const root = "../../docs/checks/phase9",
   screens = root + "/screens";
 
 async function register(page: Page, name: string) {

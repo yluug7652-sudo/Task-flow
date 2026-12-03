@@ -1,10 +1,71 @@
 # TASKFLOW — DEVELOPMENT STATUS
 
 ## Текущее состояние
-PHASE0–7 — завершены (PHASE0–5 одобрены, PHASE7 подтверждена пользователем словом «продолжи»).
-**PHASE8 — Notifications & Background Delivery: реализована и проверена** на ветке `feat/phase8`
-(ожидает подтверждения пользователя). **PHASE9–14 — pending, не начаты.** PHASE9 начинается только после
-отдельного подтверждения.
+PHASE0–8 — завершены (PHASE0–5 одобрены, PHASE7 и PHASE8 подтверждены пользователем словом «продолжи»).
+**PHASE9 — TASKFLOW AI: реализована и проверена** на ветке `feat/phase9` (ожидает подтверждения пользователя).
+**PHASE10–14 — pending, не начаты.** PHASE10 начинается только после отдельного подтверждения.
+
+## PHASE9 — TASKFLOW AI
+
+### Реализовано (implemented)
+- Shared `packages/shared/src/ai.ts`: строгие контракты запросов/действий/ответа модели (zod strict), лимиты тарифов
+  (FREE 30 запросов/мес, 60K токенов, 10/день; PRO 300/600K/40; TEAM 1500/3M/80; BUSINESS 6000/12M/200), коды причин,
+  детерминированные движки на правилах: suggestPriority (только повышение), priorityScore, workdayWindow (DST-aware),
+  freeIntervals, placeTasks, parseTaskText (RU/EN), computeInsights; normalizeAiText и detectInjectionSignals.
+- Миграция `20261205090000_taskflow_ai` (9-я, аддитивная): таблица `AiSuggestion` (FORCE RLS `tenant_scope`, срок жизни,
+  статусы PENDING/APPLIED/DISMISSED, истечение вычисляется по `expiresAt`), `Organization.aiEnabled`, `AIUsage.attempts/latencyMs`
+  (CHECK `ai_usage_attempts_latency_nonnegative`), partial-индекс квот `AIUsage_quota_idx`.
+- API `modules/ai`: конфиг только на сервере (ключ провайдера не уходит в клиент), OpenAI-совместимый адаптер
+  (таймаут попытки, общий дедлайн, ретраи на 5xx/429/сеть, лимит ответа 256 KB), промпты с системным guard и данными
+  как экранированный JSON, учёт usage и квоты с резервированием под advisory lock, бюджет и rate limit.
+- 7 функций: план на день, задачи из текста, разбивка на подзадачи, приоритеты, умное расписание (в календарь),
+  ассистент проекта (непрозрачные T-ссылки вместо id), инсайты/сводка. Rules-first: при отсутствии провайдера,
+  выключенном AI или сбое — детерминированный фолбэк, где возможно.
+- Все изменения только через предложения (`AiSuggestion`) и явное подтверждение: атомарное применение выбранных
+  действий через существующие Tasks/Projects/Calendar сервисы с проверкой прав и версий (конфликт → `AI_STALE`),
+  истечение, отклонение, идемпотентность.
+- Настройки: `/settings/ai` (включение AI в организации для OWNER/ADMIN, статус, usage).
+- Web: `/ai` (7 вкладок, SuggestionView с выбором/правкой/подтверждением), `/settings/ai`, BFF allowlist `ai` + таймаут 40 с;
+  версия 0.9 / PHASE 9.
+- 502/503/504 из провайдера → код `PROVIDER_UNAVAILABLE` с понятным сообщением.
+- Документация: `docs/api/ai.md`, `docs/security/ai-threat-model.md`, permissions-matrix (PHASE9), ARCHITECTURE ADR-012,
+  SECURITY_MODEL/API/README (PHASE9), `.env.example` (AI), `docs/checks/phase9/{audit-and-plan,visual-review}.md`.
+
+### Проверки (tested) — `docs/checks/phase9/results.tsv`, реальные exit codes
+Runtime: Node 22.23.5, pnpm 12.25.1, PostgreSQL 15 (native), Redis 7.0 (native), Chromium Playwright.
+- install/validate/generate/migrate/status — 0; миграции на новой пустой БД (`clean-db-migrate.log`) — 0.
+- shared build, typegen, typecheck, lint, unit, integration, build, smoke, redis, e2e, dependencies, deprecations,
+  `git diff --check`, секрет-скан — все 0 (21 строка, первый же финальный прогон без падений).
+- Unit: 138 (shared 63, API 34, web 41 — vitest) — все pass.
+- PostgreSQL integration: 123 (11 новых PHASE9 + 112 исторических) — все pass. Покрыто: деградация без провайдера и при
+  выключенном AI, подтверждение/частичное применение, гонки apply и квот, stale/expiry, prompt injection,
+  IDOR/RLS (чужая организация, другой участник, приватный проект, гость), права OWNER/ADMIN на настройки,
+  сбои провайдера (ретраи на 5xx/429, таймаут с дедлайном, недоступность, фолбэк на правила), дневной лимит участника
+  без гонок, бюджет и rate limit (Redis),
+  планирование/расписание, разбор текста и инсайты.
+- Playwright: 37 (2 новых + 35 регрессия) — все pass; 189 axe-отчётов, 0 нарушений (30 новых);
+  201 PNG (30 новых ai-* 1440/834/390), просмотрены (`visual-review.md`).
+- Baseline до изменений: `docs/checks/phase9/baseline/` (все 0).
+- Отклонение: первая попытка миграции на dev-БД упала из-за занятого имени CHECK — откат на локальной dev-БД,
+  переименование, повторный deploy (`dev-db-failed-migration-recovery.log`); на чистой БД — 0.
+
+### Не проверено (not tested)
+- Реальный внешний LLM-провайдер (ключа нет): все проверки — через тестовый OpenAI-совместимый stub. Качество ответов
+  реальной модели, её токенизация и стоимость не проверены.
+- Docker Compose PG18/Redis8, hosted CI, HTTPS/production deploy, физические мобильные устройства, pentest, нагрузка.
+
+### Known limitations PHASE9
+- Без настроенного провайдера работают только функции на правилах (приоритеты, расписание, инсайты, базовый разбор текста).
+- Стоимость считается по ставкам из env (`AI_INPUT/OUTPUT_COST_PER_1K_USD`), а не по биллингу провайдера.
+- Нет UI истории предложений (список доступен только через API `GET /ai/suggestions`).
+- Исполнители задач не добавлены → уведомления ASSIGNMENT и digest по-прежнему отложены.
+- Detector инъекций эвристический; основная защита — данные как JSON, строгая схема ответа, белый список действий и подтверждение.
+
+### Следующий безопасный шаг
+Ревью PHASE9 пользователем → подтверждение → PHASE10.
+Worker: перед командами `bash /workspace/pre.sh` (поднимает PostgreSQL и Redis после паузы).
+
+---
 
 ## PHASE8 — NOTIFICATIONS & BACKGROUND DELIVERY
 

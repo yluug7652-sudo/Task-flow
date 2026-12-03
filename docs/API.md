@@ -304,3 +304,7 @@ workspaces, audit, notifications). BFF allowlist расширен только �
 Полный контракт: `docs/api/notifications.md`. Realtime реализован как SSE (`/api/realtime` → `/realtime/stream`),
 а не WebSocket design contract выше. PHASE7 invitation ответы теперь `delivery: { queued, transport }` /
 `noticeQueued` — письма отправляет outbox-dispatcher.
+
+## Действующий AI API — PHASE9
+Полный контракт: `docs/api/ai.md` (`/organizations/:id/ai/...`: status, settings, usage, options, генерация предложений,
+apply/dismiss). BFF allowlist расширен путём `ai`; таймаут BFF для него 40 с.

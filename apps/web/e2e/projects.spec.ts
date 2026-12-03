@@ -4,7 +4,7 @@ import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { apiPost, mailLink } from "./auth.setup";
-const root = "../../docs/checks/phase8",
+const root = "../../docs/checks/phase9",
   screens = root + "/screens";
 async function register(page: Page) {
   await page.context().clearCookies();

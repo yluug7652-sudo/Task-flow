@@ -31,6 +31,19 @@ export default async function Page() {
           Настроить уведомления
         </Link>
       </section>
+      <section aria-labelledby="settings-ai" className="rounded-xl bg-surface p-6">
+        <h2 id="settings-ai" className="text-lg font-semibold">
+          ИИ-ассистент
+        </h2>
+        <p className="mt-1 text-sm text-muted">Включение ИИ в организации, лимиты тарифа и расход запросов к модели.</p>
+        <Link
+          prefetch={false}
+          href="/settings/ai"
+          className="state mt-4 inline-flex min-h-11 items-center rounded-sm bg-raised px-4 text-sm hover:bg-primary-tint hover:text-primary"
+        >
+          Настройки ИИ
+        </Link>
+      </section>
     </div>
   );
 }

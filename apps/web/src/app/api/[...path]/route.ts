@@ -19,6 +19,8 @@ async function proxy(
         path[2] === "audit" ||
         path[2] === "notifications" ||
         path[2] === "delivery" ||
+        // PHASE9: TASKFLOW AI (status, generation, confirmation-gated apply).
+        path[2] === "ai" ||
         (path[2] === "leave" && path.length === 3) ||
         (path[2] === "ownership-transfer" && path.length === 3) ||
         path[2] === "tasks" ||
@@ -67,7 +69,8 @@ async function proxy(
         body,
         cache: "no-store",
         redirect: "manual",
-        signal: AbortSignal.timeout(15000),
+        // AI generation has its own server-side deadline (AI_TOTAL_TIMEOUT_MS ≤ 35s); keep a margin.
+        signal: AbortSignal.timeout(path[2] === "ai" ? 40000 : 15000),
       },
     );
     const out = new NextResponse(await upstream.text(), {

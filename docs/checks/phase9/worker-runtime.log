@@ -1,0 +1,4 @@
+TASKFLOW worker ready
+{"level":"info","event":"outbox.published","at":"2026-12-03T08:19:40.721Z","id":"60b44344-5414-46e4-b3e8-071f51609ff2","type":"organization.settings_updated","attempt":1,"outcome":"no-handler"}
+{"level":"info","event":"outbox.published","at":"2026-12-03T08:19:40.726Z","id":"0d13003e-0abb-4bcd-be8b-0181f1a12adc","type":"organization.created","attempt":1,"outcome":"no-handler"}
+{"level":"warn","event":"reminders.plan_failed","at":"2026-12-03T08:19:41.451Z","organizationId":"4635db0b-04a9-476a-8458-91d4a17a5a26","code":"MAIL_P2028"}

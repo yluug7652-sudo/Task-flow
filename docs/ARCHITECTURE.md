@@ -230,3 +230,20 @@ HttpOnly preference cookie, которая лишь упорядочивает �
   клиент перечитывает данные через REST. При недоступности Redis — нет live push, доставка в БД продолжается.
 - **Настройки** — существующие `UserSettings` (колонки emailNotifications/inAppNotifications/timeZone +
   `preferences.notifications`), новой таблицы нет.
+
+## PHASE9 implementation / ADR-012 TASKFLOW AI: provider adapter, rules-first, confirmation-gated
+- **Adapter**: `AiProvider` (`modules/ai/ai-provider.ts`) с одной реализацией `OpenAiCompatibleProvider`
+  (Chat Completions, `response_format: json_object`). Выбор — `AI_PROVIDER=none|openai-compatible`; без провайдера
+  модель-функции отвечают `503 AI_NOT_CONFIGURED`, остальное работает. Новых npm-зависимостей нет (встроенный `fetch`).
+- **Rules-first**: план дня, умное расписание, приоритеты и метрики — детерминированные движки в `packages/shared/src/ai.ts`
+  (Temporal, DST-aware, unit-тесты); модель нужна только для разбивки задач, разбора текста (с fallback на правила),
+  ассистента проекта и словесного вывода по метрикам. Так результат объясним, бесплатен и работает без ключа.
+- **Поток**: (1) авторизация и сбор контекста в `withOrganization` через существующие ACL-хелперы, резерв квоты;
+  (2) вызов провайдера ВНЕ транзакции БД (таймаут попытки, общий дедлайн, ≤3 повтора, лимит ответа);
+  (3) строгая валидация, нормализация, перепривязка id к контексту, сохранение `AiSuggestion` (PENDING).
+- **Подтверждение**: `AiSuggestion.actions` — типизированные действия без удаления; `AiApplyService` применяет выбранные
+  действия одной транзакцией через TasksService/ProjectsService/CalendarService (права, версии, аудит, outbox сохраняются).
+- **Учёт**: существующая таблица `AIUsage` (+ latencyMs, attempts); резерв PENDING под advisory lock организации
+  исключает гонки квот; `provider='rules'` не тратит лимит. Тарифные лимиты — `aiPlanLimits` (shared), бюджет — env.
+- **Схема**: миграция `20261205090000_taskflow_ai` — `AiSuggestion` (FORCE RLS `tenant_scope`), `Organization.aiEnabled`,
+  `AIUsage.latencyMs/attempts`, partial-индекс квот.

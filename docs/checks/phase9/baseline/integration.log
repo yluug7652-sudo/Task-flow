@@ -1,0 +1,684 @@
+$ pnpm --filter @taskflow/api test:integration
+$ node --env-file=../../.env --test --test-concurrency=1 test-integration/*.test.cjs
+TAP version 13
+# Subtest: register atomically creates owner organization; verification and login are required
+ok 1 - register atomically creates owner organization; verification and login are required
+  ---
+  duration_ms: 2262.245511
+  type: 'test'
+  ...
+# Subtest: enumeration-safe duplicate registration and unknown recovery have identical bodies
+ok 2 - enumeration-safe duplicate registration and unknown recovery have identical bodies
+  ---
+  duration_ms: 502.472696
+  type: 'test'
+  ...
+# Subtest: expired, wrong-purpose and replayed tokens cannot be consumed; concurrent use wins once
+ok 3 - expired, wrong-purpose and replayed tokens cannot be consumed; concurrent use wins once
+  ---
+  duration_ms: 768.28921
+  type: 'test'
+  ...
+# Subtest: password reset revokes every session, old password fails, new password works
+ok 4 - password reset revokes every session, old password fails, new password works
+  ---
+  duration_ms: 1970.124684
+  type: 'test'
+  ...
+# Subtest: rotation invalidates old cookie and CSRF binding; logout and revoke others are enforced
+ok 5 - rotation invalidates old cookie and CSRF binding; logout and revoke others are enforced
+  ---
+  duration_ms: 868.590703
+  type: 'test'
+  ...
+# Subtest: session IDOR and foreign organization scope are denied without revealing foreign sessions
+ok 6 - session IDOR and foreign organization scope are denied without revealing foreign sessions
+  ---
+  duration_ms: 1029.49106
+  type: 'test'
+  ...
+# Subtest: idle/absolute expiry and soft-deleted users invalidate server sessions
+ok 7 - idle/absolute expiry and soft-deleted users invalidate server sessions
+  ---
+  duration_ms: 1056.114927
+  type: 'test'
+  ...
+# Subtest: login Redis rate limiting is real, returns Retry-After, ignores spoofed forwarded IP
+ok 8 - login Redis rate limiting is real, returns Retry-After, ignores spoofed forwarded IP
+  ---
+  duration_ms: 6116.388255
+  type: 'test'
+  ...
+# Subtest: cross-origin, missing CSRF, overposting and huge JSON are rejected
+ok 9 - cross-origin, missing CSRF, overposting and huge JSON are rejected
+  ---
+  duration_ms: 11.659766
+  type: 'test'
+  ...
+# Subtest: auth audit persists success/failure and cannot be updated or deleted
+ok 10 - auth audit persists success/failure and cannot be updated or deleted
+  ---
+  duration_ms: 468.431541
+  type: 'test'
+  ...
+# Subtest: resending verification replaces the previous link
+ok 11 - resending verification replaces the previous link
+  ---
+  duration_ms: 406.519995
+  type: 'test'
+  ...
+# Subtest: suspended HTTP membership is denied by the actual session-derived RLS gate
+ok 12 - suspended HTTP membership is denied by the actual session-derived RLS gate
+  ---
+  duration_ms: 475.959321
+  type: 'test'
+  ...
+# Subtest: calendar persists real events, project and standalone deadlines, and actor timezone
+ok 13 - calendar persists real events, project and standalone deadlines, and actor timezone
+  ---
+  duration_ms: 1926.159117
+  type: 'test'
+  ...
+# Subtest: event recurrence moves in and out of windows; skips and series edits clear overrides atomically
+ok 14 - event recurrence moves in and out of windows; skips and series edits clear overrides atomically
+  ---
+  duration_ms: 1707.179703
+  type: 'test'
+  ...
+# Subtest: occurrence membership, merged schedule and all-day local-midnight validation reject bad edits without writes
+ok 15 - occurrence membership, merged schedule and all-day local-midnight validation reject bad edits without writes
+  ---
+  duration_ms: 1692.388122
+  type: 'test'
+  ...
+# Subtest: task deadlines support recurrence completion/exclusion, source cancel/delete and normal deadline edits
+ok 16 - task deadlines support recurrence completion/exclusion, source cancel/delete and normal deadline edits
+  ---
+  duration_ms: 1713.940972
+  type: 'test'
+  ...
+# Subtest: real task/event recurrence keeps wallclock across DST and skips absent month dates
+ok 17 - real task/event recurrence keeps wallclock across DST and skips absent month dates
+  ---
+  duration_ms: 1578.86974
+  type: 'test'
+  ...
+# Subtest: all-day spring/fall occurrences preserve local calendar-day span and same schedule retains exceptions
+ok 18 - all-day spring/fall occurrences preserve local calendar-day span and same schedule retains exceptions
+  ---
+  duration_ms: 1689.678793
+  type: 'test'
+  ...
+# Subtest: workspace privacy, private project membership and server-side editable policy protect direct writes
+ok 19 - workspace privacy, private project membership and server-side editable policy protect direct writes
+  ---
+  duration_ms: 3131.048907
+  type: 'test'
+  ...
+# Subtest: tenant foreign IDs and composite exception FKs fail closed, RLS is forced
+ok 20 - tenant foreign IDs and composite exception FKs fail closed, RLS is forced
+  ---
+  duration_ms: 2028.426422
+  type: 'test'
+  ...
+# Subtest: occurrence keyset pagination is stable and rejects stale, cross-range and foreign cursors
+ok 21 - occurrence keyset pagination is stable and rejects stale, cross-range and foreign cursors
+  ---
+  duration_ms: 2071.366025
+  type: 'test'
+  ...
+# Subtest: source limit errors are explicit instead of silently omitting deadlines
+ok 22 - source limit errors are explicit instead of silently omitting deadlines
+  ---
+  duration_ms: 1785.541073
+  type: 'test'
+  ...
+# Subtest: unrelated accessible projects do not consume the bounded source/project lookup
+ok 23 - unrelated accessible projects do not consume the bounded source/project lookup
+  ---
+  duration_ms: 1720.513372
+  type: 'test'
+  ...
+# Subtest: identical recurrence/TZ reuses its row and invalid until rejects create and merged series/task changes
+ok 24 - identical recurrence/TZ reuses its row and invalid until rejects create and merged series/task changes
+  ---
+  duration_ms: 1556.720742
+  type: 'test'
+  ...
+# Subtest: event racing moves have one winner and audit/outbox rollback on stale revision
+ok 25 - event racing moves have one winner and audit/outbox rollback on stale revision
+  ---
+  duration_ms: 1507.32271
+  type: 'test'
+  ...
+# Subtest: calendar and normal task writes share project-first locking and board revisions
+ok 26 - calendar and normal task writes share project-first locking and board revisions
+  ---
+  duration_ms: 1644.034884
+  type: 'test'
+  ...
+# Subtest: calendar denies unauthenticated reads, CSRF-less mutations, unknown fields and invalid preferences
+ok 27 - calendar denies unauthenticated reads, CSRF-less mutations, unknown fields and invalid preferences
+  ---
+  duration_ms: 1460.247973
+  type: 'test'
+  ...
+# Subtest: normal task deadline edit cannot invalidate an existing recurrence until boundary
+ok 28 - normal task deadline edit cannot invalidate an existing recurrence until boundary
+  ---
+  duration_ms: 1515.887144
+  type: 'test'
+  ...
+# Subtest: SMTP failure → exponential backoff retries → dead letter; admin sees it; audited retry delivers after recovery
+ok 29 - SMTP failure → exponential backoff retries → dead letter; admin sees it; audited retry delivers after recovery
+  ---
+  duration_ms: 4828.203434
+  type: 'test'
+  ...
+# Subtest: Redis unavailable: the dispatcher keeps delivering invitation mail from PostgreSQL; health reports redis down
+ok 30 - Redis unavailable: the dispatcher keeps delivering invitation mail from PostgreSQL; health reports redis down
+  ---
+  duration_ms: 997.504036
+  type: 'test'
+  ...
+# Subtest: crashed worker lease: a held lease blocks re-claim until it expires, then the event is re-claimed once
+ok 31 - crashed worker lease: a held lease blocks re-claim until it expires, then the event is re-claimed once
+  ---
+  duration_ms: 4195.271621
+  type: 'test'
+  ...
+# Subtest: two concurrent workers (SKIP LOCKED + delivery ledger): every invitation is mailed exactly once
+ok 32 - two concurrent workers (SKIP LOCKED + delivery ledger): every invitation is mailed exactly once
+  ---
+  duration_ms: 3326.527571
+  type: 'test'
+  ...
+# Subtest: comment notification: recipient only (never the actor), live SSE push, content-free outbox
+ok 33 - comment notification: recipient only (never the actor), live SSE push, content-free outbox
+  ---
+  duration_ms: 4015.184749
+  type: 'test'
+  ...
+# Subtest: center state: read/unread/archive/restore/read-all are idempotent and scoped to the caller (IDOR → 404, other tenant → 403)
+ok 34 - center state: read/unread/archive/restore/read-all are idempotent and scoped to the caller (IDOR → 404, other tenant → 403)
+  ---
+  duration_ms: 237.956561
+  type: 'test'
+  ...
+# Subtest: preferences: defaults, strict validation, SYSTEM in-app mandatory, all channels off → nothing stored
+ok 35 - preferences: defaults, strict validation, SYSTEM in-app mandatory, all channels off → nothing stored
+  ---
+  duration_ms: 607.496774
+  type: 'test'
+  ...
+# Subtest: email channel: sent once even when the outbox event is replayed; per-user hourly limit; preference re-checked at send time
+ok 36 - email channel: sent once even when the outbox event is replayed; per-user hourly limit; preference re-checked at send time
+  ---
+  duration_ms: 5036.307484
+  type: 'test'
+  ...
+# Subtest: quiet hours: email deferred to the end of the recipient's local quiet window (in-app immediate)
+ok 37 - quiet hours: email deferred to the end of the recipient's local quiet window (in-app immediate)
+  ---
+  duration_ms: 1527.820137
+  type: 'test'
+  ...
+# Subtest: reminders: deadline reminder fires once, replanning is idempotent, completion cancels; all-day 09:00 in recipient zone
+ok 38 - reminders: deadline reminder fires once, replanning is idempotent, completion cancels; all-day 09:00 in recipient zone
+  ---
+  duration_ms: 10484.75149
+  type: 'test'
+  ...
+# Subtest: worker RLS scopes expose only what they need; no tenant context → nothing else is readable
+ok 39 - worker RLS scopes expose only what they need; no tenant context → nothing else is readable
+  ---
+  duration_ms: 17.582078
+  type: 'test'
+  ...
+# Subtest: realtime stream: 401 without session, per-user stream cap, closes after session revocation
+ok 40 - realtime stream: 401 without session, per-user stream cap, closes after session revocation
+  ---
+  duration_ms: 1476.089909
+  type: 'test'
+  ...
+# Subtest: delivery health is visible to OWNER only (content-free), not to MEMBER or another tenant
+ok 41 - delivery health is visible to OWNER only (content-free), not to MEMBER or another tenant
+  ---
+  duration_ms: 34.242004
+  type: 'test'
+  ...
+# Subtest: real workspace/project/board defaults, metadata/progress and soft delete
+ok 42 - real workspace/project/board defaults, metadata/progress and soft delete
+  ---
+  duration_ms: 1705.520414
+  type: 'test'
+  ...
+# Subtest: private ACL has no OWNER/ADMIN bypass, direct task and all child paths use ACL
+ok 43 - private ACL has no OWNER/ADMIN bypass, direct task and all child paths use ACL
+  ---
+  duration_ms: 2284.010288
+  type: 'test'
+  ...
+# Subtest: organization visibility grants VIEWER, explicit contributor and GUEST remain enforced
+ok 44 - organization visibility grants VIEWER, explicit contributor and GUEST remain enforced
+  ---
+  duration_ms: 2604.585837
+  type: 'test'
+  ...
+# Subtest: workspace PRIVATE requires explicit access; member lookup is enumeration safe
+ok 45 - workspace PRIVATE requires explicit access; member lookup is enumeration safe
+  ---
+  duration_ms: 2060.770398
+  type: 'test'
+  ...
+# Subtest: membership last manager, role changes/removal and suspension are authoritative
+ok 46 - membership last manager, role changes/removal and suspension are authoritative
+  ---
+  duration_ms: 2105.679767
+  type: 'test'
+  ...
+# Subtest: column CRUD/order is scoped, status sync atomic, nonempty and final column protected
+ok 47 - column CRUD/order is scoped, status sync atomic, nonempty and final column protected
+  ---
+  duration_ms: 1637.149991
+  type: 'test'
+  ...
+# Subtest: board concurrent move optimistic revision allows exactly one winner and dense persisted order
+ok 48 - board concurrent move optimistic revision allows exactly one winner and dense persisted order
+  ---
+  duration_ms: 1678.553146
+  type: 'test'
+  ...
+# Subtest: dependency same-project/cycle/concurrent protections and deletion unlink
+ok 49 - dependency same-project/cycle/concurrent protections and deletion unlink
+  ---
+  duration_ms: 1823.403842
+  type: 'test'
+  ...
+# Subtest: attach preserves real children/tags, requires ownership, and closes old standalone list
+ok 50 - attach preserves real children/tags, requires ownership, and closes old standalone list
+  ---
+  duration_ms: 2136.264374
+  type: 'test'
+  ...
+# Subtest: archived projects reject board and direct task/child mutations, manager can unarchive
+ok 51 - archived projects reject board and direct task/child mutations, manager can unarchive
+  ---
+  duration_ms: 1669.375609
+  type: 'test'
+  ...
+# Subtest: pagination/filter cursors are bounded, stable and scope-bound; malformed writes are rejected
+ok 52 - pagination/filter cursors are bounded, stable and scope-bound; malformed writes are rejected
+  ---
+  duration_ms: 1771.093302
+  type: 'test'
+  ...
+# Subtest: foreign tenant IDs, missing columns/tasks/members never mutate and RLS stays forced
+ok 53 - foreign tenant IDs, missing columns/tasks/members never mutate and RLS stays forced
+  ---
+  duration_ms: 2149.068582
+  type: 'test'
+  ...
+# Subtest: audit/outbox are atomic content-free aggregates; failed mutation leaves no events
+ok 54 - audit/outbox are atomic content-free aggregates; failed mutation leaves no events
+  ---
+  duration_ms: 1619.241713
+  type: 'test'
+  ...
+# Subtest: organization OWNER without explicit private membership cannot read or attach; suspension fails
+ok 55 - organization OWNER without explicit private membership cannot read or attach; suspension fails
+  ---
+  duration_ms: 2149.919598
+  type: 'test'
+  ...
+# Subtest: foreign same-tenant columns, tasks, dependency IDs and members cannot be substituted
+ok 56 - foreign same-tenant columns, tasks, dependency IDs and members cannot be substituted
+  ---
+  duration_ms: 1690.813999
+  type: 'test'
+  ...
+# Subtest: project and workspace list/member/activity keysets are bounded and scope-safe
+ok 57 - project and workspace list/member/activity keysets are bounded and scope-safe
+  ---
+  duration_ms: 2171.494781
+  type: 'test'
+  ...
+# Subtest: concurrent direct task updates and board moves share one project-first lock order
+ok 58 - concurrent direct task updates and board moves share one project-first lock order
+  ---
+  duration_ms: 1646.514619
+  type: 'test'
+  ...
+# Subtest: project mutations require CSRF; sessionless reads denied and project limiter cannot spoof forwarded IP
+ok 59 - project mutations require CSRF; sessionless reads denied and project limiter cannot spoof forwarded IP
+  ---
+  duration_ms: 3208.14945
+  type: 'test'
+  ...
+# Subtest: manager self-removal commits safely while stale GUEST manager never satisfies last-manager guard
+ok 60 - manager self-removal commits safely while stale GUEST manager never satisfies last-manager guard
+  ---
+  duration_ms: 2600.19659
+  type: 'test'
+  ...
+# Subtest: direct task status changes choose a matching board column or reject without changing aggregate
+ok 61 - direct task status changes choose a matching board column or reject without changing aggregate
+  ---
+  duration_ms: 1683.614297
+  type: 'test'
+  ...
+# Subtest: task HTTP CRUD, version, completedAt and soft delete are real
+ok 62 - task HTTP CRUD, version, completedAt and soft delete are real
+  ---
+  duration_ms: 3671.430776
+  type: 'test'
+  ...
+# Subtest: cross-organization scope and task IDOR fail without data leak
+ok 63 - cross-organization scope and task IDOR fail without data leak
+  ---
+  duration_ms: 29.989521
+  type: 'test'
+  ...
+# Subtest: GUEST can read but cannot mutate parent or child
+ok 64 - GUEST can read but cannot mutate parent or child
+  ---
+  duration_ms: 45.122916
+  type: 'test'
+  ...
+# Subtest: MEMBER can edit shared task, cannot delete another author's task; ADMIN can
+ok 65 - MEMBER can edit shared task, cannot delete another author's task; ADMIN can
+  ---
+  duration_ms: 74.172146
+  type: 'test'
+  ...
+# Subtest: strict payload validation prevents mass assignment and invalid queries
+ok 66 - strict payload validation prevents mass assignment and invalid queries
+  ---
+  duration_ms: 59.485476
+  type: 'test'
+  ...
+# Subtest: optimistic revisions and concurrent writes prevent lost updates
+ok 67 - optimistic revisions and concurrent writes prevent lost updates
+  ---
+  duration_ms: 46.16476
+  type: 'test'
+  ...
+# Subtest: subtask CRUD is bounded by parent, cannot IDOR another parent
+ok 68 - subtask CRUD is bounded by parent, cannot IDOR another parent
+  ---
+  duration_ms: 101.47126
+  type: 'test'
+  ...
+# Subtest: comment CRUD is author/admin-only and XSS content remains plain data
+ok 69 - comment CRUD is author/admin-only and XSS content remains plain data
+  ---
+  duration_ms: 561.190474
+  type: 'test'
+  ...
+# Subtest: tags reuse case-insensitive org scope, filter and detach correctly
+ok 70 - tags reuse case-insensitive org scope, filter and detach correctly
+  ---
+  duration_ms: 83.502795
+  type: 'test'
+  ...
+# Subtest: keyset pagination supports chronology/deadlines, filters/search, cursor scope
+ok 71 - keyset pagination supports chronology/deadlines, filters/search, cursor scope
+  ---
+  duration_ms: 162.568279
+  type: 'test'
+  ...
+# Subtest: child pagination returns no duplicates and binds parent/kind
+ok 72 - child pagination returns no duplicates and binds parent/kind
+  ---
+  duration_ms: 67.388304
+  type: 'test'
+  ...
+# Subtest: soft-deleted parent hides child data and forbids new children
+ok 73 - soft-deleted parent hides child data and forbids new children
+  ---
+  duration_ms: 47.091481
+  type: 'test'
+  ...
+# Subtest: private project tasks are excluded from standalone API even for org OWNER
+ok 74 - private project tasks are excluded from standalone API even for org OWNER
+  ---
+  duration_ms: 24.87016
+  type: 'test'
+  ...
+# Subtest: nullable task-tag scope retains cross-tenant database FK invariant
+ok 75 - nullable task-tag scope retains cross-tenant database FK invariant
+  ---
+  duration_ms: 42.051997
+  type: 'test'
+  ...
+# Subtest: task audit/outbox revisions persist atomically without content payload
+ok 76 - task audit/outbox revisions persist atomically without content payload
+  ---
+  duration_ms: 17.032001
+  type: 'test'
+  ...
+# Subtest: unauthenticated and missing-CSRF task writes fail closed
+ok 77 - unauthenticated and missing-CSRF task writes fail closed
+  ---
+  duration_ms: 2.859156
+  type: 'test'
+  ...
+# Subtest: task JSON body bounds admit valid multilingual descriptions, reject oversized bodies
+ok 78 - task JSON body bounds admit valid multilingual descriptions, reject oversized bodies
+  ---
+  duration_ms: 16.198166
+  type: 'test'
+  ...
+# Subtest: task user Redis limiter is real120/min and rejects spoofed forwarding without affecting another user
+ok 79 - task user Redis limiter is real120/min and rejects spoofed forwarding without affecting another user
+  ---
+  duration_ms: 1574.199013
+  type: 'test'
+  ...
+# Subtest: invitation create stores only a SHA-256 hash, sends mail after commit, audit/outbox content-free
+ok 80 - invitation create stores only a SHA-256 hash, sends mail after commit, audit/outbox content-free
+  ---
+  duration_ms: 3439.255119
+  type: 'test'
+  ...
+# Subtest: duplicate invitation: sequential 409 and concurrent race yields exactly one PENDING row
+ok 81 - duplicate invitation: sequential 409 and concurrent race yields exactly one PENDING row
+  ---
+  duration_ms: 1912.776829
+  type: 'test'
+  ...
+# Subtest: registered and unregistered addresses get identical invite responses (no enumeration); preview hides email
+ok 82 - registered and unregistered addresses get identical invite responses (no enumeration); preview hides email
+  ---
+  duration_ms: 1512.69456
+  type: 'test'
+  ...
+# Subtest: accept: preview shows inviter + org, transactional single membership, idempotent replay, inviter notified once
+ok 83 - accept: preview shows inviter + org, transactional single membership, idempotent replay, inviter notified once
+  ---
+  duration_ms: 2361.236734
+  type: 'test'
+  ...
+# Subtest: concurrent accept attempts serialize: one membership row, one audit event
+ok 84 - concurrent accept attempts serialize: one membership row, one audit event
+  ---
+  duration_ms: 1793.871354
+  type: 'test'
+  ...
+# Subtest: wrong email acceptance creates no membership; inbox lists only own invitations via RLS
+ok 85 - wrong email acceptance creates no membership; inbox lists only own invitations via RLS
+  ---
+  duration_ms: 2252.669319
+  type: 'test'
+  ...
+# Subtest: expired, revoked, declined and used invitations are refused; expiry is persisted and audited
+ok 86 - expired, revoked, declined and used invitations are refused; expiry is persisted and audited
+  ---
+  duration_ms: 2705.046103
+  type: 'test'
+  ...
+# Subtest: resend rotates the token (old link dead), renews expiry, enforces cooldown
+ok 87 - resend rotates the token (old link dead), renews expiry, enforces cooldown
+  ---
+  duration_ms: 2110.720778
+  type: 'test'
+  ...
+# Subtest: permission matrix: invite rights, role escalation, self change, owner protection
+ok 88 - permission matrix: invite rights, role escalation, self change, owner protection
+  ---
+  duration_ms: 3397.616182
+  type: 'test'
+  ...
+# Subtest: deactivation and removal revoke access immediately; removal detaches workspace/project memberships
+ok 89 - deactivation and removal revoke access immediately; removal detaches workspace/project memberships
+  ---
+  duration_ms: 2630.187809
+  type: 'test'
+  ...
+# Subtest: last project manager / last private workspace admin cannot be orphaned
+ok 90 - last project manager / last private workspace admin cannot be orphaned
+  ---
+  duration_ms: 3005.611561
+  type: 'test'
+  ...
+# Subtest: ownership transfer is confirmed, atomic and audited
+ok 91 - ownership transfer is confirmed, atomic and audited
+  ---
+  duration_ms: 2327.769631
+  type: 'test'
+  ...
+# Subtest: cross-tenant isolation: foreign org paths, foreign member ids and foreign workspace members are denied
+ok 92 - cross-tenant isolation: foreign org paths, foreign member ids and foreign workspace members are denied
+  ---
+  duration_ms: 2330.486296
+  type: 'test'
+  ...
+# Subtest: workspace membership: explicit inheritance, immediate revocation, guest read-only, archive read-only
+ok 93 - workspace membership: explicit inheritance, immediate revocation, guest read-only, archive read-only
+  ---
+  duration_ms: 3279.941187
+  type: 'test'
+  ...
+# Subtest: security boundary: CSRF, authentication, rate limits, cursor tampering, organization bootstrap
+ok 94 - security boundary: CSRF, authentication, rate limits, cursor tampering, organization bootstrap
+  ---
+  duration_ms: 1575.65439
+  type: 'test'
+  ...
+# Subtest: runtime DB identity cannot bypass FORCE RLS
+ok 95 - runtime DB identity cannot bypass FORCE RLS
+  ---
+  duration_ms: 84.127781
+  type: 'test'
+  ...
+# Subtest: RLS sees only scoped tenant and resets after transaction
+ok 96 - RLS sees only scoped tenant and resets after transaction
+  ---
+  duration_ms: 70.508459
+  type: 'test'
+  ...
+# Subtest: RLS blocks cross-tenant writes even with a known UUID
+ok 97 - RLS blocks cross-tenant writes even with a known UUID
+  ---
+  duration_ms: 17.553966
+  type: 'test'
+  ...
+# Subtest: compound FK rejects cross-organization project ID
+ok 98 - compound FK rejects cross-organization project ID
+  ---
+  duration_ms: 14.414989
+  type: 'test'
+  ...
+# Subtest: compound FK rejects cross-organization assignee ID
+ok 99 - compound FK rejects cross-organization assignee ID
+  ---
+  duration_ms: 15.833561
+  type: 'test'
+  ...
+# Subtest: project member must belong to the same workspace
+ok 100 - project member must belong to the same workspace
+  ---
+  duration_ms: 14.756995
+  type: 'test'
+  ...
+# Subtest: task dependency cannot point to itself
+ok 101 - task dependency cannot point to itself
+  ---
+  duration_ms: 12.266218
+  type: 'test'
+  ...
+# Subtest: calendar interval CHECK rejects negative interval
+ok 102 - calendar interval CHECK rejects negative interval
+  ---
+  duration_ms: 17.691153
+  type: 'test'
+  ...
+# Subtest: membership uniqueness is enforced
+ok 103 - membership uniqueness is enforced
+  ---
+  duration_ms: 12.882058
+  type: 'test'
+  ...
+# Subtest: audit rows cannot be updated
+ok 104 - audit rows cannot be updated
+  ---
+  duration_ms: 16.187178
+  type: 'test'
+  ...
+# Subtest: user-scoped directory reveals only own active organizations
+ok 105 - user-scoped directory reveals only own active organizations
+  ---
+  duration_ms: 12.959827
+  type: 'test'
+  ...
+# Subtest: tenant helper denies a non-member before invoking callback
+ok 106 - tenant helper denies a non-member before invoking callback
+  ---
+  duration_ms: 13.90133
+  type: 'test'
+  ...
+# Subtest: tenant helper accepts active membership and returns authorized role
+ok 107 - tenant helper accepts active membership and returns authorized role
+  ---
+  duration_ms: 13.909955
+  type: 'test'
+  ...
+# Subtest: audit rows cannot be deleted
+ok 108 - audit rows cannot be deleted
+  ---
+  duration_ms: 13.314732
+  type: 'test'
+  ...
+# Subtest: a suspended member cannot enter a tenant transaction
+ok 109 - a suspended member cannot enter a tenant transaction
+  ---
+  duration_ms: 16.179512
+  type: 'test'
+  ...
+# Subtest: a soft-deleted organization cannot enter a tenant transaction
+ok 110 - a soft-deleted organization cannot enter a tenant transaction
+  ---
+  duration_ms: 12.422815
+  type: 'test'
+  ...
+# Subtest: tag links cannot cross projects within an organization
+ok 111 - tag links cannot cross projects within an organization
+  ---
+  duration_ms: 13.285277
+  type: 'test'
+  ...
+# Subtest: real helper transaction resets pooled context after commit
+ok 112 - real helper transaction resets pooled context after commit
+  ---
+  duration_ms: 27.345422
+  type: 'test'
+  ...
+1..112
+# tests 112
+# suites 0
+# pass 112
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 167326.499812

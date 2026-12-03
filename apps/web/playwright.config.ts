@@ -1,5 +1,7 @@
 import { defineConfig } from "@playwright/test";
 import { randomUUID } from "node:crypto";
+// PHASE9: the API talks to a local OpenAI-compatible TEST DOUBLE (no real provider key exists here).
+const aiStubKey = "e2e-only-ai-key-" + randomUUID();
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: false,
@@ -18,6 +20,7 @@ export default defineConfig({
     { name: "calendar", testMatch: "calendar.spec.ts" },
     { name: "team", testMatch: "team.spec.ts" },
     { name: "notifications", testMatch: "notifications.spec.ts" },
+    { name: "ai", testMatch: "ai.spec.ts" },
     {
       name: "design-system",
       testMatch: "design-system.spec.ts",
@@ -33,11 +36,19 @@ export default defineConfig({
     ["list"],
     [
       "json",
-      { outputFile: "../../docs/checks/phase8/playwright-results.json" },
+      { outputFile: "../../docs/checks/phase9/playwright-results.json" },
     ],
   ],
-  outputDir: "../../docs/checks/phase8/playwright-artifacts",
+  outputDir: "../../docs/checks/phase9/playwright-artifacts",
   webServer: [
+    {
+      command: "node scripts/ai-provider-stub.cjs",
+      cwd: "../..",
+      url: "http://127.0.0.1:4599/health",
+      reuseExistingServer: false,
+      timeout: 30000,
+      env: { AI_STUB_PORT: "4599", AI_STUB_EXPECT_KEY: aiStubKey },
+    },
     {
       command: "pnpm --filter @taskflow/api start",
       cwd: "../..",
@@ -55,6 +66,11 @@ export default defineConfig({
         // every browser page opens one SSE stream through the BFF (single source IP)
         REALTIME_IP_LIMIT: "5000",
         REALTIME_USER_LIMIT: "200",
+        AI_PROVIDER: "openai-compatible",
+        AI_BASE_URL: "http://127.0.0.1:4599/v1",
+        AI_API_KEY: aiStubKey,
+        AI_MODEL: "stub-model-1",
+        AI_USER_RATE_LIMIT: "100",
       },
     },
     {

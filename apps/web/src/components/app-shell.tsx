@@ -197,7 +197,7 @@ function Sidebar({
           <ArrowUpRight size={14} className="ml-auto" aria-hidden="true" />
         </Button>
         <p className="px-3 pt-2 text-xs text-subtle">
-          Версия 0.8 <span className="px-1">·</span> PHASE 8
+          Версия 0.9 <span className="px-1">·</span> PHASE 9
         </p>
       </div>
       <Dialog open={help} onOpenChange={setHelp}>
@@ -227,6 +227,7 @@ function Sidebar({
               "PHASE 6 — календарь, повторы и часовые пояса",
               "PHASE 7 — команды, приглашения и роли",
               "PHASE 8 — уведомления, напоминания и фоновая доставка",
+              "PHASE 9 — AI-ассистент с подтверждением действий",
             ].map((text) => (
               <li className="flex items-center gap-3" key={text}>
                 <Check size={16} className="text-primary" aria-hidden="true" />
@@ -238,7 +239,8 @@ function Sidebar({
             Регистрация, подтверждение почты и восстановление пароля работают.
             Задачи, проекты, участники и приглашения сохраняются в базе.
             Уведомления приходят в реальном времени, напоминания и письма
-            отправляет фоновый обработчик. AI-ассистент появится в фазе 9.
+            отправляет фоновый обработчик. AI-ассистент предлагает план дня,
+            подзадачи и приоритеты — изменения только после вашего подтверждения.
           </p>
         </DialogContent>
       </Dialog>
@@ -340,7 +342,7 @@ export function AppShell({
                     organizationId={context?.currentOrgId ?? null}
                   />
                   <Badge tone="primary" className="hidden sm:inline-flex">
-                    PHASE 8
+                    PHASE 9
                   </Badge>
                   <BrandMark className="size-8 lg:hidden" />
                 </div>
@@ -455,7 +457,7 @@ export function AppShell({
                             {item.label}
                           </span>
                           <span className="text-xs text-muted">
-                            {item.phase <= 8
+                            {item.phase <= 9
                               ? "Доступно"
                               : `Фаза ${item.phase}`}
                           </span>

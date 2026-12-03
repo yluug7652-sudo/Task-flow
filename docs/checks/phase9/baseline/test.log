@@ -1,0 +1,557 @@
+$ pnpm --filter @taskflow/shared test && pnpm --filter @taskflow/api test && pnpm --filter @taskflow/web test
+$ pnpm build && node --test test/*.test.cjs
+$ tsc -p tsconfig.json
+TAP version 13
+# Subtest: calendar zones accept IANA zones and reject bad zones/fixed offsets
+ok 1 - calendar zones accept IANA zones and reject bad zones/fixed offsets
+  ---
+  duration_ms: 2.809426
+  type: 'test'
+  ...
+# Subtest: calendar recurrence contracts are strict and bounded
+ok 2 - calendar recurrence contracts are strict and bounded
+  ---
+  duration_ms: 5.650883
+  type: 'test'
+  ...
+# Subtest: event create rejects overposting, malformed UTC, invalid dates, lengths and ranges
+ok 3 - event create rejects overposting, malformed UTC, invalid dates, lengths and ranges
+  ---
+  duration_ms: 5.46027
+  type: 'test'
+  ...
+# Subtest: all-day events require local midnight; exclusive end may be 23 or 25 elapsed hours
+ok 4 - all-day events require local midnight; exclusive end may be 23 or 25 elapsed hours
+  ---
+  duration_ms: 7.186058
+  type: 'test'
+  ...
+# Subtest: updates/deletes require positive versions, explicit scope and original occurrence identity
+ok 5 - updates/deletes require positive versions, explicit scope and original occurrence identity
+  ---
+  duration_ms: 2.61826
+  type: 'test'
+  ...
+# Subtest: updates validate provided schedule but permit safe partial fields for merged backend validation
+ok 6 - updates validate provided schedule but permit safe partial fields for merged backend validation
+  ---
+  duration_ms: 1.007959
+  type: 'test'
+  ...
+# Subtest: range schema is strict, positive, at most 62 days and bounded/coerced
+ok 7 - range schema is strict, positive, at most 62 days and bounded/coerced
+  ---
+  duration_ms: 2.626198
+  type: 'test'
+  ...
+# Subtest: New York DST gap shifts forward; overlap chooses earlier instant
+ok 8 - New York DST gap shifts forward; overlap chooses earlier instant
+  ---
+  duration_ms: 3.201543
+  type: 'test'
+  ...
+# Subtest: Berlin gap and overlap obey compatible policy independently of host timezone
+ok 9 - Berlin gap and overlap obey compatible policy independently of host timezone
+  ---
+  duration_ms: 1.326334
+  type: 'test'
+  ...
+# Subtest: Lord Howe half-hour DST and Apia full skipped day are resolved robustly
+ok 10 - Lord Howe half-hour DST and Apia full skipped day are resolved robustly
+  ---
+  duration_ms: 2.48197
+  type: 'test'
+  ...
+# Subtest: UTC/local conversion validates shape/date and supports quarter-hour offsets and seconds
+ok 11 - UTC/local conversion validates shape/date and supports quarter-hour offsets and seconds
+  ---
+  duration_ms: 2.449914
+  type: 'test'
+  ...
+# Subtest: daily recurrence preserves wall clock, seconds, milliseconds and actual duration across spring DST
+ok 12 - daily recurrence preserves wall clock, seconds, milliseconds and actual duration across spring DST
+  ---
+  duration_ms: 3.693988
+  type: 'test'
+  ...
+# Subtest: a gap affects only that recurrence, not the subsequent anchor wall time
+ok 13 - a gap affects only that recurrence, not the subsequent anchor wall time
+  ---
+  duration_ms: 2.845593
+  type: 'test'
+  ...
+# Subtest: daily recurrence across autumn overlap uses earlier occurrence and 25-hour spacing
+ok 14 - daily recurrence across autumn overlap uses earlier occurrence and 25-hour spacing
+  ---
+  duration_ms: 1.680901
+  type: 'test'
+  ...
+# Subtest: weekly multi-day interval uses ISO weeks, sorted unique output and counts DTSTART
+ok 15 - weekly multi-day interval uses ISO weeks, sorted unique output and counts DTSTART
+  ---
+  duration_ms: 1.624968
+  type: 'test'
+  ...
+# Subtest: weekly default weekday and daily intervals are based on the anchor, not query start
+ok 16 - weekly default weekday and daily intervals are based on the anchor, not query start
+  ---
+  duration_ms: 3.047603
+  type: 'test'
+  ...
+# Subtest: monthly 31st skips short months without clamping or count loss
+ok 17 - monthly 31st skips short months without clamping or count loss
+  ---
+  duration_ms: 3.135896
+  type: 'test'
+  ...
+# Subtest: monthly interval stays anchored across year boundary
+ok 18 - monthly interval stays anchored across year boundary
+  ---
+  duration_ms: 0.719238
+  type: 'test'
+  ...
+# Subtest: yearly Feb29 skips non-leap years, including century 2100
+ok 19 - yearly Feb29 skips non-leap years, including century 2100
+  ---
+  duration_ms: 2.933946
+  type: 'test'
+  ...
+# Subtest: count is global from anchor even when requested window starts later
+ok 20 - count is global from anchor even when requested window starts later
+  ---
+  duration_ms: 1.021237
+  type: 'test'
+  ...
+# Subtest: until is inclusive, earlier until excludes DTSTART, and window end remains exclusive
+ok 21 - until is inclusive, earlier until excludes DTSTART, and window end remains exclusive
+  ---
+  duration_ms: 1.901176
+  type: 'test'
+  ...
+# Subtest: nonrecurring items follow half-open overlap and zero-duration task deadlines
+ok 22 - nonrecurring items follow half-open overlap and zero-duration task deadlines
+  ---
+  duration_ms: 0.884826
+  type: 'test'
+  ...
+# Subtest: long events starting before the window are included by optimized recurrence seek
+ok 23 - long events starting before the window are included by optimized recurrence seek
+  ---
+  duration_ms: 1.367506
+  type: 'test'
+  ...
+# Subtest: uncounted ancient daily series seek rather than exceeding iteration limits
+ok 24 - uncounted ancient daily series seek rather than exceeding iteration limits
+  ---
+  duration_ms: 0.978884
+  type: 'test'
+  ...
+# Subtest: recurrence generation rejects unsafe input and output overflow instead of silently truncating
+ok 25 - recurrence generation rejects unsafe input and output overflow instead of silently truncating
+  ---
+  duration_ms: 4.564651
+  type: 'test'
+  ...
+# Subtest: canonical recurrence persistence sorts weekdays and rejects arbitrary RRULE/malformed JSON
+ok 26 - canonical recurrence persistence sorts weekdays and rejects arbitrary RRULE/malformed JSON
+  ---
+  duration_ms: 0.641658
+  type: 'test'
+  ...
+# Subtest: daily sequences in multiple IANA zones remain sorted, unique and exactly anchored
+ok 27 - daily sequences in multiple IANA zones remain sorted, unique and exactly anchored
+  ---
+  duration_ms: 97.708322
+  type: 'test'
+  ...
+# Subtest: optimized seeking agrees with generation from DTSTART for every supported frequency
+ok 28 - optimized seeking agrees with generation from DTSTART for every supported frequency
+  ---
+  duration_ms: 289.688621
+  type: 'test'
+  ...
+# Subtest: Apia skipped-day recurrence has no duplicate instants and keeps its wall-clock anchor
+ok 29 - Apia skipped-day recurrence has no duplicate instants and keeps its wall-clock anchor
+  ---
+  duration_ms: 1.425621
+  type: 'test'
+  ...
+# Subtest: pagination defaults and bounded limits
+ok 30 - pagination defaults and bounded limits
+  ---
+  duration_ms: 2.541922
+  type: 'test'
+  ...
+# Subtest: task writes forbid tenant/author injection and require nonempty versioned patches
+ok 31 - task writes forbid tenant/author injection and require nonempty versioned patches
+  ---
+  duration_ms: 1.989084
+  type: 'test'
+  ...
+# Subtest: calendar validates ordering, IANA zone and linked project
+ok 32 - calendar validates ordering, IANA zone and linked project
+  ---
+  duration_ms: 2.210011
+  type: 'test'
+  ...
+# Subtest: uploads are bounded and reject path traversal/executable types
+ok 33 - uploads are bounded and reject path traversal/executable types
+  ---
+  duration_ms: 1.73478
+  type: 'test'
+  ...
+# Subtest: invites normalize email and cannot grant owner role
+ok 34 - invites normalize email and cannot grant owner role
+  ---
+  duration_ms: 0.741157
+  type: 'test'
+  ...
+# Subtest: billing unavailable state is explicit and AI requires confirmation
+ok 35 - billing unavailable state is explicit and AI requires confirmation
+  ---
+  duration_ms: 0.943298
+  type: 'test'
+  ...
+# Subtest: realtime and error envelopes reject unrecognized fields and event types
+ok 36 - realtime and error envelopes reject unrecognized fields and event types
+  ---
+  duration_ms: 1.281903
+  type: 'test'
+  ...
+# Subtest: move command rejects direct position/tenant writes
+ok 37 - move command rejects direct position/tenant writes
+  ---
+  duration_ms: 0.427165
+  type: 'test'
+  ...
+# Subtest: recurrence has bounded interval/count and mutually exclusive termination
+ok 38 - recurrence has bounded interval/count and mutually exclusive termination
+  ---
+  duration_ms: 1.094234
+  type: 'test'
+  ...
+# Subtest: accepts a healthy database response
+ok 39 - accepts a healthy database response
+  ---
+  duration_ms: 1.799993
+  type: 'test'
+  ...
+# Subtest: rejects unavailable or malformed readiness
+ok 40 - rejects unavailable or malformed readiness
+  ---
+  duration_ms: 0.267694
+  type: 'test'
+  ...
+# Subtest: timed reminder = start − lead as an exact instant, also across a DST change
+ok 41 - timed reminder = start − lead as an exact instant, also across a DST change
+  ---
+  duration_ms: 1.006587
+  type: 'test'
+  ...
+# Subtest: all-day reminder fires 09:00 in the RECIPIENT zone on the item's local date (DST-aware)
+ok 42 - all-day reminder fires 09:00 in the RECIPIENT zone on the item's local date (DST-aware)
+  ---
+  duration_ms: 9.591853
+  type: 'test'
+  ...
+# Subtest: quiet hours wrap midnight and end at the next local wall clock, DST-aware
+ok 43 - quiet hours wrap midnight and end at the next local wall clock, DST-aware
+  ---
+  duration_ms: 4.536523
+  type: 'test'
+  ...
+# Subtest: retry backoff is exponential and capped
+ok 44 - retry backoff is exponential and capped
+  ---
+  duration_ms: 0.865484
+  type: 'test'
+  ...
+# Subtest: preferences: tolerant defaults, strict updates, mandatory SYSTEM in-app, channel decision
+ok 45 - preferences: tolerant defaults, strict updates, mandatory SYSTEM in-app, channel decision
+  ---
+  duration_ms: 5.797885
+  type: 'test'
+  ...
+# Subtest: only internal notification links are rendered; list query is bounded
+ok 46 - only internal notification links are rendered; list query is bounded
+  ---
+  duration_ms: 0.998864
+  type: 'test'
+  ...
+# Subtest: project contracts reject unknown tenant/owner scope and invalid fields
+ok 47 - project contracts reject unknown tenant/owner scope and invalid fields
+  ---
+  duration_ms: 4.671139
+  type: 'test'
+  ...
+# Subtest: board/membership/dependency contracts are versioned, strict and bounded
+ok 48 - board/membership/dependency contracts are versioned, strict and bounded
+  ---
+  duration_ms: 3.999959
+  type: 'test'
+  ...
+# Subtest: task create trims, bounds title and rejects scope/privileged fields
+ok 49 - task create trims, bounds title and rejects scope/privileged fields
+  ---
+  duration_ms: 4.262218
+  type: 'test'
+  ...
+# Subtest: task update requires positive revision and at least one allowed change
+ok 50 - task update requires positive revision and at least one allowed change
+  ---
+  duration_ms: 1.211132
+  type: 'test'
+  ...
+# Subtest: task filters enforce bounded pagination, allowlists and scalar input
+ok 51 - task filters enforce bounded pagination, allowlists and scalar input
+  ---
+  duration_ms: 1.212189
+  type: 'test'
+  ...
+# Subtest: task engine date, status and priority are strict
+ok 52 - task engine date, status and priority are strict
+  ---
+  duration_ms: 1.821756
+  type: 'test'
+  ...
+# Subtest: child writes require parent revision and bounded content
+ok 53 - child writes require parent revision and bounded content
+  ---
+  duration_ms: 1.262013
+  type: 'test'
+  ...
+# Subtest: invitation email is trimmed + lowercased; OWNER role and overposted fields rejected
+ok 54 - invitation email is trimmed + lowercased; OWNER role and overposted fields rejected
+  ---
+  duration_ms: 2.779177
+  type: 'test'
+  ...
+# Subtest: invitation respond accepts token or id form only, with strict token format
+ok 55 - invitation respond accepts token or id form only, with strict token format
+  ---
+  duration_ms: 1.721527
+  type: 'test'
+  ...
+# Subtest: role/workspace schemas
+ok 56 - role/workspace schemas
+  ---
+  duration_ms: 2.488942
+  type: 'test'
+  ...
+1..56
+# tests 56
+# suites 0
+# pass 56
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 619.056411
+$ pnpm build && node --test test/*.test.cjs
+$ nest build
+TAP version 13
+# Subtest: Argon2id parameters and verification preserve long passwords
+ok 1 - Argon2id parameters and verification preserve long passwords
+  ---
+  duration_ms: 460.543309
+  type: 'test'
+  ...
+# Subtest: opaque 256-bit secrets are unique and stored by SHA256 only
+ok 2 - opaque 256-bit secrets are unique and stored by SHA256 only
+  ---
+  duration_ms: 0.70017
+  type: 'test'
+  ...
+# Subtest: CSRF is bound to session and strict origin
+ok 3 - CSRF is bound to session and strict origin
+  ---
+  duration_ms: 1.014528
+  type: 'test'
+  ...
+# Subtest: production host cookies are secure HttpOnly SameSite Lax with no Domain
+ok 4 - production host cookies are secure HttpOnly SameSite Lax with no Domain
+  ---
+  duration_ms: 0.814622
+  type: 'test'
+  ...
+# Subtest: auth limiter fails closed when Redis is not connected
+ok 5 - auth limiter fails closed when Redis is not connected
+  ---
+  duration_ms: 133.0933
+  type: 'test'
+  ...
+# Subtest: API refuses a superuser/BYPASSRLS connection
+ok 6 - API refuses a superuser/BYPASSRLS connection
+  ---
+  duration_ms: 23.243171
+  type: 'test'
+  ...
+# Subtest: API refuses a BYPASSRLS role
+ok 7 - API refuses a BYPASSRLS role
+  ---
+  duration_ms: 15.924683
+  type: 'test'
+  ...
+# {"level":"info","event":"outbox.published","at":"2026-12-03T07:52:39.895Z","id":"e1","type":"x","attempt":1,"outcome":"done"}
+# {"level":"warn","event":"outbox.retry_scheduled","at":"2026-12-03T07:52:39.896Z","id":"e1","type":"x","attempt":2,"code":"MAIL_ETIMEDOUT","delayMs":2000}
+# {"level":"error","event":"outbox.dead_lettered","at":"2026-12-03T07:52:39.897Z","id":"e1","type":"x","attempt":3,"code":"MAIL_ECONNREFUSED"}
+# {"level":"info","event":"outbox.deferred","at":"2026-12-03T07:52:39.897Z","id":"e1","type":"x","until":"2026-12-03T08:52:39.897Z"}
+# Subtest: error codes are short machine codes, never provider messages or addresses
+ok 8 - error codes are short machine codes, never provider messages or addresses
+  ---
+  duration_ms: 0.92277
+  type: 'test'
+  ...
+# Subtest: notification email contains only the title, organization and app links
+ok 9 - notification email contains only the title, organization and app links
+  ---
+  duration_ms: 0.251179
+  type: 'test'
+  ...
+# Subtest: notification DTO drops unsafe links and internal fields
+ok 10 - notification DTO drops unsafe links and internal fields
+  ---
+  duration_ms: 0.951753
+  type: 'test'
+  ...
+# Subtest: delivery environment has safe defaults and rejects out-of-range values
+ok 11 - delivery environment has safe defaults and rejects out-of-range values
+  ---
+  duration_ms: 2.388092
+  type: 'test'
+  ...
+# Subtest: realtime messages are content-free by schema (extra fields rejected)
+ok 12 - realtime messages are content-free by schema (extra fields rejected)
+  ---
+  duration_ms: 1.294332
+  type: 'test'
+  ...
+# Subtest: dispatcher: success publishes under the lease token; failure schedules exponential backoff
+ok 13 - dispatcher: success publishes under the lease token; failure schedules exponential backoff
+  ---
+  duration_ms: 1.729216
+  type: 'test'
+  ...
+# Subtest: dispatcher: last attempt dead-letters and notifies the handler; deferral does not burn an attempt
+ok 14 - dispatcher: last attempt dead-letters and notifies the handler; deferral does not burn an attempt
+  ---
+  duration_ms: 0.571316
+  type: 'test'
+  ...
+# Subtest: billing/delete reserved for owner, admin cannot self-escalate
+ok 15 - billing/delete reserved for owner, admin cannot self-escalate
+  ---
+  duration_ms: 0.939899
+  type: 'test'
+  ...
+# Subtest: guests have no content-write or member-management permission
+ok 16 - guests have no content-write or member-management permission
+  ---
+  duration_ms: 0.1485
+  type: 'test'
+  ...
+# Subtest: task writes deny GUEST and allow MEMBER/ADMIN/OWNER
+ok 17 - task writes deny GUEST and allow MEMBER/ADMIN/OWNER
+  ---
+  duration_ms: 1.183328
+  type: 'test'
+  ...
+# Subtest: task/comment destructive rights require author or org admin
+ok 18 - task/comment destructive rights require author or org admin
+  ---
+  duration_ms: 0.217855
+  type: 'test'
+  ...
+# Subtest: pagination fingerprint binds tenant, filters and resource
+ok 19 - pagination fingerprint binds tenant, filters and resource
+  ---
+  duration_ms: 0.475074
+  type: 'test'
+  ...
+# Subtest: permission matrix per role (organization level)
+ok 20 - permission matrix per role (organization level)
+  ---
+  duration_ms: 0.981589
+  type: 'test'
+  ...
+# Subtest: role escalation prevention: assignable roles never include OWNER or roles >= ADMIN for ADMIN
+ok 21 - role escalation prevention: assignable roles never include OWNER or roles >= ADMIN for ADMIN
+  ---
+  duration_ms: 0.720792
+  type: 'test'
+  ...
+# Subtest: member management rank rules, self change and owner protection
+ok 22 - member management rank rules, self change and owner protection
+  ---
+  duration_ms: 0.193402
+  type: 'test'
+  ...
+# Subtest: workspace membership roles: GUEST only VIEWER
+ok 23 - workspace membership roles: GUEST only VIEWER
+  ---
+  duration_ms: 0.118196
+  type: 'test'
+  ...
+# Subtest: invitation expiration is computed from expiresAt, terminal states stay terminal
+ok 24 - invitation expiration is computed from expiresAt, terminal states stay terminal
+  ---
+  duration_ms: 0.16275
+  type: 'test'
+  ...
+# Subtest: token lifecycle primitives: 256-bit unique secrets, deterministic hash, raw token never equals hash
+ok 25 - token lifecycle primitives: 256-bit unique secrets, deterministic hash, raw token never equals hash
+  ---
+  duration_ms: 0.690324
+  type: 'test'
+  ...
+# Subtest: audit events are generated atomically with outbox and refuse sensitive metadata keys
+ok 26 - audit events are generated atomically with outbox and refuse sensitive metadata keys
+  ---
+  duration_ms: 1.083616
+  type: 'test'
+  ...
+# Subtest: normalization/masking and tamper-proof cursors
+ok 27 - normalization/masking and tamper-proof cursors
+  ---
+  duration_ms: 2.987815
+  type: 'test'
+  ...
+# Subtest: invitation email template contains expiry and link, no extra organization data
+ok 28 - invitation email template contains expiry and link, no extra organization data
+  ---
+  duration_ms: 1.076134
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1010.848198
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/workspace/taskflow/apps/web[39m
+
+ [32m✓[39m src/components/calendar-client.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m src/components/kanban-board.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 108[2mms[22m[39m
+[90mstderr[2m | src/components/notifications/notification-center.test.tsx[2m > [22m[2mNotificationCenter[2m > [22m[2mrenders an honest empty state per filter and disables read-all when nothing is unread
+[22m[39mReceived `false` for a non-boolean attribute `prefetch`.
+
+If you want to write it to the DOM, pass a string instead: prefetch="false" or prefetch={value.toString()}.
+
+If you used to conditionally omit it with prefetch={condition && value}, pass prefetch={condition ? value : undefined} instead.
+
+ [32m✓[39m src/components/notifications/notification-center.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 167[2mms[22m[39m
+ [32m✓[39m src/components/task-workspace.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 223[2mms[22m[39m
+ [32m✓[39m src/components/ui/primitives.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 760[2mms[22m[39m
+   [32m✓[39m UI contracts [2m(13)[22m
+     [33m[2m✓[22m[39m Zod form rejects blank and accepts valid values without a request[33m 345[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m37 passed[39m[22m[90m (37)[39m
+[2m   Start at [22m 07:52:40
+[2m   Duration [22m 2.35s[2m (environment 46%, import 20%, setup 16%, tests 16%, transform 2%)[22m
+

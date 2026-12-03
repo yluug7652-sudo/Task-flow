@@ -106,7 +106,11 @@ export class TeamHttp {
         );
       return res.status(status).json({
         error: {
-          code: codes[status] ?? "INTERNAL_ERROR",
+          // PHASE9: upstream (AI provider) failures surface as PROVIDER_UNAVAILABLE with a stable reason.
+          code:
+            e instanceof HttpException && [502, 503, 504].includes(status)
+              ? "PROVIDER_UNAVAILABLE"
+              : (codes[status] ?? "INTERNAL_ERROR"),
           requestId,
           message:
             e instanceof HttpException

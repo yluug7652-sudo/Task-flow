@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { mkdir, writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { apiPost, mailLink } from "./auth.setup";
-const root = "../../docs/checks/phase8",
+const root = "../../docs/checks/phase9",
   screens = root + "/screens";
 // Real account per scenario: do not spend another test's production120/min/user budget.
 test.beforeEach(async ({ page }) => {

@@ -218,3 +218,14 @@ Evidence `docs/checks/phase6/`:91 unit/84 PG integration/27 browser,102 zero-vio
   переменные — в `.env.example` (секция PHASE8: OUTBOX_*, REMINDER_*, NOTIFICATION_EMAIL_HOURLY_LIMIT, REALTIME_*, WORKER_HEALTH_PORT).
 - `pnpm test:integration` теперь запускает файлы последовательно (`--test-concurrency=1`): тесты PHASE8 сами
   поднимают процессы worker (в т.ч. с намеренно сломанным SMTP) и не должны конкурировать за общий outbox.
+
+## PHASE9 — TASKFLOW AI
+- Раздел `/ai` (план дня, задачи из текста, разбивка на подзадачи, приоритеты, умное расписание, ассистент проекта,
+  инсайты) и `/settings/ai` (вкл/выкл для организации, лимиты, расход). Любое изменение — только после выбора
+  действий и подтверждения в диалоге.
+- После обновления: `pnpm db:deploy` (миграция `20261205090000_taskflow_ai`).
+- Без ключа (`AI_PROVIDER=none`, по умолчанию) работают функции на правилах. Для модели задайте в `.env` API:
+  `AI_PROVIDER=openai-compatible`, `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL` (секция PHASE9 в `.env.example`).
+  Ключ никогда не попадает в браузер и логи.
+- Тесты используют локальный тест-двойник провайдера `scripts/ai-provider-stub.cjs` (поднимается integration-тестом
+  и Playwright автоматически); реальный внешний провайдер в этой среде не проверялся.

@@ -1,0 +1,69 @@
+CREATE DATABASE
+ALTER SCHEMA
+empty database: taskflow_phase9_clean_1796285810
+◇ injected env (0) from ../../.env
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "taskflow_phase9_clean_1796285810", schema "public" at "127.0.0.1:5432"
+
+9 migrations found in prisma/migrations
+
+Applying migration `20261202173442_init_infrastructure`
+Applying migration `20261202175119_architecture`
+Applying migration `20261202185238_authentication_audit`
+Applying migration `20261202194000_standalone_task_engine`
+Applying migration `20261202210000_projects_kanban`
+Applying migration `20261202223000_calendar`
+Applying migration `20261203090000_team_workspace`
+Applying migration `20261204090000_notifications_delivery`
+Applying migration `20261205090000_taskflow_ai`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261202173442_init_infrastructure/
+    └─ migration.sql
+  └─ 20261202175119_architecture/
+    └─ migration.sql
+  └─ 20261202185238_authentication_audit/
+    └─ migration.sql
+  └─ 20261202194000_standalone_task_engine/
+    └─ migration.sql
+  └─ 20261202210000_projects_kanban/
+    └─ migration.sql
+  └─ 20261202223000_calendar/
+    └─ migration.sql
+  └─ 20261203090000_team_workspace/
+    └─ migration.sql
+  └─ 20261204090000_notifications_delivery/
+    └─ migration.sql
+  └─ 20261205090000_taskflow_ai/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+◇ injected env (0) from ../../.env
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "taskflow_phase9_clean_1796285810", schema "public" at "127.0.0.1:5432"
+
+9 migrations found in prisma/migrations
+
+Database schema is up to date!
+ AIUsage      | t              | t
+ AiSuggestion | t              | t
+
+ tenant_scope | AIUsage
+ tenant_scope | AiSuggestion
+
+ AIUsage_quota_idx
+ AiSuggestion_organizationId_actorMemberId_createdAt_idx
+
+ ai_suggestion_arrays
+ ai_suggestion_positive_version
+ ai_suggestion_source
+ ai_suggestion_state_consistent
+ ai_usage_attempts_latency_nonnegative
+ ai_usage_nonnegative
+
