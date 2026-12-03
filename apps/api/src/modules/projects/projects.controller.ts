@@ -23,7 +23,7 @@ export class ProjectsController {
     private readonly limiter: AuthLimiter,
     private readonly config: ConfigService,
   ) {}
-  @All(["projects", "projects/{*path}", "workspaces", "workspaces/{*path}"])
+  @All(["projects", "projects/{*path}"])
   async handle(
     @Param("organizationId") org: string,
     @Req() req: Request,

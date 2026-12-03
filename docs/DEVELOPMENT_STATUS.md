@@ -1,7 +1,75 @@
 # TASKFLOW — DEVELOPMENT STATUS
 
+## Текущее состояние
+PHASE0–6 — завершены (PHASE0–5 одобрены). **PHASE7 — Team Workspace: реализована и проверена**
+на ветке `feat/phase7` (ожидает подтверждения пользователя). **PHASE8–14 — pending, не начаты.**
+PHASE8 начинается только после отдельного подтверждения.
+
+## PHASE7 — TEAM WORKSPACE
+
+### Реализовано (implemented)
+- Миграция `20261203090000_team_workspace` (7-я): REMOVED-статус участника, жизненный цикл приглашения
+  (PENDING/ACCEPTED/DECLINED/REVOKED/EXPIRED, delivery, acceptedMember FK, CHECK, partial UNIQUE одного PENDING
+  на email), joinedAt/statusChangedAt, Workspace.archivedAt/version, Organization.version, индексы, RLS `invitee_directory`.
+  Новых моделей нет (по-прежнему 33 Prisma модели); дублирующих таблиц ролей/приглашений нет.
+- OrganizationsModule: создание организации, overview с серверными permissions, настройки (versioned),
+  участники (поиск, пагинация, профиль, роли, деактивация/восстановление, удаление, уход), передача владения,
+  приглашения (создание, повтор с ротацией токена, отзыв, список по статусам), сторона приглашённого
+  (входящие, preview, accept, decline), журнал аудита, свои уведомления (только чтение).
+- WorkspacesModule: list/create перенесены из ProjectsController с тем же контрактом; детали, правка, видимость,
+  архив/возврат, участники пространства (добавление/роль/удаление, кандидаты). Архив → проекты и события только чтение.
+  Projects list: фильтр `workspaceId`.
+- Матрица прав в `organizations/permissions.ts`; последний OWNER/руководитель/админ приватного пространства защищены.
+- Audit (21 действие team) + OutboxEvent атомарно; Notification-строки о принятии/отклонении приглашения,
+  изменении роли, восстановлении, передаче владения, добавлении в пространство. Dispatcher нет (PHASE8).
+- Письма-приглашения через общий транспорт (`deliverMail`): приглашение, повторное приглашение, отзыв.
+- Web: переключатели организации и пространства в sidebar (полная навигация, HttpOnly preference cookie
+  проверяется сервером), раздел «Команда» (обзор, участники, приглашения, пространства, пространство, настройки,
+  журнал), `/invite`, «Мои приглашения», подтверждения критических действий, loading/empty/error/success.
+- Документация: `docs/api/team-workspace.md`, `docs/security/permissions-matrix.md`,
+  `docs/checks/phase7/audit-and-plan.md`, `visual-review.md`, разделы PHASE7 в ARCHITECTURE/SECURITY_MODEL/API.
+
+### Проверки (tested) — `docs/checks/phase7/results.tsv`, реальные exit codes
+Runtime: Node 22.23.5, pnpm 12.25.1, PostgreSQL 15 (native), Redis 7.0 (native), Chromium Playwright 1.65.2.
+- install/validate/generate/deploy/status — 0; миграции на новой пустой БД (`clean-db-migrate.log`): 7 migrations, up to date.
+- typecheck 0; build 0; smoke API(DB)+web 0; redis PONG.
+- `pnpm lint` — первый прогон exit 1 (no-useless-assignment в `api/context/route.ts`), исправлено,
+  `lint-after-fix`/`lint-final` — 0 (оба результата сохранены в results.tsv).
+- Unit: 103 (shared 50, API 21, web 32 — vitest) — все pass.
+- PostgreSQL integration: 99 (15 новых team + 84 исторических PHASE1–6) — все pass.
+- Playwright: 32 (5 новых team + 27 регрессия) — все pass; 144 axe-отчёта, 0 нарушений (42 новых team);
+  156 PNG (42 новых team 1440/834/390).
+- git diff --check — чисто; секрет-скан diff/новых файлов и отсутствие invite-ссылок с токеном в логах — 0.
+- Baseline до изменений: `docs/checks/phase7/baseline/` (все 0; 84 integration, 27 E2E).
+
+### Не проверено (not tested)
+- Реальная отправка email (SMTP/провайдер) — только файловый dev-транспорт; письма не уходили наружу.
+- Docker Compose PG18/Redis8, hosted CI, HTTPS/production deploy, физические мобильные устройства, внешний pentest.
+- Нагрузочные тесты; поведение при нескольких инстансах API.
+
+### Known limitations PHASE7
+- Письмо отправляется сразу после commit (не через outbox-dispatcher); при сбое `deliveryStatus=FAILED` и нужна
+  «Отправить снова». Outbox-события пишутся, но не доставляются (PHASE8).
+- Уведомления — только строки + список последних 20 на обзоре; read/unread, центр, realtime — PHASE8.
+- Принятие под другим email не поддерживается (нужен аккаунт с адресом приглашения).
+- Анонимная страница `/invite` не показывает детали; после входа нужно снова открыть ссылку или «Мои приглашения»
+  (токен не сохраняется в браузере).
+- Удаление организации не реализовано; настройки приглашений как отдельная политика в модели отсутствуют.
+- Org OWNER/ADMIN не видят приватные пространства без членства (по модели PHASE5) — сознательно.
+- Передача владения подтверждается вводом названия, без re-auth/MFA.
+- Переключатель пространств показывает первые 50 активных; входящие приглашения — до 20.
+- Регистрационная организация называется «Личное пространство», но является обычной организацией
+  (в неё можно приглашать); приватного личного пространства нет.
+
+### Следующий безопасный шаг
+Ревью PHASE7 пользователем → подтверждение → PHASE8 (Notifications & Background Delivery).
+Worker (при паузе перезапустить `pg_ctlcluster 15 main start`, `redis-server --daemonize yes --bind 127.0.0.1 --dir /tmp`).
+
+---
+
+
 ## PHASE6 — CALENDAR
-PHASE0–5 одобрены. PHASE6 завершена; PHASE7 НЕ начата, нужно отдельное подтверждение.
+PHASE0–5 одобрены. PHASE6 завершена (исторический статус на момент PHASE6 сохранён ниже без изменений).
 
 ### Реализовано
 - Real CalendarModule events REST, shared strict Zod and timezone/recurrence engine.

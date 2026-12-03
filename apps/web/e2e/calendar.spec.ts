@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { mkdir, writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { apiPost, mailLink } from "./auth.setup";
-const root = "../../docs/checks/phase6",
+const root = "../../docs/checks/phase7",
   screens = root + "/screens";
 const date = new Date().toISOString().slice(0, 10);
 const nextDate = (day: string, n: number) => {

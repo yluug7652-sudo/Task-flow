@@ -19,7 +19,7 @@ const routes = [
   "/admin",
   "/design-system",
 ];
-const screenshots = "../../docs/checks/phase6/screens";
+const screenshots = "../../docs/checks/phase7/screens";
 test("all routes answer, have real headings, no invented product records", async ({
   page,
 }) => {
@@ -40,6 +40,7 @@ test("all routes answer, have real headings, no invented product records", async
         "/calendar",
         "/design-system",
         "/settings",
+        "/workspace",
       ].includes(route)
     )
       await expect(page.getByText(/Появится в фазе/)).toBeVisible();
@@ -69,7 +70,7 @@ for (const width of [1440, 834, 390]) {
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
         .analyze();
       await fs.writeFile(
-        `../../docs/checks/phase6/axe-${name}-${width}.json`,
+        `../../docs/checks/phase7/axe-${name}-${width}.json`,
         JSON.stringify(a11y, null, 2),
       );
       expect(a11y.violations).toEqual([]);
@@ -99,7 +100,7 @@ for (const width of [1440, 834, 390]) {
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
         .analyze();
       await fs.writeFile(
-        `../../docs/checks/phase6/axe-${name}-${width}.json`,
+        `../../docs/checks/phase7/axe-${name}-${width}.json`,
         JSON.stringify(result, null, 2),
       );
       expect(result.violations).toEqual([]);
@@ -342,7 +343,7 @@ test("Проекты naming and fixed sidebar remain correct on a long page", as
   await expect(
     sidebar.getByRole("button", { name: "О текущей версии" }),
   ).toBeInViewport();
-  await expect(sidebar.getByText("PHASE 6", { exact: false })).toBeVisible();
+  await expect(sidebar.getByText("PHASE 7", { exact: false })).toBeVisible();
   await sidebar.getByRole("button", { name: "О текущей версии" }).click();
   await expect(
     page.getByText("PHASE 5 — проекты, доступ и канбан"),
@@ -352,7 +353,7 @@ test("Проекты naming and fixed sidebar remain correct on a long page", as
   ).toHaveCount(0);
   await page.keyboard.press("Escape");
   await fs.writeFile(
-    "../../docs/checks/phase6/sidebar-geometry.json",
+    "../../docs/checks/phase7/sidebar-geometry.json",
     JSON.stringify({ before, after }, null, 2),
   );
   await page.screenshot({
@@ -375,7 +376,7 @@ test("account security screen is responsive and accessible", async ({
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
       .analyze();
     await writeFile(
-      "../../docs/checks/phase6/axe-settings-" + width + ".json",
+      "../../docs/checks/phase7/axe-settings-" + width + ".json",
       JSON.stringify(axe, null, 2),
     );
     expect(axe.violations).toEqual([]);
@@ -385,7 +386,7 @@ test("account security screen is responsive and accessible", async ({
       ),
     ).toBe(true);
     await page.screenshot({
-      path: "../../docs/checks/phase6/screens/settings-" + width + ".png",
+      path: "../../docs/checks/phase7/screens/settings-" + width + ".png",
       fullPage: true,
     });
   }

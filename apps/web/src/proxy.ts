@@ -6,6 +6,9 @@ const publicPaths = new Set([
   "/reset-password",
   "/verify-email",
   "/resend-verification",
+  // PHASE7: the page itself is public so an unauthenticated invitee sees safe guidance;
+  // every invitation API call still requires a verified session.
+  "/invite",
 ]);
 export async function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname;

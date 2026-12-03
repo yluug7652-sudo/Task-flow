@@ -115,6 +115,14 @@ export const navigation = [
 ];
 export const extraNavigation = [
   {
+    href: "/invitations",
+    label: "Мои приглашения",
+    icon: UsersRound,
+    group: "Пространство",
+    phase: 7,
+    summary: "Приглашения в организации на ваш подтверждённый email.",
+  },
+  {
     href: "/settings/billing",
     label: "Подписка",
     icon: CreditCard,

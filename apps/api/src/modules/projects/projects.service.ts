@@ -183,7 +183,6 @@ export class ProjectsService {
       )
       .join("/");
     const routes: Record<string, string[]> = {
-      workspaces: ["GET", "POST"],
       projects: ["GET", "POST"],
       "projects/:id": ["GET", "PATCH", "DELETE"],
       "projects/:id/board": ["GET"],
@@ -200,56 +199,15 @@ export class ProjectsService {
       "projects/:id/tasks/:id/dependencies/:id": ["DELETE"],
     };
     if (!routes[route]?.includes(method)) throw new NotFoundException();
-    if (resource === "workspaces" && !id) {
-      if (method === "GET") {
-        const q = parse(S.projectPageSchema, query),
-          c = cursor(q, { org, m: m.id, resource });
-        const rows = await tx.workspace.findMany({
-          where: {
-            organizationId: org,
-            deletedAt: null,
-            OR: [
-              { visibility: "ORGANIZATION" },
-              { workspaceMemberRows: { some: { memberId: m.id } } },
-            ],
-            ...(c.id ? { id: { gt: c.id } } : {}),
-          },
-          orderBy: { id: "asc" },
-          take: q.limit + 1,
-          select: { id: true, name: true, visibility: true },
-        });
-        return pagination(rows, q, c.fp);
-      }
-      if (method === "POST") {
-        if (m.role === "GUEST") throw new ForbiddenException();
-        const input = parse(S.workspaceCreateSchema, body);
-        const w = await tx.workspace.create({
-          data: {
-            organizationId: org,
-            name: input.name,
-            slug: randomUUID(),
-            visibility: "ORGANIZATION",
-          },
-        });
-        await tx.workspaceMember.create({
-          data: {
-            organizationId: org,
-            workspaceId: w.id,
-            memberId: m.id,
-            role: "ADMIN",
-          },
-        });
-        await this.audit(tx, org, m, w.id, "workspace.created", 1, "Workspace");
-        return { id: w.id, name: w.name, visibility: w.visibility };
-      }
-    }
+    // PHASE7: workspace list/create moved to the owning WorkspacesModule (same contract).
     if (resource !== "projects") throw new NotFoundException();
     if (!id && method === "GET") {
       const q = parse(S.projectQuerySchema, query),
-        c = cursor(q, { org, m: m.id, q: q.q });
+        c = cursor(q, { org, m: m.id, q: q.q, workspaceId: q.workspaceId });
       const rows = await tx.project.findMany({
         where: {
           ...projectScope(org, m),
+          ...(q.workspaceId ? { workspaceId: q.workspaceId } : {}),
           ...(q.q
             ? {
                 name: {
@@ -311,6 +269,16 @@ export class ProjectsService {
         },
       });
       if (!w) throw new NotFoundException("Рабочее пространство недоступно");
+      // PHASE7 workspace lifecycle: archived spaces are read-only; an explicit workspace VIEWER
+      // (e.g. auto-added through a project) cannot create new projects there.
+      if (w.archivedAt) throw new ConflictException("Пространство в архиве");
+      const own = await tx.workspaceMember.findFirst({
+        where: { organizationId: org, workspaceId: w.id, memberId: m.id },
+      });
+      if (own?.role === "VIEWER")
+        throw new ForbiddenException(
+          "Наблюдатель пространства не может создавать проекты",
+        );
       await tx.workspaceMember.upsert({
         where: {
           organizationId_workspaceId_memberId: {

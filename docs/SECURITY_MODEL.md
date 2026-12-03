@@ -304,3 +304,14 @@ RLS/transactional audit. Это regression evidence, не внешний pentest
 -16 real HTTP/PG integration scenarios cover ACL/IDOR/RLS/foreign FK/CSRF/version races/stale cursors/caps,
   DST/all-day62day bounds/exception semantics. Browser touch/keyboard/rollback checked separately.
 - No full penetration test/physical-device/production least-privilege certification claim; PHASE13/14 remain.
+
+
+## PHASE7 Team Workspace — реализованная модель
+Нормативная матрица и решения: `docs/security/permissions-matrix.md`. Кратко: роли OWNER/ADMIN/MEMBER/GUEST
+проверяются на сервере на каждом endpoint и объекте; ADMIN управляет только MEMBER/GUEST и не назначает ADMIN;
+OWNER меняется только атомарной передачей; последний владелец/руководитель/админ приватного пространства защищён.
+Приглашения: 256-bit токен, в БД SHA-256, fragment-ссылка, TTL 7 дней, одноразовое транзакционное идемпотентное
+принятие только подтверждённым совпадающим email, ротация при повторе, Redis-лимиты, отсутствие enumeration.
+Удаление/деактивация участника прекращает доступ немедленно (ACTIVE-only tenant gate) и снимает
+workspace/project membership. RLS дополнена политикой `invitee_directory`; FORCE RLS сохранена на всех таблицах.
+Audit append-only, без email/токенов в metadata. Проверено 15 PG integration + 5 E2E сценариями; это не pentest.

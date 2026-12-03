@@ -293,3 +293,9 @@ Private workspace/project scope applies to feed and writes. Nonproject workspace
 workspace readers; only creator or org OWNER/ADMIN may edit, GUEST read-only. Project writes CONTRIBUTOR/MANAGER
 and active workspace/project access; org OWNER is not a PRIVATE bypass. Same transaction audit+outbox, no dispatch.
 Reminders delivery/realtime→PHASE8; Google sync not implemented. No endpoint claims external delivery.
+
+
+## Действующий Team Workspace API — PHASE7
+Полный контракт: `docs/api/team-workspace.md` (organizations, members, invitations, invitee endpoints,
+workspaces, audit, notifications). BFF allowlist расширен только этими путями и `/api/context`
+(Next route: проверенное переключение организации/пространства).

@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import { switchContext } from "@/lib/team-client";
 import Link from "next/link";
 import {
   Plus,
@@ -43,7 +44,9 @@ export function ProjectsWorkspace({
   workspaces,
   initialError = "",
   boardPicker = false,
+  currentWorkspace = null,
 }: {
+  currentWorkspace?: { id: string; name: string } | null;
   organizations: Membership[];
   initial: Page<ProjectItem>;
   workspaces: Page<WorkspaceItem>;
@@ -72,6 +75,8 @@ export function ProjectsWorkspace({
     try {
       const params = new URLSearchParams();
       if (query) params.set("q", query);
+      if (currentWorkspace && id === organizations[0]?.organization.id)
+        params.set("workspaceId", currentWorkspace.id);
       if (append && result.pageInfo.nextCursor)
         params.set("cursor", result.pageInfo.nextCursor);
       const [next, ws] = await Promise.all([
@@ -154,6 +159,8 @@ export function ProjectsWorkspace({
             disabled={busy || loading}
             value={org}
             onChange={(e) => {
+              // PHASE7: switch the global organization context (full reload, no stale cache).
+              void switchContext({ organizationId: e.target.value });
               setOrg(e.target.value);
               setResult(emptyPage());
               setSpaces(emptyPage());
@@ -212,6 +219,18 @@ export function ProjectsWorkspace({
           </Button>
         )}
       </div>
+      {currentWorkspace && (
+        <p className="flex flex-wrap items-center gap-3 text-sm text-muted">
+          <Badge tone="primary">Пространство: {currentWorkspace.name}</Badge>
+          <button
+            type="button"
+            className="state min-h-11 rounded-sm px-2 text-primary underline"
+            onClick={() => void switchContext({ workspaceId: null })}
+          >
+            Показать все пространства
+          </button>
+        </p>
+      )}
       {error && (
         <div
           role="alert"

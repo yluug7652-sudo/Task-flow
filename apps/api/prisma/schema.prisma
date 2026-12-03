@@ -21,6 +21,21 @@ enum OrganizationRole {
 enum MemberStatus {
   ACTIVE
   SUSPENDED
+  REMOVED
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  REVOKED
+  EXPIRED
+}
+
+enum InvitationDelivery {
+  PENDING
+  SENT
+  FAILED
 }
 
 enum WorkspaceRole {
@@ -181,6 +196,7 @@ model Organization {
   id                         String                   @id @default(uuid()) @db.Uuid
   name                       String                   @db.VarChar(100)
   slug                       String                   @unique @db.VarChar(100)
+  version                    Int                      @default(1)
   createdAt                  DateTime                 @default(now()) @db.Timestamptz(3)
   updatedAt                  DateTime                 @updatedAt @db.Timestamptz(3)
   deletedAt                  DateTime?                @db.Timestamptz(3)
@@ -216,11 +232,14 @@ model OrganizationMember {
   userId              String                   @db.Uuid
   role                OrganizationRole         @default(MEMBER)
   status              MemberStatus             @default(ACTIVE)
+  joinedAt            DateTime                 @default(now()) @db.Timestamptz(3)
+  statusChangedAt     DateTime?                @db.Timestamptz(3)
   createdAt           DateTime                 @default(now()) @db.Timestamptz(3)
   updatedAt           DateTime                 @updatedAt @db.Timestamptz(3)
   organization        Organization             @relation("OrganizationMember_organization", fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   user                User                     @relation("OrganizationMember_user", fields: [userId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   sentInvitations     OrganizationInvitation[] @relation("OrganizationInvitation_invitedBy")
+  acceptedInvitations OrganizationInvitation[] @relation("OrganizationInvitation_acceptedMember")
   workspaceMemberRows WorkspaceMember[]        @relation("WorkspaceMember_member")
   ownedProjects       Project[]                @relation("Project_owner")
   createdTasks        Task[]                   @relation("Task_createdBy")
@@ -249,11 +268,19 @@ model OrganizationInvitation {
   invitedById    String             @db.Uuid
   expiresAt      DateTime           @db.Timestamptz(3)
   acceptedAt     DateTime?          @db.Timestamptz(3)
-  revokedAt      DateTime?          @db.Timestamptz(3)
-  createdAt      DateTime           @default(now()) @db.Timestamptz(3)
-  updatedAt      DateTime           @updatedAt @db.Timestamptz(3)
-  organization   Organization       @relation("OrganizationInvitation_organization", fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
-  invitedBy      OrganizationMember @relation("OrganizationInvitation_invitedBy", fields: [organizationId, invitedById], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
+  revokedAt        DateTime?           @db.Timestamptz(3)
+  status           InvitationStatus    @default(PENDING)
+  declinedAt       DateTime?           @db.Timestamptz(3)
+  expiredAt        DateTime?           @db.Timestamptz(3)
+  acceptedMemberId String?             @db.Uuid
+  lastSentAt       DateTime?           @db.Timestamptz(3)
+  sendCount        Int                 @default(0)
+  deliveryStatus   InvitationDelivery  @default(PENDING)
+  createdAt        DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime            @updatedAt @db.Timestamptz(3)
+  organization     Organization        @relation("OrganizationInvitation_organization", fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  invitedBy        OrganizationMember  @relation("OrganizationInvitation_invitedBy", fields: [organizationId, invitedById], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
+  acceptedMember   OrganizationMember? @relation("OrganizationInvitation_acceptedMember", fields: [organizationId, acceptedMemberId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict, map: "OrganizationInvitation_acceptedMember_fkey")
 
   @@unique([organizationId, id])
   @@index([organizationId, email, expiresAt])
@@ -266,6 +293,8 @@ model Workspace {
   name                String            @db.VarChar(100)
   slug                String            @db.VarChar(100)
   visibility          Visibility        @default(PRIVATE)
+  archivedAt          DateTime?         @db.Timestamptz(3)
+  version             Int               @default(1)
   createdAt           DateTime          @default(now()) @db.Timestamptz(3)
   updatedAt           DateTime          @updatedAt @db.Timestamptz(3)
   deletedAt           DateTime?         @db.Timestamptz(3)

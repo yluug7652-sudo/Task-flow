@@ -22,9 +22,9 @@ test("full browser lifecycle: register → verify email → login → reset → 
     .getByRole("button", { name: "Создать аккаунт", exact: true })
     .click();
   await expect(page.getByRole("status")).toContainText("письмо");
-  await mkdir("../../docs/checks/phase6/screens", { recursive: true });
+  await mkdir("../../docs/checks/phase7/screens", { recursive: true });
   await page.screenshot({
-    path: "../../docs/checks/phase6/screens/register-success-1280.png",
+    path: "../../docs/checks/phase7/screens/register-success-1280.png",
     fullPage: true,
   });
   await page.goto(await mailLink(email, "verify"));
@@ -93,7 +93,7 @@ test("full browser lifecycle: register → verify email → login → reset → 
 for (const width of [1440, 834, 390])
   test("auth screens and axe at " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
-    await mkdir("../../docs/checks/phase6/screens", { recursive: true });
+    await mkdir("../../docs/checks/phase7/screens", { recursive: true });
     for (const route of [
       "login",
       "register",
@@ -114,13 +114,13 @@ for (const width of [1440, 834, 390])
         .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
         .analyze();
       await writeFile(
-        "../../docs/checks/phase6/axe-" + route + "-" + width + ".json",
+        "../../docs/checks/phase7/axe-" + route + "-" + width + ".json",
         JSON.stringify(axe, null, 2),
       );
       expect(axe.violations).toEqual([]);
       await page.screenshot({
         path:
-          "../../docs/checks/phase6/screens/" + route + "-" + width + ".png",
+          "../../docs/checks/phase7/screens/" + route + "-" + width + ".png",
         fullPage: true,
       });
     }

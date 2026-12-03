@@ -39,16 +39,24 @@ export async function accessProject(
     await tx.$queryRaw`SELECT id FROM "Project" WHERE id=${id}::uuid AND "organizationId"=${org}::uuid FOR UPDATE`;
   const p = await tx.project.findFirst({
     where: { ...projectScope(org, m), id },
-    include: { projectMemberRows: { where: { memberId: m.id }, take: 1 } },
+    include: {
+      projectMemberRows: { where: { memberId: m.id }, take: 1 },
+      workspace: { select: { archivedAt: true } },
+    },
   });
   if (!p) throw new NotFoundException("Проект не найден");
   const role =
     m.role === "GUEST" ? "VIEWER" : (p.projectMemberRows[0]?.role ?? "VIEWER");
   if (write && (role === "VIEWER" || (manager && role !== "MANAGER")))
     throw new ForbiddenException("Недостаточно прав");
+  // PHASE7: archived workspace makes all of its projects read-only (including manager settings).
+  if (write && p.workspace.archivedAt)
+    throw new ConflictException("Пространство в архиве");
   if (write && p.archivedAt && !manager)
     throw new ConflictException("Проект в архиве");
   if (version !== undefined && p.version !== version)
     throw new ConflictException("Доска изменилась. Обновите данные.");
-  return { ...p, role };
+  const { workspace: _workspace, ...project } = p;
+  void _workspace;
+  return { ...project, role };
 }

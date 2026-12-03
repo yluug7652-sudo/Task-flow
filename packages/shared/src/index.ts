@@ -14,3 +14,5 @@ export * from "./task-engine";
 export * from "./projects-engine";
 
 export * from "./calendar-engine";
+
+export * from "./team";

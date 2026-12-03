@@ -10,11 +10,17 @@ export const projectPageSchema = z.strictObject({
 });
 export const projectQuerySchema = projectPageSchema.extend({
   q: z.string().trim().min(1).max(100).optional(),
+  // PHASE7 workspace context filter; still intersected with server-side project ACL.
+  workspaceId: z.uuid().optional(),
 });
 export const boardQuerySchema = projectQuerySchema.extend({
   priority: taskPrioritySchema.optional(),
 });
-export const workspaceCreateSchema = z.strictObject({ name: name.max(100) });
+export const workspaceCreateSchema = z.strictObject({
+  name: name.max(100),
+  // PHASE7: optional, default ORGANIZATION keeps the PHASE5 create contract unchanged.
+  visibility: z.enum(["PRIVATE", "ORGANIZATION"]).optional(),
+});
 const fields = {
   name,
   description: z.string().max(8000).nullable().optional(),

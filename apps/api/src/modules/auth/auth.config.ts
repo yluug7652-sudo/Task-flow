@@ -23,6 +23,15 @@ export const authEnvironment = z.object({
     .max(86400)
     .default(86400),
   AUTH_RESET_SECONDS: z.coerce.number().int().min(60).max(3600).default(1800),
+  // PHASE7 per-IP limit for invitation token endpoints (preview/accept/decline), per minute.
+  INVITATION_TOKEN_IP_LIMIT: z.coerce.number().int().min(1).max(2000).default(20),
+  // PHASE7 organization invitation lifetime: default 7 days, bounded 1 hour..30 days.
+  INVITATION_TTL_SECONDS: z.coerce
+    .number()
+    .int()
+    .min(3600)
+    .max(2592000)
+    .default(604800),
   AUTH_LOGIN_IP_LIMIT: z.coerce.number().int().min(1).max(100).default(5),
   AUTH_REGISTER_IP_LIMIT: z.coerce.number().int().min(1).max(100).default(5),
   AUTH_MAIL_IP_LIMIT: z.coerce.number().int().min(1).max(100).default(5),

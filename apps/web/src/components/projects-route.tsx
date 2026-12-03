@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { currentUser } from "@/lib/server-auth";
+import { currentContext } from "@/lib/server-auth";
 import { ProjectsWorkspace } from "./projects-workspace";
 import {
   emptyPage,
@@ -14,9 +14,12 @@ export async function ProjectsRoute({
 }: {
   boardPicker?: boolean;
 }) {
-  const identity = await currentUser();
-  if (!identity) redirect("/login");
+  const context = await currentContext();
+  if (!context) redirect("/login");
+  const identity = context.identity;
   const org = identity.organizations[0]?.organization.id;
+  // PHASE7 workspace context (validated against the API-visible workspace list).
+  const workspace = context.workspace;
   let initial = emptyPage<ProjectItem>(),
     workspaces = emptyPage<WorkspaceItem>(),
     initialError = "";
@@ -25,7 +28,11 @@ export async function ProjectsRoute({
       const cookie = (await cookies()).toString(),
         base = process.env.API_INTERNAL_URL ?? "http://127.0.0.1:4000";
       const responses = await Promise.all(
-        [projectPath(org), `/organizations/${org}/workspaces?limit=50`].map(
+        [
+          projectPath(org) +
+            (workspace ? "?workspaceId=" + encodeURIComponent(workspace.id) : ""),
+          `/organizations/${org}/workspaces?limit=50`,
+        ].map(
           (p) =>
             fetch(base + p, {
               headers: { cookie },
@@ -47,6 +54,7 @@ export async function ProjectsRoute({
       organizations={identity.organizations}
       initial={initial}
       workspaces={workspaces}
+      currentWorkspace={workspace}
       initialError={initialError}
       boardPicker={boardPicker}
     />

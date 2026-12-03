@@ -47,6 +47,10 @@ import {
   CommandItem,
 } from "@/components/ui/command";
 import { motion, useMotionTokens } from "@/components/ui/motion";
+import {
+  ContextSwitcher,
+  type ShellContext,
+} from "@/components/team/context-switcher";
 
 const NavigationContext = createContext<() => void>(() => {});
 export function useCommandPalette() {
@@ -78,7 +82,13 @@ export function BrandMark({ className }: { className?: string }) {
     </span>
   );
 }
-function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
+function Sidebar({
+  onNavigate,
+  context,
+}: {
+  onNavigate?: () => void;
+  context?: ShellContext;
+}) {
   const pathname = usePathname();
   const tokens = useMotionTokens();
   const [help, setHelp] = useState(false);
@@ -95,17 +105,14 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         <BrandMark />
         <span className="text-sm font-extrabold tracking-brand">TASKFLOW</span>
       </Link>
-      <div className="mx-4 mb-6 flex items-center gap-3 rounded-md bg-surface px-3 py-3">
-        <Layers3 className="text-muted" size={18} aria-hidden="true" />
-        <div>
+      {context ? (
+        <ContextSwitcher context={context} onNavigate={onNavigate} />
+      ) : (
+        <div className="mx-4 mb-6 flex items-center gap-3 rounded-md bg-surface px-3 py-3">
+          <Layers3 className="text-muted" size={18} aria-hidden="true" />
           <p className="text-sm font-medium">Рабочая среда</p>
-          <p className="text-xs text-muted">Личный аккаунт</p>
         </div>
-        <span
-          className="ml-auto size-1.5 rounded-full bg-primary"
-          aria-hidden="true"
-        />
-      </div>
+      )}
       <nav
         aria-label="Основная навигация"
         className="min-h-0 flex-1 overflow-y-auto px-3"
@@ -189,7 +196,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           <ArrowUpRight size={14} className="ml-auto" aria-hidden="true" />
         </Button>
         <p className="px-3 pt-2 text-xs text-subtle">
-          Версия 0.6 <span className="px-1">·</span> PHASE 6
+          Версия 0.7 <span className="px-1">·</span> PHASE 7
         </p>
       </div>
       <Dialog open={help} onOpenChange={setHelp}>
@@ -217,6 +224,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               "PHASE 4 — задачи, подзадачи и обсуждения",
               "PHASE 5 — проекты, доступ и канбан",
               "PHASE 6 — календарь, повторы и часовые пояса",
+              "PHASE 7 — команды, приглашения и роли",
             ].map((text) => (
               <li className="flex items-center gap-3" key={text}>
                 <Check size={16} className="text-primary" aria-hidden="true" />
@@ -226,15 +234,18 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           </ul>
           <p className="mt-5 text-sm text-muted">
             Регистрация, подтверждение почты и восстановление пароля работают.
-            Задачи, проекты и порядок доски сохраняются в базе. Совместная
-            работа в реальном времени появится в фазе 8.
+            Задачи, проекты, участники и приглашения сохраняются в базе.
+            Уведомления в реальном времени и фоновые рассылки появятся в фазе 8.
           </p>
         </DialogContent>
       </Dialog>
     </div>
   );
 }
-export function AppShell({ children }: React.PropsWithChildren) {
+export function AppShell({
+  children,
+  context,
+}: React.PropsWithChildren<{ context?: ShellContext }>) {
   const pathname = usePathname();
   const router = useRouter();
   const [menu, setMenu] = useState(false);
@@ -278,7 +289,7 @@ export function AppShell({ children }: React.PropsWithChildren) {
               К содержимому
             </a>
             <aside className="fixed inset-y-0 left-0 z-30 hidden w-sidebar bg-sidebar lg:block">
-              <Sidebar />
+              <Sidebar context={context} />
             </aside>
             <div className="min-h-dvh lg:pl-sidebar">
               <header className="sticky top-0 z-20 flex h-topbar items-center justify-between gap-3 border-b border-border bg-background px-4 sm:px-8 xl:px-10">
@@ -323,7 +334,7 @@ export function AppShell({ children }: React.PropsWithChildren) {
                   </kbd>
                   <span className="hidden h-5 w-px bg-border sm:block" />
                   <Badge tone="primary" className="hidden sm:inline-flex">
-                    PHASE 6
+                    PHASE 7
                   </Badge>
                   <BrandMark className="size-8 lg:hidden" />
                 </div>
@@ -396,7 +407,7 @@ export function AppShell({ children }: React.PropsWithChildren) {
                 <SheetDescription className="sr-only">
                   Все разделы приложения
                 </SheetDescription>
-                <Sidebar onNavigate={() => setMenu(false)} />
+                <Sidebar context={context} onNavigate={() => setMenu(false)} />
               </SheetContent>
             </Sheet>
             <Dialog open={command} onOpenChange={setCommand}>
@@ -438,7 +449,7 @@ export function AppShell({ children }: React.PropsWithChildren) {
                             {item.label}
                           </span>
                           <span className="text-xs text-muted">
-                            {item.phase <= 5
+                            {item.phase <= 7
                               ? "Доступно"
                               : `Фаза ${item.phase}`}
                           </span>

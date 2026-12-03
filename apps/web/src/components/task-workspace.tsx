@@ -1,5 +1,6 @@
 "use client";
 import { useState, useRef } from "react";
+import { switchContext } from "@/lib/team-client";
 import {
   Plus,
   Search,
@@ -424,6 +425,8 @@ export function TaskWorkspace({
             disabled={loading || busy || !organizations.length}
             onChange={(e) => {
               const org = e.target.value;
+              // PHASE7: switch the global organization context (full reload, no stale cache).
+              void switchContext({ organizationId: org });
               setOrganizationId(org);
               setSelected(null);
               setTask(null);

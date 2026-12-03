@@ -188,3 +188,19 @@ scheduler. No sensitive feed cache or realtime subscription. Native API service 
 Next serverExternalPackages for Temporal/jsbi prevents Turbopack CommonJS/ESM BigInt interop failure.
 UI Day/Week/Month/Agenda shares Quiet Current primitives, accessible pointer/keyboard movement and optimistic
 rollback. Native month mobile counts open full day; viewer TZ distinct from series form TZ. All next modules gated.
+
+
+## PHASE7 implementation / ADR-010 team workspace on the existing tenancy model
+OrganizationsModule и WorkspacesModule стали рабочими границами поверх существующих таблиц; новых моделей нет.
+Миграция `20261203090000_team_workspace` расширяет OrganizationInvitation жизненным циклом, MemberStatus — REMOVED
+(строка сохраняется ради FK истории), Workspace — archivedAt/version, Organization — version.
+TenantDatabaseService получил internal-only `withInvitee` (приглашённый ещё не участник; RLS `invitee_directory`),
+`withNewOrganization` (bootstrap как при регистрации), `withUserDirectory` и опцию `serializeMembers`
+(advisory lock организации до FOR SHARE membership gate → нет дедлоков членских мутаций).
+`audit/audit.ts::recordTeamChange` — audit+outbox одной транзакцией с запретом чувствительных ключей metadata;
+`notifications/notify.ts` — in-app строки. `TeamHttp` повторяет конвенции контроллеров PHASE4–6.
+Workspace list/create перенесены из ProjectsController в WorkspacesController без изменения контракта.
+Почта: `deliverMail` вынесена из AuthMailer (поведение verify/reset то же) и используется InvitationMailer;
+отправка после commit, статус доставки фиксируется отдельной короткой транзакцией. Web: контекст организации —
+HttpOnly preference cookie, которая лишь упорядочивает проверенный список членств; смена — полная навигация.
+Подробно: docs/api/team-workspace.md, docs/security/permissions-matrix.md.

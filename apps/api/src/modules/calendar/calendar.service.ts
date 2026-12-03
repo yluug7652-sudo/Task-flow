@@ -268,11 +268,14 @@ export class CalendarService {
     org: string,
     m: AuthorizedMembership,
     id: string,
+    write = false,
   ) {
     const w = await tx.workspace.findFirst({
       where: { ...workspaceScope(org, m), id },
     });
     if (!w) throw missing();
+    // PHASE7: an archived workspace is read-only for calendar writes.
+    if (write && w.archivedAt) throw new ConflictException("Пространство в архиве");
     return w;
   }
   private async recurrence(
@@ -331,7 +334,7 @@ export class CalendarService {
       const p = await accessProject(tx, org, m, data.projectId, true);
       if (p.workspaceId !== data.workspaceId) throw missing();
     }
-    await this.workspace(tx, org, m, data.workspaceId);
+    await this.workspace(tx, org, m, data.workspaceId, true);
     validateEvent(
       data.startsAt,
       data.endsAt,
@@ -644,6 +647,8 @@ export class CalendarService {
     const initial = await this.find(tx, org, m, source, id);
     if (initial.projectId)
       await accessProject(tx, org, m, initial.projectId, true);
+    else if ("workspaceId" in initial)
+      await this.workspace(tx, org, m, initial.workspaceId, true);
     if (source === "EVENT")
       await tx.$queryRaw`SELECT id FROM "CalendarEvent" WHERE id=${id}::uuid AND "organizationId"=${org}::uuid FOR UPDATE`;
     else

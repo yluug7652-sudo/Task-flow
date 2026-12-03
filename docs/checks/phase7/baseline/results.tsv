@@ -1,0 +1,14 @@
+command	exit_code	seconds	log
+pnpm --filter @taskflow/api exec prisma validate	0	0.95	docs/checks/phase7/baseline/validate.log
+pnpm db:generate	0	1.29	docs/checks/phase7/baseline/generate.log
+pnpm db:deploy	0	1.09	docs/checks/phase7/baseline/migrate.log
+pnpm db:status	0	0.93	docs/checks/phase7/baseline/migration-status.log
+pnpm --filter @taskflow/shared build	0	0.77	docs/checks/phase7/baseline/shared-build.log
+pnpm --filter @taskflow/web exec next typegen	0	0.27	docs/checks/phase7/baseline/typegen.log
+pnpm typecheck	0	4.31	docs/checks/phase7/baseline/typecheck.log
+pnpm lint	0	4.70	docs/checks/phase7/baseline/lint.log
+pnpm test	0	7.92	docs/checks/phase7/baseline/unit.log
+pnpm test:integration	0	31.43	docs/checks/phase7/baseline/integration.log
+pnpm build	0	11.62	docs/checks/phase7/baseline/build.log
+pnpm --filter @taskflow/web exec playwright install --with-deps chromium	0	8.40	docs/checks/phase7/baseline/pw-install.log
+pnpm test:e2e	0	103.25	docs/checks/phase7/baseline/playwright.log

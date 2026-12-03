@@ -1,0 +1,60 @@
+$ pnpm --filter @taskflow/shared build && pnpm --filter @taskflow/api build && pnpm --filter @taskflow/web build
+$ tsc -p tsconfig.json
+$ nest build
+$ next build
+▲ Next.js 16.5.0 (Turbopack)
+✓ Running next.config.ts took 25ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 277ms
+  Running TypeScript ...
+  Finished TypeScript in 1767ms ...
+  Collecting page data using 19 workers ...
+  Generating static pages using 19 workers (0/30) ...
+  Generating static pages using 19 workers (7/30) 
+  Generating static pages using 19 workers (14/30) 
+  Generating static pages using 19 workers (22/30) 
+✓ Generating static pages using 19 workers (30/30) in 330ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /admin
+├ ƒ /ai
+├ ƒ /analytics
+├ ƒ /api/[...path]
+├ ƒ /api/context
+├ ƒ /calendar
+├ ƒ /design-system
+├ ○ /forgot-password
+├ ƒ /goals
+├ ƒ /invitations
+├ ○ /invite
+├ ƒ /kanban
+├ ○ /login
+├ ƒ /notifications
+├ ƒ /projects
+├ ƒ /projects/[projectId]
+├ ○ /register
+├ ○ /resend-verification
+├ ○ /reset-password
+├ ƒ /settings
+├ ƒ /settings/billing
+├ ƒ /settings/integrations
+├ ƒ /tasks
+├ ○ /verify-email
+├ ƒ /workspace
+├ ƒ /workspace/audit
+├ ƒ /workspace/invitations
+├ ƒ /workspace/members
+├ ƒ /workspace/settings
+├ ƒ /workspace/spaces
+└ ƒ /workspace/spaces/[workspaceId]
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

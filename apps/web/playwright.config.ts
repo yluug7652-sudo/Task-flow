@@ -16,6 +16,7 @@ export default defineConfig({
     { name: "auth", testMatch: "auth.spec.ts" },
     { name: "projects", testMatch: "projects.spec.ts" },
     { name: "calendar", testMatch: "calendar.spec.ts" },
+    { name: "team", testMatch: "team.spec.ts" },
     {
       name: "design-system",
       testMatch: "design-system.spec.ts",
@@ -31,10 +32,10 @@ export default defineConfig({
     ["list"],
     [
       "json",
-      { outputFile: "../../docs/checks/phase6/playwright-results.json" },
+      { outputFile: "../../docs/checks/phase7/playwright-results.json" },
     ],
   ],
-  outputDir: "../../docs/checks/phase6/playwright-artifacts",
+  outputDir: "../../docs/checks/phase7/playwright-artifacts",
   webServer: [
     {
       command: "pnpm --filter @taskflow/api start",
@@ -49,6 +50,7 @@ export default defineConfig({
         AUTH_LOGIN_IP_LIMIT: "100",
         AUTH_REGISTER_IP_LIMIT: "100",
         AUTH_MAIL_IP_LIMIT: "100",
+        INVITATION_TOKEN_IP_LIMIT: "200",
       },
     },
     {

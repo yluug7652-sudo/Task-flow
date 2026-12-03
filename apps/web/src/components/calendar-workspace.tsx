@@ -1,4 +1,5 @@
 "use client";
+import { switchContext } from "@/lib/team-client";
 import {
   useEffect,
   useRef,
@@ -516,7 +517,11 @@ export function CalendarWorkspace({
               className="control text-sm w-full"
               value={org}
               disabled={pending}
-              onChange={(e) => setOrg(e.target.value)}
+              onChange={(e) => {
+                // PHASE7: one organization context for the whole app; full reload drops old-org state.
+                setOrg(e.target.value);
+                void switchContext({ organizationId: e.target.value });
+              }}
             >
               {organizations.map((o) => (
                 <option key={o.organization.id} value={o.organization.id}>

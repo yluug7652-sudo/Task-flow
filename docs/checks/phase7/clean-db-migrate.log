@@ -1,0 +1,55 @@
+CREATE DATABASE
+ALTER SCHEMA
+empty database: taskflow_phase7_clean_1796278419
+◇ injected env (0) from ../../.env
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "taskflow_phase7_clean_1796278419", schema "public" at "127.0.0.1:5432"
+
+7 migrations found in prisma/migrations
+
+Applying migration `20261202173442_init_infrastructure`
+Applying migration `20261202175119_architecture`
+Applying migration `20261202185238_authentication_audit`
+Applying migration `20261202194000_standalone_task_engine`
+Applying migration `20261202210000_projects_kanban`
+Applying migration `20261202223000_calendar`
+Applying migration `20261203090000_team_workspace`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261202173442_init_infrastructure/
+    └─ migration.sql
+  └─ 20261202175119_architecture/
+    └─ migration.sql
+  └─ 20261202185238_authentication_audit/
+    └─ migration.sql
+  └─ 20261202194000_standalone_task_engine/
+    └─ migration.sql
+  └─ 20261202210000_projects_kanban/
+    └─ migration.sql
+  └─ 20261202223000_calendar/
+    └─ migration.sql
+  └─ 20261203090000_team_workspace/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+◇ injected env (0) from ../../.env
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "taskflow_phase7_clean_1796278419", schema "public" at "127.0.0.1:5432"
+
+7 migrations found in prisma/migrations
+
+Database schema is up to date!
+               1
+
+ OrganizationInvitation_one_pending_email
+
+ OrganizationInvitation | t
+ OrganizationMember     | t
+ Workspace              | t
+

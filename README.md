@@ -196,3 +196,12 @@ uses the series TZ. No Google sync, reminders delivery/outbox dispatch→PHASE8.
 New stable dependency @js-temporal/polyfill0.5.1 (jsbi4.3.2); Next serverExternalPackages preserves supported
 CommonJS package loading, preventing Turbopack JSBI interop failure; actual browser functions verified.
 Evidence `docs/checks/phase6/`:91 unit/84 PG integration/27 browser,102 zero-violation axe,114 source PNG.
+
+
+## PHASE7 — Team Workspace
+Раздел «Команда» (`/workspace`): участники, приглашения, рабочие пространства, настройки и журнал аудита;
+переключатели организации и пространства — в боковой панели; приглашения принимаются по ссылке `/invite#…`
+или в «Мои приглашения» (`/invitations`). Новые необязательные переменные `.env`:
+`INVITATION_TTL_SECONDS` (по умолчанию 604800) и `INVITATION_TOKEN_IP_LIMIT` (20/мин).
+После обновления: `pnpm db:deploy` (миграция `20261203090000_team_workspace`). В dev письма-приглашения
+пишутся в `.local/mail` (не публикуйте каталог: в ссылках есть токены). Статус: `docs/DEVELOPMENT_STATUS.md`.
