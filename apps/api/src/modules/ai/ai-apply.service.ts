@@ -56,6 +56,7 @@ export class AiApplyService {
       try {
         for (const a of selected) results.push(await this.one(tx, org, m, a, versions));
       } catch (e) {
+        // Any failure rolls back the WHOLE transaction: no action of this suggestion is applied.
         if (e instanceof ConflictException)
           throw teamError(409, "Данные изменились после формирования предложения. Сформируйте его заново.", "AI_STALE");
         throw e;
@@ -81,6 +82,29 @@ export class AiApplyService {
       });
       return { suggestionId: row.id, status: "APPLIED" as const, appliedAt: now.toISOString(), results };
     });
+  }
+  /**
+   * SCHEDULE_BLOCK source check (PHASE9 audit fix 3). The task row is locked FOR SHARE until commit,
+   * so it cannot change between this check and the event insert (a concurrent edit waits for us and
+   * then bumps the version as usual). Re-runs the normal task access check (workspace/project
+   * visibility). Deleted, inaccessible, completed/canceled, moved or edited → 409 AI_STALE.
+   */
+  private async assertScheduleSourceFresh(tx: Tx, org: string, m: M, a: Extract<AiAction, { type: "SCHEDULE_BLOCK" }>) {
+    const stale = (message: string) => teamError(409, message, "AI_STALE");
+    const locked = await tx.$queryRaw<{ id: string }[]>`SELECT id FROM "Task" WHERE id=${a.taskId}::uuid AND "organizationId"=${org}::uuid AND "deletedAt" IS NULL FOR SHARE`;
+    if (!locked.length) throw stale("Задача из плана удалена или больше недоступна. Сформируйте план заново.");
+    let task;
+    try {
+      task = await this.tasks.find(tx, org, a.taskId!, m);
+    } catch (e) {
+      if (e instanceof HttpException && (e.getStatus() === 404 || e.getStatus() === 403))
+        throw stale("Задача из плана удалена или больше недоступна. Сформируйте план заново.");
+      throw e;
+    }
+    if (task.status === "DONE" || task.status === "CANCELED")
+      throw stale("Задача из плана уже завершена или отменена — блок времени для неё не создан. Сформируйте план заново.");
+    if (a.taskVersion === null || task.version !== a.taskVersion || (task.projectId ?? null) !== a.projectId)
+      throw stale("Задача из плана изменилась после формирования предложения. Сформируйте план заново.");
   }
   private async one(tx: Tx, org: string, m: M, a: AiAction, versions: Map<string, number>) {
     const base = { actionId: a.id, type: a.type };
@@ -117,6 +141,7 @@ export class AiApplyService {
       versions.set(a.taskId, out.version);
       return { ...base, resourceType: "Task", resourceId: a.taskId };
     }
+    if (a.taskId) await this.assertScheduleSourceFresh(tx, org, m, a);
     const event = calendarEventCreateSchema.parse({
       workspaceId: a.workspaceId,
       projectId: a.projectId,

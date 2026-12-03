@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:20:49.046Z",
+  "timestamp": "2026-12-03T09:24:17.293Z",
   "url": "http://127.0.0.1:3000/workspace/members",
   "toolOptions": {
     "runOnly": {
@@ -4201,7 +4201,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"d10bad57-8432-44f1-bbe5-dbe40d692c31\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"9dd4c5d4-3319-48b3-a355-ddf1e96c71d9\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -4746,7 +4746,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"truncate text-xs text-muted\">efc60fd7-de3b-4eef-924e-d32b6ca455cc@example.test</p>",
+          "html": "<p class=\"truncate text-xs text-muted\">5405eff2-b0db-46b4-8b61-e071a3f77233@example.test</p>",
           "target": [
             "li:nth-child(1) > .basis-48.min-w-0.flex-1 > .truncate:nth-child(2)"
           ]
@@ -4771,7 +4771,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"text-xs text-subtle\">В организации с <!-- -->3 дек. 2026 г., 08:20</p>",
+          "html": "<p class=\"text-xs text-subtle\">В организации с <!-- -->3 дек. 2026 г., 09:24</p>",
           "target": [
             "li:nth-child(1) > .basis-48.min-w-0.flex-1 > p:nth-child(3)"
           ]
@@ -4996,7 +4996,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"truncate text-xs text-muted\">95cc7ebb-c1da-480d-b3da-e7687ab35d67@example.test</p>",
+          "html": "<p class=\"truncate text-xs text-muted\">83f89e65-cbda-4afe-9224-9597116235d5@example.test</p>",
           "target": [
             "li:nth-child(2) > .basis-48.min-w-0.flex-1 > .truncate:nth-child(2)"
           ]
@@ -5021,7 +5021,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"text-xs text-subtle\">В организации с <!-- -->3 дек. 2026 г., 08:20</p>",
+          "html": "<p class=\"text-xs text-subtle\">В организации с <!-- -->3 дек. 2026 г., 09:24</p>",
           "target": [
             "li:nth-child(2) > .basis-48.min-w-0.flex-1 > p:nth-child(3)"
           ]
@@ -5271,7 +5271,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"d10bad57-8432-44f1-bbe5-dbe40d692c31\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"9dd4c5d4-3319-48b3-a355-ddf1e96c71d9\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]

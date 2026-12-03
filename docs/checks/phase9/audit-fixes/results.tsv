@@ -1,0 +1,17 @@
+command	exit_code	seconds	log
+pnpm --filter @taskflow/api exec prisma validate	0	0.96	docs/checks/phase9/audit-fixes/validate.log
+pnpm db:generate	0	1.02	docs/checks/phase9/audit-fixes/generate.log
+pnpm db:status	0	0.70	docs/checks/phase9/audit-fixes/migrate-status.log
+bash /workspace/clean-db9f.sh	0	1.89	docs/checks/phase9/audit-fixes/clean-db-migrate.log
+pnpm --filter @taskflow/shared build	0	0.66	docs/checks/phase9/audit-fixes/shared-build.log
+pnpm --filter @taskflow/web exec next typegen	0	0.48	docs/checks/phase9/audit-fixes/typegen.log
+pnpm typecheck	0	3.96	docs/checks/phase9/audit-fixes/typecheck.log
+pnpm lint	0	4.80	docs/checks/phase9/audit-fixes/lint.log
+pnpm test	0	9.16	docs/checks/phase9/audit-fixes/unit.log
+pnpm test:integration	0	161.19	docs/checks/phase9/audit-fixes/integration.log
+pnpm build	0	11.21	docs/checks/phase9/audit-fixes/build.log
+pnpm check:services docs/checks/phase9/audit-fixes	0	1.25	docs/checks/phase9/audit-fixes/smoke.log
+redis-cli ping	0	0.01	docs/checks/phase9/audit-fixes/redis.log
+pnpm test:e2e	0	159.69	docs/checks/phase9/audit-fixes/e2e.log
+git diff --check && git diff --check 895b950 -- . ':!docs/checks' && echo 'git diff --check: clean'	0	0.61	docs/checks/phase9/audit-fixes/diff-check.log
+bash /workspace/secret-scan9f.sh	0	0.15	docs/checks/phase9/audit-fixes/secret-scan.log

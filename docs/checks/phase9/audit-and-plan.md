@@ -40,3 +40,30 @@ Prompt injection; утечка ключа/данных другого тенан
 Первая попытка миграции на dev-БД упала (имя CHECK `ai_usage_nonnegative` уже существовало с PHASE1). Частично
 применённые операторы откатаны на локальной dev-БД, миграция помечена rolled-back, ограничение переименовано
 (`ai_usage_attempts_latency_nonnegative`); лог — `dev-db-failed-migration-recovery.log`. На чистой БД проверено в `clean-db-migrate.log`.
+
+## PHASE9 FINAL AUDIT FIXES (после `895b950`)
+
+### Аудит
+- FIX 1: `reserve()` создавал строку PENDING с нулями — advisory lock сериализовал резервы, но незавершённые запросы
+  не удерживали ожидаемые токены/стоимость; бюджет проверялся по уже потраченному → параллельные запросы могли вместе
+  превысить токены и бюджет; зависшая строка PENDING держала квоту бесконечно.
+- FIX 2: `ai-provider.ts` читал `response.text()` целиком и только потом проверял 256 КБ — память не ограничивалась,
+  зависшее тело не прерывалось таймаутом попытки.
+- FIX 3: `SCHEDULE_BLOCK` не нёс версию задачи; apply не проверял, что задача ещё существует, доступна, не завершена и не изменилась.
+
+### План и решения
+1. Без новой миграции: существующие столбцы `AIUsage.inputTokens/outputTokens/costUsd` у строки PENDING хранят оценку;
+   `finish()` перезаписывает их фактическими; новый env `AI_RESERVATION_TTL_SECONDS`; `releaseStale()` под тем же lock.
+2. `readBodyCapped()` — потоковое чтение с лимитом, `cancel()` остатка, гонка с AbortSignal попытки; `ResponseBodyRejected` → `BAD_RESPONSE`.
+3. `taskVersion` в `SCHEDULE_BLOCK` (shared, nullable default null для старых предложений), генерация берёт `version`,
+   apply — `assertScheduleSourceFresh()` (`FOR SHARE` + `TasksService.find` + статус/версия/проект → `409 AI_STALE`).
+4. Тесты: `apps/api/test/ai-stream.test.cjs` (unit, 8), `apps/api/test-integration/ai-audit-fixes.test.cjs` (integration);
+   в `ai.test.cjs` блок бюджета обновлён под новую семантику (раньше первый вызов мог перерасходовать, теперь отклоняется заранее).
+5. Полный регресс — `docs/checks/phase9/audit-fixes/results.tsv` (исходные результаты PHASE9 в `docs/checks/phase9/results.tsv` сохранены).
+
+### Отклонения в процессе
+- Первый прогон unit `ai-stream.test.cjs`: 2 падения — при уже отменённом сигнале `reader.cancel()` разрешал ожидающий
+  `read()` с `done=true` раньше, чем отклонялся сигнал (ответ ошибочно становился BAD_RESPONSE вместо TIMEOUT). Исправлено
+  порядком (сначала reject, потом cancel) и проверкой `signal.aborted`.
+- Существующий unit `ai.test.cjs` (ответ 300 КБ через `Response.clone()`) зависал: `cancel()` у tee-потока ждёт отмены обеих
+  веток. Исправлено: `cancel()` больше не ожидается (`void`), тела ошибок тоже отменяются без ожидания.

@@ -334,13 +334,19 @@ test("quotas: member daily limit is race-safe; budget cap and per-user rate limi
   assert.equal(parsed.source, "RULES");
   assert.ok(parsed.notes.some((n) => /Лимит ИИ исчерпан/.test(n)));
   await H.ok(D.c, AI(D, "/priorities"), "POST", {}, 201);
-  // Budget cap (separate API process with a tiny cap) — first call spends past the cap, next is refused.
+  // Budget cap (separate API process with a tiny cap). Since the PHASE9 audit fix the EXPECTED cost
+  // of a call is reserved up front, so a call that cannot fit into the remaining budget is refused
+  // before any provider request is made (previously the first call overspent the cap).
   const E = await H.register(tightBase);
   const te = await task(E, { title: "Бюджет" });
-  await H.ok(E.c, AI(E, "/breakdown"), "POST", { taskId: te.id }, 201);
-  const over = await E.c.call(AI(E, "/breakdown"), "POST", { taskId: te.id });
-  assert.equal(over.status, 429);
-  assert.equal(reasonOf(over), "AI_BUDGET_EXCEEDED");
+  const callsBefore = (await last()).calls;
+  for (let i = 0; i < 2; i++) {
+    const over = await E.c.call(AI(E, "/breakdown"), "POST", { taskId: te.id });
+    assert.equal(over.status, 429);
+    assert.equal(reasonOf(over), "AI_BUDGET_EXCEEDED");
+  }
+  assert.equal((await last()).calls, callsBefore, "no provider call for a request over budget");
+  assert.equal((await usageRows(E)).filter((u) => u.provider !== "rules").length, 0, "nothing reserved");
   // Per-user generation rate limit = 3/min on this process → 4th generation is RATE_LIMITED.
   await H.ok(E.c, AI(E, "/priorities"), "POST", {}, 201);
   const limited = await E.c.call(AI(E, "/priorities"), "POST", {});

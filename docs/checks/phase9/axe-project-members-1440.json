@@ -13,8 +13,8 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:20:08.070Z",
-  "url": "http://127.0.0.1:3000/projects/471eda3f-f2f1-4a0f-ace2-9a5191a65ac6?org=bfeb95b9-4789-401c-b763-2ce506f6f7db",
+  "timestamp": "2026-12-03T09:23:36.630Z",
+  "url": "http://127.0.0.1:3000/projects/6175141a-3bf2-4036-b16f-ba7c2a0a9059?org=e4d17266-2a5e-4dc8-9098-9409d1801c3a",
   "toolOptions": {
     "runOnly": {
       "type": "tag",
@@ -1266,7 +1266,7 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"state inline-flex mi...\" type=\"button\" aria-label=\"Удалить участника 08...\">",
+          "html": "<button class=\"state inline-flex mi...\" type=\"button\" aria-label=\"Удалить участника 4a...\">",
           "target": [
             ".flex-wrap.gap-2 > .w-11.p-0.shrink-0"
           ]
@@ -1601,7 +1601,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"state inline-flex mi...\" type=\"button\" aria-label=\"Удалить участника 08...\">",
+          "html": "<button class=\"state inline-flex mi...\" type=\"button\" aria-label=\"Удалить участника 4a...\">",
           "target": [
             ".flex-wrap.gap-2 > .w-11.p-0.shrink-0"
           ]
@@ -3287,7 +3287,7 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"state inline-flex mi...\" type=\"button\" aria-label=\"Удалить участника 08...\">",
+          "html": "<button class=\"state inline-flex mi...\" type=\"button\" aria-label=\"Удалить участника 4a...\">",
           "target": [
             ".flex-wrap.gap-2 > .w-11.p-0.shrink-0"
           ]
@@ -3902,7 +3902,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"state inline-flex mi...\" type=\"button\" aria-label=\"Удалить участника 08...\">",
+          "html": "<button class=\"state inline-flex mi...\" type=\"button\" aria-label=\"Удалить участника 4a...\">",
           "target": [
             ".flex-wrap.gap-2 > .w-11.p-0.shrink-0"
           ]
@@ -4221,7 +4221,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"state inline-flex mi...\" type=\"button\" aria-label=\"Удалить участника 08...\">",
+          "html": "<button class=\"state inline-flex mi...\" type=\"button\" aria-label=\"Удалить участника 4a...\">",
           "target": [
             ".flex-wrap.gap-2 > .w-11.p-0.shrink-0"
           ]
@@ -4501,7 +4501,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"state inline-flex mi...\" type=\"button\" aria-label=\"Удалить участника 08...\">",
+          "html": "<button class=\"state inline-flex mi...\" type=\"button\" aria-label=\"Удалить участника 4a...\">",
           "target": [
             ".flex-wrap.gap-2 > .w-11.p-0.shrink-0"
           ]
@@ -4671,7 +4671,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -4721,7 +4721,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"ef790915-a6ff-4acf-9197-d92bd64d2019\">Продуктовая команда</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"7a6a2a9c-5b93-469d-b18d-caa9ec334d49\">Продуктовая команда</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -5946,7 +5946,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"mt-1 break-all text-xs text-muted\">08417f35-c821-48a0-8a7d-85e16f500f3e@example.test</p>",
+          "html": "<p class=\"mt-1 break-all text-xs text-muted\">4a0075b7-de2f-4efc-97a7-60880b9ae19c@example.test</p>",
           "target": [
             ".mt-1"
           ]
@@ -5971,9 +5971,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"role-1a48f41c-6048-47fa-a2f0-b0b156386bdc\" class=\"control state text-sm\"><option value=\"MANAGER\">Руководитель</option><option value=\"CONTRIBUTOR\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
+          "html": "<select id=\"role-9d954de7-7198-4c7f-a61c-2863598919be\" class=\"control state text-sm\"><option value=\"MANAGER\">Руководитель</option><option value=\"CONTRIBUTOR\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
           "target": [
-            "#role-1a48f41c-6048-47fa-a2f0-b0b156386bdc"
+            "#role-9d954de7-7198-4c7f-a61c-2863598919be"
           ]
         }
       ]
@@ -6046,7 +6046,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -6064,7 +6064,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"ef790915-a6ff-4acf-9197-d92bd64d2019\">Продуктовая команда</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"7a6a2a9c-5b93-469d-b18d-caa9ec334d49\">Продуктовая команда</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -6073,7 +6073,7 @@
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "role-1a48f41c-6048-47fa-a2f0-b0b156386bdc",
+              "data": "role-9d954de7-7198-4c7f-a61c-2863598919be",
               "relatedNodes": [],
               "impact": "critical",
               "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -6082,9 +6082,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"role-1a48f41c-6048-47fa-a2f0-b0b156386bdc\" class=\"control state text-sm\"><option value=\"MANAGER\">Руководитель</option><option value=\"CONTRIBUTOR\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
+          "html": "<select id=\"role-9d954de7-7198-4c7f-a61c-2863598919be\" class=\"control state text-sm\"><option value=\"MANAGER\">Руководитель</option><option value=\"CONTRIBUTOR\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
           "target": [
-            "#role-1a48f41c-6048-47fa-a2f0-b0b156386bdc"
+            "#role-9d954de7-7198-4c7f-a61c-2863598919be"
           ]
         }
       ]
@@ -6127,7 +6127,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -6152,7 +6152,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"ef790915-a6ff-4acf-9197-d92bd64d2019\">Продуктовая команда</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"7a6a2a9c-5b93-469d-b18d-caa9ec334d49\">Продуктовая команда</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -6166,7 +6166,7 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium sr-only\" for=\"role-1a48f41c-6048-47fa-a2f0-b0b156386bdc\">Роль 08417f35-c821-48a0-8a7d-85e16f500f3e@example.test</label>",
+                  "html": "<label class=\"text-sm font-medium sr-only\" for=\"role-9d954de7-7198-4c7f-a61c-2863598919be\">Роль 4a0075b7-de2f-4efc-97a7-60880b9ae19c@example.test</label>",
                   "target": [
                     ".flex-wrap.gap-2 > .sr-only"
                   ]
@@ -6177,9 +6177,9 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"role-1a48f41c-6048-47fa-a2f0-b0b156386bdc\" class=\"control state text-sm\"><option value=\"MANAGER\">Руководитель</option><option value=\"CONTRIBUTOR\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
+          "html": "<select id=\"role-9d954de7-7198-4c7f-a61c-2863598919be\" class=\"control state text-sm\"><option value=\"MANAGER\">Руководитель</option><option value=\"CONTRIBUTOR\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
           "target": [
-            "#role-1a48f41c-6048-47fa-a2f0-b0b156386bdc"
+            "#role-9d954de7-7198-4c7f-a61c-2863598919be"
           ]
         }
       ]
@@ -6894,7 +6894,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option>",
+          "html": "<option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option>",
           "target": [
             "#context-org > option"
           ]
@@ -6930,7 +6930,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"ef790915-a6ff-4acf-9197-d92bd64d2019\">Продуктовая команда</option>",
+          "html": "<option value=\"7a6a2a9c-5b93-469d-b18d-caa9ec334d49\">Продуктовая команда</option>",
           "target": [
             "#context-ws > option:nth-child(2)"
           ]
@@ -7164,7 +7164,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"state inline-flex mi...\" type=\"button\" aria-label=\"Удалить участника 08...\">",
+          "html": "<button class=\"state inline-flex mi...\" type=\"button\" aria-label=\"Удалить участника 4a...\">",
           "target": [
             ".flex-wrap.gap-2 > .w-11.p-0.shrink-0"
           ]
@@ -7262,7 +7262,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -7297,7 +7297,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"ef790915-a6ff-4acf-9197-d92bd64d2019\">Продуктовая команда</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"7a6a2a9c-5b93-469d-b18d-caa9ec334d49\">Продуктовая команда</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -7309,7 +7309,7 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium sr-only\" for=\"role-1a48f41c-6048-47fa-a2f0-b0b156386bdc\">Роль 08417f35-c821-48a0-8a7d-85e16f500f3e@example.test</label>",
+                  "html": "<label class=\"text-sm font-medium sr-only\" for=\"role-9d954de7-7198-4c7f-a61c-2863598919be\">Роль 4a0075b7-de2f-4efc-97a7-60880b9ae19c@example.test</label>",
                   "target": [
                     ".flex-wrap.gap-2 > .sr-only"
                   ]
@@ -7330,9 +7330,9 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"role-1a48f41c-6048-47fa-a2f0-b0b156386bdc\" class=\"control state text-sm\"><option value=\"MANAGER\">Руководитель</option><option value=\"CONTRIBUTOR\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
+          "html": "<select id=\"role-9d954de7-7198-4c7f-a61c-2863598919be\" class=\"control state text-sm\"><option value=\"MANAGER\">Руководитель</option><option value=\"CONTRIBUTOR\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
           "target": [
-            "#role-1a48f41c-6048-47fa-a2f0-b0b156386bdc"
+            "#role-9d954de7-7198-4c7f-a61c-2863598919be"
           ]
         }
       ]

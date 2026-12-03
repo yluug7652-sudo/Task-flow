@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:22:09.551Z",
+  "timestamp": "2026-12-03T09:25:47.005Z",
   "url": "http://127.0.0.1:3000/tasks",
   "toolOptions": {
     "runOnly": {
@@ -4341,7 +4341,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"81682dd6-cfda-4fbf-8c68-e3b850083676\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"9ad558f0-ba0c-47a4-972e-9490c0570262\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -4936,7 +4936,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"81682dd6-cfda-4fbf-8c68-e3b850083676\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"9ad558f0-ba0c-47a4-972e-9490c0570262\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -4972,7 +4972,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"task-org\" class=\"state min-h-11 w-full border-b border-control-edge bg-raised px-3 text-sm text-foreground max-w-64\" disabled=\"\"><option value=\"81682dd6-cfda-4fbf-8c68-e3b850083676\">Личное пространство</option></select>",
+          "html": "<select id=\"task-org\" class=\"state min-h-11 w-full border-b border-control-edge bg-raised px-3 text-sm text-foreground max-w-64\" disabled=\"\"><option value=\"9ad558f0-ba0c-47a4-972e-9490c0570262\">Личное пространство</option></select>",
           "target": [
             "#task-org"
           ]
@@ -5071,7 +5071,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"task-org\" class=\"state min-h-11 w-full border-b border-control-edge bg-raised px-3 text-sm text-foreground max-w-64\" disabled=\"\"><option value=\"81682dd6-cfda-4fbf-8c68-e3b850083676\">Личное пространство</option></select>",
+          "html": "<select id=\"task-org\" class=\"state min-h-11 w-full border-b border-control-edge bg-raised px-3 text-sm text-foreground max-w-64\" disabled=\"\"><option value=\"9ad558f0-ba0c-47a4-972e-9490c0570262\">Личное пространство</option></select>",
           "target": [
             "#task-org"
           ]
@@ -5630,7 +5630,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"81682dd6-cfda-4fbf-8c68-e3b850083676\">Личное пространство</option>",
+          "html": "<option value=\"9ad558f0-ba0c-47a4-972e-9490c0570262\">Личное пространство</option>",
           "target": [
             "#task-org > option"
           ]
@@ -5758,7 +5758,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"task-org\" class=\"state min-h-11 w-full border-b border-control-edge bg-raised px-3 text-sm text-foreground max-w-64\" disabled=\"\"><option value=\"81682dd6-cfda-4fbf-8c68-e3b850083676\">Личное пространство</option></select>",
+          "html": "<select id=\"task-org\" class=\"state min-h-11 w-full border-b border-control-edge bg-raised px-3 text-sm text-foreground max-w-64\" disabled=\"\"><option value=\"9ad558f0-ba0c-47a4-972e-9490c0570262\">Личное пространство</option></select>",
           "target": [
             "#task-org"
           ]

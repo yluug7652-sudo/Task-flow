@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:21:36.491Z",
+  "timestamp": "2026-12-03T09:25:09.000Z",
   "url": "http://127.0.0.1:3000/settings/ai",
   "toolOptions": {
     "runOnly": {
@@ -3995,7 +3995,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"8f40a0fd-0b08-40f8-b0b3-483a48ec397d\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"b2512484-709f-45a8-9bad-e38bcdafb3cc\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -4959,7 +4959,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"8f40a0fd-0b08-40f8-b0b3-483a48ec397d\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"b2512484-709f-45a8-9bad-e38bcdafb3cc\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]

@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:22:06.197Z",
+  "timestamp": "2026-12-03T09:25:43.369Z",
   "url": "http://127.0.0.1:3000/tasks",
   "toolOptions": {
     "runOnly": {
@@ -4830,7 +4830,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"2c129598-18bc-4928-bccb-61463f411f3b\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"1962fb69-cdf4-4b05-b034-106fbff327a6\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -5000,7 +5000,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"task-org\" class=\"state min-h-11 w-full border-b border-control-edge bg-raised px-3 text-sm text-foreground max-w-64\"><option value=\"2c129598-18bc-4928-bccb-61463f411f3b\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"task-org\" class=\"state min-h-11 w-full border-b border-control-edge bg-raised px-3 text-sm text-foreground max-w-64\"><option value=\"1962fb69-cdf4-4b05-b034-106fbff327a6\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#task-org"
           ]
@@ -5060,16 +5060,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#d2d8e4",
-                "bgColor": "#171e2a",
-                "contrastRatio": 11.69,
+                "fgColor": "#dee3ed",
+                "bgColor": "#1a222f",
+                "contrastRatio": 12.41,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 11.69"
+              "message": "Element has sufficient color contrast of 12.41"
             }
           ],
           "all": [],
@@ -6025,7 +6025,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"2c129598-18bc-4928-bccb-61463f411f3b\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"1962fb69-cdf4-4b05-b034-106fbff327a6\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -6061,7 +6061,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"task-org\" class=\"state min-h-11 w-full border-b border-control-edge bg-raised px-3 text-sm text-foreground max-w-64\"><option value=\"2c129598-18bc-4928-bccb-61463f411f3b\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"task-org\" class=\"state min-h-11 w-full border-b border-control-edge bg-raised px-3 text-sm text-foreground max-w-64\"><option value=\"1962fb69-cdf4-4b05-b034-106fbff327a6\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#task-org"
           ]
@@ -6178,7 +6178,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"task-org\" class=\"state min-h-11 w-full border-b border-control-edge bg-raised px-3 text-sm text-foreground max-w-64\"><option value=\"2c129598-18bc-4928-bccb-61463f411f3b\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"task-org\" class=\"state min-h-11 w-full border-b border-control-edge bg-raised px-3 text-sm text-foreground max-w-64\"><option value=\"1962fb69-cdf4-4b05-b034-106fbff327a6\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#task-org"
           ]
@@ -6994,7 +6994,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"2c129598-18bc-4928-bccb-61463f411f3b\" selected=\"\">Личное пространство</option>",
+          "html": "<option value=\"1962fb69-cdf4-4b05-b034-106fbff327a6\" selected=\"\">Личное пространство</option>",
           "target": [
             "#task-org > option"
           ]
@@ -7590,7 +7590,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"task-org\" class=\"state min-h-11 w-full border-b border-control-edge bg-raised px-3 text-sm text-foreground max-w-64\"><option value=\"2c129598-18bc-4928-bccb-61463f411f3b\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"task-org\" class=\"state min-h-11 w-full border-b border-control-edge bg-raised px-3 text-sm text-foreground max-w-64\"><option value=\"1962fb69-cdf4-4b05-b034-106fbff327a6\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#task-org"
           ]

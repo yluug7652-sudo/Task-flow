@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:22:06.695Z",
+  "timestamp": "2026-12-03T09:25:43.849Z",
   "url": "http://127.0.0.1:3000/tasks",
   "toolOptions": {
     "runOnly": {
@@ -3395,7 +3395,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"2c129598-18bc-4928-bccb-61463f411f3b\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"1962fb69-cdf4-4b05-b034-106fbff327a6\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -3565,7 +3565,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"task-org\" class=\"state min-h-11 w-full border-b border-control-edge bg-raised px-3 text-sm text-foreground max-w-64\"><option value=\"2c129598-18bc-4928-bccb-61463f411f3b\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"task-org\" class=\"state min-h-11 w-full border-b border-control-edge bg-raised px-3 text-sm text-foreground max-w-64\"><option value=\"1962fb69-cdf4-4b05-b034-106fbff327a6\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#task-org"
           ]
@@ -3625,16 +3625,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#a4b0c3",
-                "bgColor": "#0b0f16",
-                "contrastRatio": 8.75,
+                "fgColor": "#aab5c7",
+                "bgColor": "#0d1118",
+                "contrastRatio": 9.13,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 8.75"
+              "message": "Element has sufficient color contrast of 9.13"
             }
           ],
           "all": [],
@@ -4440,7 +4440,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"mb-4 break-all text-xs text-subtle\">ID: 0cf5021d-6451-4959-9129-f967d2116950 · Версия: 5</p>",
+          "html": "<p class=\"mb-4 break-all text-xs text-subtle\">ID: ffa7f5b8-8b0e-4904-badb-cebda1a469f3 · Версия: 5</p>",
           "target": [
             ".break-all"
           ]
@@ -4955,7 +4955,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"2c129598-18bc-4928-bccb-61463f411f3b\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"1962fb69-cdf4-4b05-b034-106fbff327a6\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -4991,7 +4991,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"task-org\" class=\"state min-h-11 w-full border-b border-control-edge bg-raised px-3 text-sm text-foreground max-w-64\"><option value=\"2c129598-18bc-4928-bccb-61463f411f3b\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"task-org\" class=\"state min-h-11 w-full border-b border-control-edge bg-raised px-3 text-sm text-foreground max-w-64\"><option value=\"1962fb69-cdf4-4b05-b034-106fbff327a6\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#task-org"
           ]
@@ -6635,7 +6635,7 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<select id=\"task-org\" class=\"state min-h-11 w-full border-b border-control-edge bg-raised px-3 text-sm text-foreground max-w-64\"><option value=\"2c129598-18bc-4928-bccb-61463f411f3b\" selected=\"\">Личное пространство</option></select>",
+                  "html": "<select id=\"task-org\" class=\"state min-h-11 w-full border-b border-control-edge bg-raised px-3 text-sm text-foreground max-w-64\"><option value=\"1962fb69-cdf4-4b05-b034-106fbff327a6\" selected=\"\">Личное пространство</option></select>",
                   "target": [
                     "#task-org"
                   ]
@@ -6821,7 +6821,7 @@
                 {
                   "html": "<span data-radix-focus-guard=\"\" tabindex=\"0\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"outline: none; opacity: 0; position: fixed; pointer-events: none;\"></span>",
                   "target": [
-                    "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"]:nth-child(18)"
+                    "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"]:nth-child(19)"
                   ]
                 }
               ],
@@ -6833,7 +6833,7 @@
           "impact": "serious",
           "html": "<span data-radix-focus-guard=\"\" tabindex=\"0\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"outline: none; opacity: 0; position: fixed; pointer-events: none;\"></span>",
           "target": [
-            "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"]:nth-child(18)"
+            "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"]:nth-child(19)"
           ],
           "failureSummary": "Fix all of the following:\n  Check that focusable elements are not tabbable in the current state"
         }

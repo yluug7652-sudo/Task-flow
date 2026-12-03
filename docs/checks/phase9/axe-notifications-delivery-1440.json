@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:21:19.657Z",
+  "timestamp": "2026-12-03T09:24:48.723Z",
   "url": "http://127.0.0.1:3000/workspace/delivery",
   "toolOptions": {
     "runOnly": {
@@ -1299,7 +1299,7 @@
             }
           ],
           "impact": null,
-          "html": "<div aria-live=\"assertive\" id=\"__next-route-announcer__\" role=\"alert\" style=\"position: absolute; border: 0px; height: 1px; margin: -1px; padding: 0px; width: 1px; clip: rect(0px, 0px, 0px, 0px); overflow: hidden; white-space: nowrap; overflow-wrap: normal;\">Доставка · TASKFLOW</div>",
+          "html": "<div aria-live=\"assertive\" id=\"__next-route-announcer__\" role=\"alert\" style=\"position: absolute; border: 0px; height: 1px; margin: -1px; padding: 0px; width: 1px; clip: rect(0px, 0px, 0px, 0px); overflow: hidden; white-space: nowrap; overflow-wrap: normal;\">Доставка</div>",
           "target": [
             [
               "next-route-announcer",
@@ -1554,7 +1554,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div aria-live=\"assertive\" id=\"__next-route-announcer__\" role=\"alert\" style=\"position: absolute; border: 0px; height: 1px; margin: -1px; padding: 0px; width: 1px; clip: rect(0px, 0px, 0px, 0px); overflow: hidden; white-space: nowrap; overflow-wrap: normal;\">Доставка · TASKFLOW</div>",
+          "html": "<div aria-live=\"assertive\" id=\"__next-route-announcer__\" role=\"alert\" style=\"position: absolute; border: 0px; height: 1px; margin: -1px; padding: 0px; width: 1px; clip: rect(0px, 0px, 0px, 0px); overflow: hidden; white-space: nowrap; overflow-wrap: normal;\">Доставка</div>",
           "target": [
             [
               "next-route-announcer",
@@ -1629,7 +1629,7 @@
             }
           ],
           "impact": null,
-          "html": "<div aria-live=\"assertive\" id=\"__next-route-announcer__\" role=\"alert\" style=\"position: absolute; border: 0px; height: 1px; margin: -1px; padding: 0px; width: 1px; clip: rect(0px, 0px, 0px, 0px); overflow: hidden; white-space: nowrap; overflow-wrap: normal;\">Доставка · TASKFLOW</div>",
+          "html": "<div aria-live=\"assertive\" id=\"__next-route-announcer__\" role=\"alert\" style=\"position: absolute; border: 0px; height: 1px; margin: -1px; padding: 0px; width: 1px; clip: rect(0px, 0px, 0px, 0px); overflow: hidden; white-space: nowrap; overflow-wrap: normal;\">Доставка</div>",
           "target": [
             [
               "next-route-announcer",
@@ -2998,7 +2998,7 @@
             }
           ],
           "impact": null,
-          "html": "<div aria-live=\"assertive\" id=\"__next-route-announcer__\" role=\"alert\" style=\"position: absolute; border: 0px; height: 1px; margin: -1px; padding: 0px; width: 1px; clip: rect(0px, 0px, 0px, 0px); overflow: hidden; white-space: nowrap; overflow-wrap: normal;\">Доставка · TASKFLOW</div>",
+          "html": "<div aria-live=\"assertive\" id=\"__next-route-announcer__\" role=\"alert\" style=\"position: absolute; border: 0px; height: 1px; margin: -1px; padding: 0px; width: 1px; clip: rect(0px, 0px, 0px, 0px); overflow: hidden; white-space: nowrap; overflow-wrap: normal;\">Доставка</div>",
           "target": [
             [
               "next-route-announcer",
@@ -3073,7 +3073,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div aria-live=\"assertive\" id=\"__next-route-announcer__\" role=\"alert\" style=\"position: absolute; border: 0px; height: 1px; margin: -1px; padding: 0px; width: 1px; clip: rect(0px, 0px, 0px, 0px); overflow: hidden; white-space: nowrap; overflow-wrap: normal;\">Доставка · TASKFLOW</div>",
+          "html": "<div aria-live=\"assertive\" id=\"__next-route-announcer__\" role=\"alert\" style=\"position: absolute; border: 0px; height: 1px; margin: -1px; padding: 0px; width: 1px; clip: rect(0px, 0px, 0px, 0px); overflow: hidden; white-space: nowrap; overflow-wrap: normal;\">Доставка</div>",
           "target": [
             [
               "next-route-announcer",
@@ -3190,7 +3190,7 @@
             }
           ],
           "impact": null,
-          "html": "<div aria-live=\"assertive\" id=\"__next-route-announcer__\" role=\"alert\" style=\"position: absolute; border: 0px; height: 1px; margin: -1px; padding: 0px; width: 1px; clip: rect(0px, 0px, 0px, 0px); overflow: hidden; white-space: nowrap; overflow-wrap: normal;\">Доставка · TASKFLOW</div>",
+          "html": "<div aria-live=\"assertive\" id=\"__next-route-announcer__\" role=\"alert\" style=\"position: absolute; border: 0px; height: 1px; margin: -1px; padding: 0px; width: 1px; clip: rect(0px, 0px, 0px, 0px); overflow: hidden; white-space: nowrap; overflow-wrap: normal;\">Доставка</div>",
           "target": [
             [
               "next-route-announcer",
@@ -3627,7 +3627,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div aria-live=\"assertive\" id=\"__next-route-announcer__\" role=\"alert\" style=\"position: absolute; border: 0px; height: 1px; margin: -1px; padding: 0px; width: 1px; clip: rect(0px, 0px, 0px, 0px); overflow: hidden; white-space: nowrap; overflow-wrap: normal;\">Доставка · TASKFLOW</div>",
+          "html": "<div aria-live=\"assertive\" id=\"__next-route-announcer__\" role=\"alert\" style=\"position: absolute; border: 0px; height: 1px; margin: -1px; padding: 0px; width: 1px; clip: rect(0px, 0px, 0px, 0px); overflow: hidden; white-space: nowrap; overflow-wrap: normal;\">Доставка</div>",
           "target": [
             [
               "next-route-announcer",
@@ -3882,7 +3882,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div aria-live=\"assertive\" id=\"__next-route-announcer__\" role=\"alert\" style=\"position: absolute; border: 0px; height: 1px; margin: -1px; padding: 0px; width: 1px; clip: rect(0px, 0px, 0px, 0px); overflow: hidden; white-space: nowrap; overflow-wrap: normal;\">Доставка · TASKFLOW</div>",
+          "html": "<div aria-live=\"assertive\" id=\"__next-route-announcer__\" role=\"alert\" style=\"position: absolute; border: 0px; height: 1px; margin: -1px; padding: 0px; width: 1px; clip: rect(0px, 0px, 0px, 0px); overflow: hidden; white-space: nowrap; overflow-wrap: normal;\">Доставка</div>",
           "target": [
             [
               "next-route-announcer",
@@ -4133,7 +4133,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"9de9288d-dfb8-4c2c-83f0-744bfd669235\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"3b9a7bb4-e972-4b29-a150-ee5f517457fa\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -5658,7 +5658,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"9de9288d-dfb8-4c2c-83f0-744bfd669235\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"3b9a7bb4-e972-4b29-a150-ee5f517457fa\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -5757,7 +5757,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"9de9288d-dfb8-4c2c-83f0-744bfd669235\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"3b9a7bb4-e972-4b29-a150-ee5f517457fa\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -6601,7 +6601,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"9de9288d-dfb8-4c2c-83f0-744bfd669235\" selected=\"\">Личное пространство</option>",
+          "html": "<option value=\"3b9a7bb4-e972-4b29-a150-ee5f517457fa\" selected=\"\">Личное пространство</option>",
           "target": [
             "#context-org > option"
           ]
@@ -6753,7 +6753,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"9de9288d-dfb8-4c2c-83f0-744bfd669235\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"3b9a7bb4-e972-4b29-a150-ee5f517457fa\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]

@@ -13,8 +13,8 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:20:07.633Z",
-  "url": "http://127.0.0.1:3000/projects/471eda3f-f2f1-4a0f-ace2-9a5191a65ac6?org=bfeb95b9-4789-401c-b763-2ce506f6f7db",
+  "timestamp": "2026-12-03T09:23:35.322Z",
+  "url": "http://127.0.0.1:3000/projects/6175141a-3bf2-4036-b16f-ba7c2a0a9059?org=e4d17266-2a5e-4dc8-9098-9409d1801c3a",
   "toolOptions": {
     "runOnly": {
       "type": "tag",
@@ -2512,7 +2512,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -2532,7 +2532,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"ef790915-a6ff-4acf-9197-d92bd64d2019\">Продуктовая команда</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"7a6a2a9c-5b93-469d-b18d-caa9ec334d49\">Продуктовая команда</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -3357,9 +3357,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 id=\"column-ff6c761e-3759-4445-8ebf-57b94d81e23e\" class=\"break-words text-sm font-semibold\">К выполнению</h2>",
+          "html": "<h2 id=\"column-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" class=\"break-words text-sm font-semibold\">К выполнению</h2>",
           "target": [
-            "#column-ff6c761e-3759-4445-8ebf-57b94d81e23e"
+            "#column-5ea2d254-4a8d-4dd3-aa58-1582a3027af4"
           ]
         },
         {
@@ -3557,9 +3557,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 id=\"column-aa720ca7-1868-4b8e-8143-b03285acdda9\" class=\"break-words text-sm font-semibold\">В работе</h2>",
+          "html": "<h2 id=\"column-1c56b318-4b35-418f-a0d4-612953f1bbb9\" class=\"break-words text-sm font-semibold\">В работе</h2>",
           "target": [
-            "#column-aa720ca7-1868-4b8e-8143-b03285acdda9"
+            "#column-1c56b318-4b35-418f-a0d4-612953f1bbb9"
           ]
         },
         {
@@ -3957,7 +3957,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"task-move-column\" class=\"control state text-sm\"><option value=\"ff6c761e-3759-4445-8ebf-57b94d81e23e\">К выполнению</option><option value=\"aa720ca7-1868-4b8e-8143-b03285acdda9\">В работе</option><option value=\"2db7d771-b3ad-434d-9c13-18f349e4add0\">Готово</option></select>",
+          "html": "<select id=\"task-move-column\" class=\"control state text-sm\"><option value=\"5ea2d254-4a8d-4dd3-aa58-1582a3027af4\">К выполнению</option><option value=\"1c56b318-4b35-418f-a0d4-612953f1bbb9\">В работе</option><option value=\"d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\">Готово</option></select>",
           "target": [
             "#task-move-column"
           ]
@@ -4132,7 +4132,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"state inline-flex min-h-11 items-center text-sm text-primary\" href=\"/tasks?org=bfeb95b9-4789-401c-b763-2ce506f6f7db&amp;task=c7375ae2-4611-4309-ba3e-105fb10ecbd8\">Полная карточка: шаги, теги и обсуждение →</a>",
+          "html": "<a class=\"state inline-flex min-h-11 items-center text-sm text-primary\" href=\"/tasks?org=e4d17266-2a5e-4dc8-9098-9409d1801c3a&amp;task=6a9086b6-6303-4d23-9371-1baaf1d2bb9c\">Полная карточка: шаги, теги и обсуждение →</a>",
           "target": [
             ".space-y-6 > .text-primary"
           ]
@@ -4207,7 +4207,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -4225,7 +4225,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"ef790915-a6ff-4acf-9197-d92bd64d2019\">Продуктовая команда</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"7a6a2a9c-5b93-469d-b18d-caa9ec334d49\">Продуктовая команда</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -4306,7 +4306,7 @@
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "column-ff6c761e-3759-4445-8ebf-57b94d81e23e",
+              "data": "column-5ea2d254-4a8d-4dd3-aa58-1582a3027af4",
               "relatedNodes": [],
               "impact": "critical",
               "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -4315,16 +4315,16 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 id=\"column-ff6c761e-3759-4445-8ebf-57b94d81e23e\" class=\"break-words text-sm font-semibold\">К выполнению</h2>",
+          "html": "<h2 id=\"column-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" class=\"break-words text-sm font-semibold\">К выполнению</h2>",
           "target": [
-            "#column-ff6c761e-3759-4445-8ebf-57b94d81e23e"
+            "#column-5ea2d254-4a8d-4dd3-aa58-1582a3027af4"
           ]
         },
         {
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "column-aa720ca7-1868-4b8e-8143-b03285acdda9",
+              "data": "column-1c56b318-4b35-418f-a0d4-612953f1bbb9",
               "relatedNodes": [],
               "impact": "critical",
               "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -4333,16 +4333,16 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 id=\"column-aa720ca7-1868-4b8e-8143-b03285acdda9\" class=\"break-words text-sm font-semibold\">В работе</h2>",
+          "html": "<h2 id=\"column-1c56b318-4b35-418f-a0d4-612953f1bbb9\" class=\"break-words text-sm font-semibold\">В работе</h2>",
           "target": [
-            "#column-aa720ca7-1868-4b8e-8143-b03285acdda9"
+            "#column-1c56b318-4b35-418f-a0d4-612953f1bbb9"
           ]
         },
         {
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "column-2db7d771-b3ad-434d-9c13-18f349e4add0",
+              "data": "column-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4",
               "relatedNodes": [],
               "impact": "critical",
               "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -4351,9 +4351,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 id=\"column-2db7d771-b3ad-434d-9c13-18f349e4add0\" class=\"break-words text-sm font-semibold\">Готово</h2>",
+          "html": "<h2 id=\"column-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" class=\"break-words text-sm font-semibold\">Готово</h2>",
           "target": [
-            "#column-2db7d771-b3ad-434d-9c13-18f349e4add0"
+            "#column-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4"
           ]
         },
         {
@@ -4477,7 +4477,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"task-move-column\" class=\"control state text-sm\"><option value=\"ff6c761e-3759-4445-8ebf-57b94d81e23e\">К выполнению</option><option value=\"aa720ca7-1868-4b8e-8143-b03285acdda9\">В работе</option><option value=\"2db7d771-b3ad-434d-9c13-18f349e4add0\">Готово</option></select>",
+          "html": "<select id=\"task-move-column\" class=\"control state text-sm\"><option value=\"5ea2d254-4a8d-4dd3-aa58-1582a3027af4\">К выполнению</option><option value=\"1c56b318-4b35-418f-a0d4-612953f1bbb9\">В работе</option><option value=\"d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\">Готово</option></select>",
           "target": [
             "#task-move-column"
           ]
@@ -4640,7 +4640,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"task-move-column\" class=\"control state text-sm\"><option value=\"ff6c761e-3759-4445-8ebf-57b94d81e23e\">К выполнению</option><option value=\"aa720ca7-1868-4b8e-8143-b03285acdda9\">В работе</option><option value=\"2db7d771-b3ad-434d-9c13-18f349e4add0\">Готово</option></select>",
+          "html": "<select id=\"task-move-column\" class=\"control state text-sm\"><option value=\"5ea2d254-4a8d-4dd3-aa58-1582a3027af4\">К выполнению</option><option value=\"1c56b318-4b35-418f-a0d4-612953f1bbb9\">В работе</option><option value=\"d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\">Готово</option></select>",
           "target": [
             "#task-move-column"
           ]
@@ -4922,7 +4922,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"state inline-flex min-h-11 items-center text-sm text-primary\" href=\"/tasks?org=bfeb95b9-4789-401c-b763-2ce506f6f7db&amp;task=c7375ae2-4611-4309-ba3e-105fb10ecbd8\">Полная карточка: шаги, теги и обсуждение →</a>",
+          "html": "<a class=\"state inline-flex min-h-11 items-center text-sm text-primary\" href=\"/tasks?org=e4d17266-2a5e-4dc8-9098-9409d1801c3a&amp;task=6a9086b6-6303-4d23-9371-1baaf1d2bb9c\">Полная карточка: шаги, теги и обсуждение →</a>",
           "target": [
             ".space-y-6 > .text-primary"
           ]
@@ -5105,7 +5105,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"ff6c761e-3759-4445-8ebf-57b94d81e23e\">К выполнению</option>",
+          "html": "<option value=\"5ea2d254-4a8d-4dd3-aa58-1582a3027af4\">К выполнению</option>",
           "target": [
             "#task-move-column > option:nth-child(1)"
           ]
@@ -5123,7 +5123,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"aa720ca7-1868-4b8e-8143-b03285acdda9\">В работе</option>",
+          "html": "<option value=\"1c56b318-4b35-418f-a0d4-612953f1bbb9\">В работе</option>",
           "target": [
             "#task-move-column > option:nth-child(2)"
           ]
@@ -5141,7 +5141,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"2db7d771-b3ad-434d-9c13-18f349e4add0\">Готово</option>",
+          "html": "<option value=\"d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\">Готово</option>",
           "target": [
             "#task-move-column > option:nth-child(3)"
           ]
@@ -5177,7 +5177,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"a9d19c49-ef5a-410b-8549-661044fcc4f8\">Проверить контраст и клавиатуру</option>",
+          "html": "<option value=\"86df9951-aaf5-4372-8073-6be93f215b85\">Проверить контраст и клавиатуру</option>",
           "target": [
             "#dependency-target > option:nth-child(2)"
           ]
@@ -5195,7 +5195,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"86dbc8df-0cc7-4166-84a9-9a024af17af6\">Подготовить тексты писем</option>",
+          "html": "<option value=\"d9144c6b-2d30-421e-ace2-2dbb14a26717\">Подготовить тексты писем</option>",
           "target": [
             "#dependency-target > option:nth-child(3)"
           ]
@@ -5324,7 +5324,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"task-move-column\" class=\"control state text-sm\"><option value=\"ff6c761e-3759-4445-8ebf-57b94d81e23e\">К выполнению</option><option value=\"aa720ca7-1868-4b8e-8143-b03285acdda9\">В работе</option><option value=\"2db7d771-b3ad-434d-9c13-18f349e4add0\">Готово</option></select>",
+          "html": "<select id=\"task-move-column\" class=\"control state text-sm\"><option value=\"5ea2d254-4a8d-4dd3-aa58-1582a3027af4\">К выполнению</option><option value=\"1c56b318-4b35-418f-a0d4-612953f1bbb9\">В работе</option><option value=\"d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\">Готово</option></select>",
           "target": [
             "#task-move-column"
           ]
@@ -5682,7 +5682,7 @@
                   ]
                 },
                 {
-                  "html": "<button class=\"state inline-flex mi...\" type=\"button\" data-drag-handle=\"a9d19c49-ef5a-410b-8...\" aria-label=\"Перетащить: Проверит...\" aria-describedby=\"board-drag-help\" aria-pressed=\"false\">",
+                  "html": "<button class=\"state inline-flex mi...\" type=\"button\" data-drag-handle=\"86df9951-aaf5-4372-8...\" aria-label=\"Перетащить: Проверит...\" aria-describedby=\"board-drag-help\" aria-pressed=\"false\">",
                   "target": [
                     ".kanban-column.p-3.bg-background:nth-child(1) > ul > li:nth-child(1) > article > .items-start.justify-between.gap-2 > .kanban-handle.-mr-2.-mt-2"
                   ]
@@ -5694,7 +5694,7 @@
                   ]
                 },
                 {
-                  "html": "<button class=\"state inline-flex mi...\" type=\"button\" data-drag-handle=\"86dbc8df-0cc7-4166-8...\" aria-label=\"Перетащить: Подготов...\" aria-describedby=\"board-drag-help\" aria-pressed=\"false\">",
+                  "html": "<button class=\"state inline-flex mi...\" type=\"button\" data-drag-handle=\"d9144c6b-2d30-421e-a...\" aria-label=\"Перетащить: Подготов...\" aria-describedby=\"board-drag-help\" aria-pressed=\"false\">",
                   "target": [
                     "li:nth-child(2) > article > .items-start.justify-between.gap-2 > .kanban-handle.-mr-2.-mt-2"
                   ]
@@ -5706,7 +5706,7 @@
                   ]
                 },
                 {
-                  "html": "<button class=\"state inline-flex mi...\" type=\"button\" data-drag-handle=\"c7375ae2-4611-4309-b...\" aria-label=\"Перетащить: Согласов...\" aria-describedby=\"board-drag-help\" aria-pressed=\"false\">",
+                  "html": "<button class=\"state inline-flex mi...\" type=\"button\" data-drag-handle=\"6a9086b6-6303-4d23-9...\" aria-label=\"Перетащить: Согласов...\" aria-describedby=\"board-drag-help\" aria-pressed=\"false\">",
                   "target": [
                     ".kanban-column.p-3.bg-background:nth-child(2) > ul > li > article > .items-start.justify-between.gap-2 > .kanban-handle.-mr-2.-mt-2"
                   ]

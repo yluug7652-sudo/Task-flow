@@ -42,7 +42,66 @@ const completionSchema = z.object({
     })
     .optional(),
 });
-const MAX_RESPONSE_BYTES = 256 * 1024;
+/** Hard cap on bytes actually READ from a provider response body (PHASE9 audit fix 2). */
+export const MAX_RESPONSE_BYTES = 256 * 1024;
+/** Body exceeded the byte cap or was not valid UTF-8: a provider/content problem, never retried. */
+export class ResponseBodyRejected extends Error {}
+/**
+ * Streams a response body into memory, never holding more than `limit` bytes: reading stops as soon
+ * as the running total exceeds the limit and the rest of the stream is cancelled (the socket is
+ * released instead of draining a huge or endless body). A hung stream is bounded by `signal`: on
+ * abort the reader is cancelled and the abort reason (TimeoutError) is rethrown. The lock on the
+ * stream is always released. Exactly `limit` bytes is accepted.
+ */
+export async function readBodyCapped(response: Response, limit: number, signal?: AbortSignal): Promise<string> {
+  const body = response.body;
+  if (!body) return "";
+  const reader = body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  let settled = false;
+  const cancel = (reason?: unknown) => reader.cancel(reason).catch(() => undefined);
+  let onAbort: (() => void) | undefined;
+  const aborted = new Promise<never>((_, reject) => {
+    onAbort = () => {
+      // Reject first: cancelling resolves a pending read() with done=true, which must not win the race.
+      reject(signal?.reason ?? new DOMException("The operation was aborted", "AbortError"));
+      void cancel(signal?.reason);
+    };
+    if (signal?.aborted) onAbort();
+    else signal?.addEventListener("abort", onAbort, { once: true });
+  });
+  aborted.catch(() => undefined);
+  try {
+    for (;;) {
+      if (signal?.aborted) throw signal.reason ?? new DOMException("The operation was aborted", "AbortError");
+      const { value, done } = await Promise.race([aborted, reader.read()]);
+      if (signal?.aborted) throw signal.reason ?? new DOMException("The operation was aborted", "AbortError");
+      if (done) break;
+      total += value.byteLength;
+      if (total > limit) {
+        // Not awaited: cancel() of a tee'd/cloned body only settles once every branch is cancelled.
+        void cancel("response too large");
+        throw new ResponseBodyRejected("too large");
+      }
+      chunks.push(value);
+    }
+    settled = true;
+  } finally {
+    if (onAbort) signal?.removeEventListener("abort", onAbort);
+    if (!settled) void cancel();
+    try {
+      reader.releaseLock();
+    } catch {
+      /* a pending read on a cancelled stream: nothing left to release */
+    }
+  }
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks, total));
+  } catch {
+    throw new ResponseBodyRejected("not utf-8");
+  }
+}
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** Rough token estimate (~4 chars/token) used only when a provider omits usage numbers. */
 export const estimateTokens = (text: string) => Math.ceil(text.length / 4);
@@ -75,10 +134,12 @@ export class OpenAiCompatibleProvider implements AiProvider {
       if (remaining < 250) throw new AiProviderError(last === "UNAVAILABLE" ? "TIMEOUT" : last, attempt - 1);
       let retryable = true;
       try {
+        // One signal bounds the whole attempt: connect, headers AND body streaming.
+        const signal = AbortSignal.timeout(Math.min(timeoutMs, remaining));
         const response = await doFetch(url, {
           method: "POST",
           redirect: "error",
-          signal: AbortSignal.timeout(Math.min(timeoutMs, remaining)),
+          signal,
           headers: { authorization: "Bearer " + apiKey, "content-type": "application/json" },
           body: JSON.stringify({
             model,
@@ -93,15 +154,21 @@ export class OpenAiCompatibleProvider implements AiProvider {
         });
         if (response.status === 429 || response.status >= 500) {
           last = response.status === 429 ? "RATE_LIMITED" : "UNAVAILABLE";
-          await response.body?.cancel();
+          void response.body?.cancel().catch(() => undefined); // discarded unread; never awaited (tee-safe)
         } else if (!response.ok) {
           // 4xx: wrong key/model/request. Retrying cannot help; the status is the only thing kept.
-          await response.body?.cancel();
+          void response.body?.cancel().catch(() => undefined); // discarded unread; never awaited (tee-safe)
           retryable = false;
           last = "REJECTED";
         } else {
-          const raw = await response.text();
-          if (Buffer.byteLength(raw) > MAX_RESPONSE_BYTES) throw new AiProviderError("BAD_RESPONSE", attempt);
+          let raw: string;
+          try {
+            raw = await readBodyCapped(response, MAX_RESPONSE_BYTES, signal);
+          } catch (e) {
+            // Oversized or not UTF-8 → BAD_RESPONSE (not retried); the partial body is discarded.
+            if (e instanceof ResponseBodyRejected) throw new AiProviderError("BAD_RESPONSE", attempt);
+            throw e; // timeout/abort/network while streaming → classified (and retried) below
+          }
           let parsed: z.infer<typeof completionSchema>;
           try {
             parsed = completionSchema.parse(JSON.parse(raw));

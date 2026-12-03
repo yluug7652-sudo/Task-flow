@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:20:59.238Z",
+  "timestamp": "2026-12-03T09:24:27.996Z",
   "url": "http://127.0.0.1:3000/invitations",
   "toolOptions": {
     "runOnly": {
@@ -3427,7 +3427,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"1c9f7d8a-deb9-4879-aa7a-95117c68116a\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"fdf0fc88-55c3-4ca6-bc41-214c41b0f6ce\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -3597,7 +3597,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"text-xs text-muted\">Пригласил(а) <!-- -->Владелец команды<!-- --> · до <!-- -->10 дек. 2026 г., 08:20</p>",
+          "html": "<p class=\"text-xs text-muted\">Пригласил(а) <!-- -->Владелец команды<!-- --> · до <!-- -->10 дек. 2026 г., 09:24</p>",
           "target": [
             ".basis-56 > p:nth-child(2)"
           ]
@@ -3872,7 +3872,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"1c9f7d8a-deb9-4879-aa7a-95117c68116a\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"fdf0fc88-55c3-4ca6-bc41-214c41b0f6ce\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]

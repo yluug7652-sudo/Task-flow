@@ -25,6 +25,12 @@ export const aiEnvironment = z.object({
   /** Model generations per user per minute (Redis), in addition to plan/member quotas. */
   AI_USER_RATE_LIMIT: int(1, 600, 10),
   AI_SUGGESTION_TTL_MINUTES: int(5, 10080, 1440),
+  /**
+   * PENDING usage reservations older than this stop holding quota/budget and are released
+   * (hung/crashed requests). The minimum (60 s) is above the largest allowed AI_TOTAL_TIMEOUT_MS
+   * (35 s), so a request that is still running inside its deadline is never released.
+   */
+  AI_RESERVATION_TTL_SECONDS: int(60, 3600, 300),
 });
 export type AiEnvironment = z.infer<typeof aiEnvironment>;
 export function refineAiEnvironment(

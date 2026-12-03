@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:21:04.743Z",
+  "timestamp": "2026-12-03T09:24:33.519Z",
   "url": "http://127.0.0.1:3000/workspace/settings",
   "toolOptions": {
     "runOnly": {
@@ -3961,7 +3961,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"eb2ef195-eb93-48cd-8510-229d06bfbd47\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"977e0adc-1241-43e7-b088-d5aba5e17952\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -3981,7 +3981,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"3fd1b4a6-eddb-4060-9d1a-83a9095c7b10\">Закрытый релиз<!-- --> (приватное)</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"2dabe338-8ebf-4be3-86af-19f73cd6717d\">Закрытый релиз<!-- --> (приватное)</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -4856,7 +4856,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"eb2ef195-eb93-48cd-8510-229d06bfbd47\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"977e0adc-1241-43e7-b088-d5aba5e17952\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -4874,7 +4874,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"3fd1b4a6-eddb-4060-9d1a-83a9095c7b10\">Закрытый релиз<!-- --> (приватное)</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"2dabe338-8ebf-4be3-86af-19f73cd6717d\">Закрытый релиз<!-- --> (приватное)</option></select>",
           "target": [
             "#context-ws"
           ]

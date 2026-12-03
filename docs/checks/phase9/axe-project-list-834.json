@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:20:12.272Z",
+  "timestamp": "2026-12-03T09:23:40.921Z",
   "url": "http://127.0.0.1:3000/projects",
   "toolOptions": {
     "runOnly": {
@@ -3982,7 +3982,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -4002,7 +4002,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"ef790915-a6ff-4acf-9197-d92bd64d2019\">Продуктовая команда</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"7a6a2a9c-5b93-469d-b18d-caa9ec334d49\">Продуктовая команда</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -4252,7 +4252,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"projects-org\" class=\"control state max-w-64 text-sm\"><option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"projects-org\" class=\"control state max-w-64 text-sm\"><option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#projects-org"
           ]
@@ -4702,7 +4702,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -4720,7 +4720,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"ef790915-a6ff-4acf-9197-d92bd64d2019\">Продуктовая команда</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"7a6a2a9c-5b93-469d-b18d-caa9ec334d49\">Продуктовая команда</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -4738,7 +4738,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"projects-org\" class=\"control state max-w-64 text-sm\"><option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"projects-org\" class=\"control state max-w-64 text-sm\"><option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#projects-org"
           ]
@@ -4801,7 +4801,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"projects-org\" class=\"control state max-w-64 text-sm\"><option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"projects-org\" class=\"control state max-w-64 text-sm\"><option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#projects-org"
           ]
@@ -5070,7 +5070,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"project-row state grid items-center gap-5 rounded-lg bg-surface p-5 hover:bg-raised sm:grid-cols-12 sm:p-6\" href=\"/projects/471eda3f-f2f1-4a0f-ace2-9a5191a65ac6?org=bfeb95b9-4789-401c-b763-2ce506f6f7db\">",
+          "html": "<a class=\"project-row state grid items-center gap-5 rounded-lg bg-surface p-5 hover:bg-raised sm:grid-cols-12 sm:p-6\" href=\"/projects/6175141a-3bf2-4036-b16f-ba7c2a0a9059?org=e4d17266-2a5e-4dc8-9098-9409d1801c3a\">",
           "target": [
             ".project-row"
           ]
@@ -5321,7 +5321,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option>",
+          "html": "<option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option>",
           "target": [
             "#projects-org > option"
           ]
@@ -5467,7 +5467,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"projects-org\" class=\"control state max-w-64 text-sm\"><option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"projects-org\" class=\"control state max-w-64 text-sm\"><option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#projects-org"
           ]

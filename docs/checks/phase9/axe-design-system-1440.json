@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:21:43.565Z",
+  "timestamp": "2026-12-03T09:25:17.270Z",
   "url": "http://127.0.0.1:3000/design-system",
   "toolOptions": {
     "runOnly": {
@@ -4921,7 +4921,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"abca7d82-e4ad-4abf-8449-94ddd532fb28\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"23bcebcf-f711-4066-b4a7-3ffc56008710\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -6721,7 +6721,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"abca7d82-e4ad-4abf-8449-94ddd532fb28\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"23bcebcf-f711-4066-b4a7-3ffc56008710\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -6892,7 +6892,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"abca7d82-e4ad-4abf-8449-94ddd532fb28\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"23bcebcf-f711-4066-b4a7-3ffc56008710\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -7634,7 +7634,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"abca7d82-e4ad-4abf-8449-94ddd532fb28\" selected=\"\">Личное пространство</option>",
+          "html": "<option value=\"23bcebcf-f711-4066-b4a7-3ffc56008710\" selected=\"\">Личное пространство</option>",
           "target": [
             "#context-org > option"
           ]
@@ -7840,7 +7840,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"abca7d82-e4ad-4abf-8449-94ddd532fb28\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"23bcebcf-f711-4066-b4a7-3ffc56008710\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]

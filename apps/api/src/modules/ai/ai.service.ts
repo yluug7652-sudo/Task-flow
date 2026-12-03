@@ -36,7 +36,7 @@ import { CalendarService } from "../calendar/calendar.service";
 import { teamError } from "../organizations/team-http";
 import { AiProviderError, createAiProvider, type AiProvider } from "./ai-provider";
 import { buildPrompt, extractJson } from "./ai-prompts";
-import { AiUsageService } from "./ai-usage.service";
+import { AiUsageService, reservationInputTokens } from "./ai-usage.service";
 
 type Tx = Prisma.TransactionClient;
 type M = AuthorizedMembership;
@@ -107,6 +107,18 @@ export class AiService {
     return this.provider;
   }
   /** Open tasks the member may act on: own/assigned standalone + accessible, non-archived projects. */
+  /**
+   * Reserves quota/budget for one model call with the EXPECTED usage of the exact prompt that
+   * callModel() will send (estimated input tokens + the hard output cap), inside the caller's tx.
+   */
+  private async reserveModel(tx: Tx, org: string, m: M, feature: AiFeature, data: unknown) {
+    const provider = this.requireProvider();
+    const usage = await this.usage.reserve(tx, org, m, feature, provider.id, provider.model, {
+      inputTokens: reservationInputTokens(buildPrompt(feature, data)),
+      outputTokens: this.config.getOrThrow<number>("AI_MAX_OUTPUT_TOKENS"),
+    });
+    return usage.id;
+  }
   private actionableTasks(org: string, m: M, projectId?: string): Prisma.TaskWhereInput {
     return {
       organizationId: org,
@@ -401,7 +413,7 @@ export class AiService {
 
   // ------------------------------------------------------------------ MODEL: task breakdown
   async breakdown(user: string, org: string, input: { taskId: string; guidance?: string }) {
-    const provider = this.requireProvider();
+    this.requireProvider();
     const ctx = await this.run(user, org, async (tx, m) => {
       await this.enabled(tx, org);
       this.actor(m);
@@ -413,15 +425,16 @@ export class AiService {
         orderBy: [{ createdAt: "asc" }, { id: "asc" }],
         take: 30,
       });
-      const usage = await this.usage.reserve(tx, org, m, "TASK_BREAKDOWN", provider.id, provider.model);
-      return { task: { id: task.id, version: task.version, title: task.title, description: task.description }, subtasks, usageId: usage.id };
+      const data = {
+        task: { title: task.title, description: (task.description ?? "").slice(0, 1500) },
+        existingSubtasks: subtasks.map((s) => s.title.slice(0, 150)),
+        guidance: input.guidance ?? null,
+      };
+      const usageId = await this.reserveModel(tx, org, m, "TASK_BREAKDOWN", data);
+      return { task: { id: task.id, version: task.version, title: task.title, description: task.description }, subtasks, data, usageId };
     });
     const signals = detectInjectionSignals(ctx.task.title, ctx.task.description, input.guidance, ...ctx.subtasks.map((s) => s.title));
-    const data = {
-      task: { title: ctx.task.title, description: (ctx.task.description ?? "").slice(0, 1500) },
-      existingSubtasks: ctx.subtasks.map((s) => s.title.slice(0, 150)),
-      guidance: input.guidance ?? null,
-    };
+    const data = ctx.data;
     const { value, model } = await this.callModel(user, org, "TASK_BREAKDOWN", ctx.usageId, data, aiBreakdownOutputSchema, signals);
     const seen = new Set(ctx.subtasks.map((s) => s.title.trim().toLowerCase()));
     const actions: AiAction[] = [];
@@ -465,8 +478,8 @@ export class AiService {
       if (input.projectId) await this.writableProject(tx, org, m, input.projectId);
       if (!this.provider) return { usageId: null as string | null, quota: null as string | null };
       try {
-        const usage = await this.usage.reserve(tx, org, m, "NATURAL_LANGUAGE_INPUT", this.provider.id, this.provider.model);
-        return { usageId: usage.id as string | null, quota: null };
+        const usageId = await this.reserveModel(tx, org, m, "NATURAL_LANGUAGE_INPUT", { text: input.text, now, timeZone: input.timeZone });
+        return { usageId: usageId as string | null, quota: null };
       } catch (e) {
         // Quota/budget exhausted → graceful degradation to the deterministic parser, not an error.
         if (e instanceof HttpException && e.getStatus() === 429)
@@ -637,6 +650,7 @@ export class AiService {
           dueAt: true,
           createdAt: true,
           projectId: true,
+          version: true,
           project: { select: { workspaceId: true } },
         },
         orderBy: [{ dueAt: { sort: "asc", nulls: "last" } }, { id: "asc" }],
@@ -683,6 +697,7 @@ export class AiService {
           id: randomUUID(),
           type: "SCHEDULE_BLOCK",
           taskId: r.id,
+          taskVersion: r.version,
           title: normalizeAiText("Фокус: " + r.title, 300),
           startsAt: iso(b.start),
           endsAt: iso(b.end),
@@ -719,7 +734,7 @@ export class AiService {
 
   // ------------------------------------------------------------------ MODEL: project assistant (read-only answer)
   async assistant(user: string, org: string, input: { projectId: string; question: string }) {
-    const provider = this.requireProvider();
+    this.requireProvider();
     const ctx = await this.run(user, org, async (tx, m) => {
       await this.enabled(tx, org);
       const p = await accessProject(tx, org, m, input.projectId);
@@ -734,21 +749,22 @@ export class AiService {
         where: { organizationId: org, projectId: p.id, deletedAt: null },
         _count: { _all: true },
       });
-      const usage = await this.usage.reserve(tx, org, m, "PROJECT_ASSISTANT", provider.id, provider.model);
+      // Short opaque refs instead of raw ids keep prompts small and make foreign ids unforgeable.
+      const refs = tasks.map((t, i) => ({ ref: "T" + (i + 1), t }));
+      const data = {
+        now: new Date().toISOString(),
+        project: { name: p.name, description: (p.description ?? "").slice(0, 1000), dueAt: p.dueAt?.toISOString() ?? null },
+        statusCounts: Object.fromEntries(counts.map((c) => [c.status, c._count._all])),
+        tasks: refs.map(({ ref, t }) => ({ id: ref, title: t.title.slice(0, 150), status: t.status, priority: t.priority, dueAt: t.dueAt?.toISOString() ?? null })),
+        tasksTruncated: tasks.length === 60,
+        question: input.question,
+      };
+      const usageId = await this.reserveModel(tx, org, m, "PROJECT_ASSISTANT", data);
       const canWrite = m.role !== "GUEST" && p.role !== "VIEWER" && !p.archivedAt;
-      return { p: { id: p.id, name: p.name, description: p.description, dueAt: p.dueAt }, tasks, counts, usageId: usage.id, canWrite };
+      return { p: { id: p.id, name: p.name, description: p.description, dueAt: p.dueAt }, tasks, refs, data, usageId, canWrite };
     });
     const signals = detectInjectionSignals(input.question, ctx.p.name, ctx.p.description, ...ctx.tasks.map((t) => t.title));
-    // Short opaque refs instead of raw ids keep prompts small and make foreign ids unforgeable.
-    const refs = ctx.tasks.map((t, i) => ({ ref: "T" + (i + 1), t }));
-    const data = {
-      now: new Date().toISOString(),
-      project: { name: ctx.p.name, description: (ctx.p.description ?? "").slice(0, 1000), dueAt: ctx.p.dueAt?.toISOString() ?? null },
-      statusCounts: Object.fromEntries(ctx.counts.map((c) => [c.status, c._count._all])),
-      tasks: refs.map(({ ref, t }) => ({ id: ref, title: t.title.slice(0, 150), status: t.status, priority: t.priority, dueAt: t.dueAt?.toISOString() ?? null })),
-      tasksTruncated: ctx.tasks.length === 60,
-      question: input.question,
-    };
+    const { refs, data } = ctx;
     const { value, model } = await this.callModel(user, org, "PROJECT_ASSISTANT", ctx.usageId, data, aiAssistantOutputSchema, signals);
     const byRef = new Map(refs.map(({ ref, t }) => [ref, t]));
     const references = [...new Set(value.referencedTaskIds)]
@@ -823,16 +839,17 @@ export class AiService {
     return this.run(user, org, (tx, m) => this.metrics(tx, org, m, q.days, q.timeZone));
   }
   async insightsSummary(user: string, org: string, q: { days: number; timeZone: string }) {
-    const provider = this.requireProvider();
+    this.requireProvider();
     const ctx = await this.run(user, org, async (tx, m) => {
       await this.enabled(tx, org);
       const metrics = await this.metrics(tx, org, m, q.days, q.timeZone);
-      const usage = await this.usage.reserve(tx, org, m, "PRODUCTIVITY_INSIGHTS", provider.id, provider.model);
-      return { metrics, usageId: usage.id };
+      // Only aggregate numbers leave the system for this feature (no titles or descriptions).
+      const { observations: _o, ...numbers } = metrics;
+      void _o;
+      const usageId = await this.reserveModel(tx, org, m, "PRODUCTIVITY_INSIGHTS", numbers);
+      return { metrics, numbers, usageId };
     });
-    // Only aggregate numbers leave the system for this feature (no titles or descriptions).
-    const { observations: _o, ...numbers } = ctx.metrics;
-    void _o;
+    const { numbers } = ctx;
     const { value, model } = await this.callModel(user, org, "PRODUCTIVITY_INSIGHTS", ctx.usageId, numbers, aiInsightsOutputSchema, 0);
     const suggestion = await this.persist(
       user,

@@ -12,10 +12,33 @@ type Plan = keyof typeof aiPlanLimits;
 const monthStart = (now: Date) => new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
 const dayStart = (now: Date) => new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
 
+/** Usage rows that still hold quota: finished calls plus reservations that have not gone stale. */
+type Live = Prisma.AIUsageWhereInput;
+export type AiReservationEstimate = { inputTokens: number; outputTokens: number };
+/** Error code of a reservation released by the stale-reservation sweep (hung/crashed request). */
+export const RESERVATION_EXPIRED = "RESERVATION_EXPIRED";
+/**
+ * Conservative token estimate of a prompt for RESERVATION only (never billed): ~3 UTF-8 bytes per
+ * token over-estimates both Latin (~4 chars/token) and Cyrillic (2 bytes/char, ~2–3 chars/token).
+ */
+export const reservationInputTokens = (prompt: { system: string; user: string }) =>
+  Math.ceil(Buffer.byteLength(prompt.system + prompt.user, "utf8") / 3) + 16;
+
 /**
  * PHASE9 usage tracking, plan quotas and cost controls on the EXISTING AIUsage table.
- * Model calls are reserved (PENDING row) under a per-organization advisory lock, so concurrent
- * requests can never overshoot a quota; the row is finalized after the call (tokens, cost, latency).
+ *
+ * Reservation model (PHASE9 audit fix 1):
+ * - reserve() runs under a per-organization advisory lock (serializes reservations of one tenant)
+ *   and inserts a PENDING row that already carries the EXPECTED usage: estimated input tokens of
+ *   the real prompt + the hard output cap (AI_MAX_OUTPUT_TOKENS) and their expected cost.
+ * - Every check counts finished usage PLUS the reservations of in-flight requests, so N parallel
+ *   requests can never overshoot the monthly request/token quota, the member daily limit or the
+ *   monthly budget: a request is admitted only if its own estimate still fits.
+ * - finish() replaces the estimate with the provider-reported usage (SUCCEEDED) or the actual
+ *   usage of a failed call (FAILED; 0 when nothing was consumed), releasing the remainder.
+ * - A reservation older than AI_RESERVATION_TTL_SECONDS (hung or crashed request) stops counting
+ *   immediately and is released (FAILED/RESERVATION_EXPIRED, 0 tokens/cost) by the next reserve();
+ *   a late provider answer still records its actual usage on that row.
  * Rule-based features are recorded as provider "rules" for usage visibility but never count.
  */
 @Injectable()
@@ -28,19 +51,40 @@ export class AiUsageService {
     });
     return s && (s.status === "ACTIVE" || s.status === "TRIALING") ? s.plan : "FREE";
   }
+  reservationTtlMs() {
+    return this.config.getOrThrow<number>("AI_RESERVATION_TTL_SECONDS") * 1000;
+  }
+  /** Reservation cut-off: PENDING rows created before it are stale and hold no quota. */
+  private cutoff(now: Date) {
+    return new Date(now.getTime() - this.reservationTtlMs());
+  }
+  private live(org: string, now: Date, statuses: ("SUCCEEDED" | "FAILED")[]): Live {
+    return {
+      organizationId: org,
+      provider: { not: RULES_PROVIDER },
+      OR: [{ status: { in: statuses } }, { status: "PENDING", createdAt: { gte: this.cutoff(now) } }],
+    };
+  }
   async snapshot(tx: Tx, org: string, m: AuthorizedMembership, now = new Date()) {
     const plan = await this.plan(tx, org);
-    const model = { organizationId: org, provider: { not: RULES_PROVIDER }, status: { in: ["PENDING", "SUCCEEDED"] as ("PENDING" | "SUCCEEDED")[] } };
-    const [month, today, spend] = await Promise.all([
+    // Requests/tokens: successful calls + live reservations (failed calls do not consume quota).
+    const counted = this.live(org, now, ["SUCCEEDED"]);
+    const [month, today, spend, reserved] = await Promise.all([
       tx.aIUsage.aggregate({
-        where: { ...model, createdAt: { gte: monthStart(now) } },
+        where: { ...counted, createdAt: { gte: monthStart(now) } },
         _count: { _all: true },
         _sum: { inputTokens: true, outputTokens: true },
       }),
-      tx.aIUsage.count({ where: { ...model, actorMemberId: m.id, createdAt: { gte: dayStart(now) } } }),
+      tx.aIUsage.count({ where: { AND: [counted, { actorMemberId: m.id, createdAt: { gte: dayStart(now) } }] } }),
+      // Spend: every finished call that cost money (failed calls can still bill tokens) + live reservations.
       tx.aIUsage.aggregate({
-        where: { organizationId: org, provider: { not: RULES_PROVIDER }, createdAt: { gte: monthStart(now) } },
+        where: { AND: [this.live(org, now, ["SUCCEEDED", "FAILED"]), { createdAt: { gte: monthStart(now) } }] },
         _sum: { costUsd: true },
+      }),
+      tx.aIUsage.aggregate({
+        where: { organizationId: org, provider: { not: RULES_PROVIDER }, status: "PENDING", createdAt: { gte: this.cutoff(now) } },
+        _count: { _all: true },
+        _sum: { inputTokens: true, outputTokens: true, costUsd: true },
       }),
     ]);
     return {
@@ -50,24 +94,65 @@ export class AiUsageService {
       monthTokens: (month._sum.inputTokens ?? 0) + (month._sum.outputTokens ?? 0),
       memberTodayRequests: today,
       spentUsd: Number(spend._sum.costUsd ?? 0),
+      /** Part of the numbers above held by in-flight requests (estimates, replaced on finish). */
+      reserved: {
+        requests: reserved._count._all,
+        tokens: (reserved._sum.inputTokens ?? 0) + (reserved._sum.outputTokens ?? 0),
+        costUsd: Number(reserved._sum.costUsd ?? 0),
+      },
     };
   }
   budgetCap() {
     return this.config.getOrThrow<number>("AI_MONTHLY_BUDGET_USD");
   }
-  /** Reserve one model call or throw 429 with a precise reason. Caller holds the tenant tx. */
-  async reserve(tx: Tx, org: string, m: AuthorizedMembership, feature: AiFeature, provider: string, model: string) {
+  /** Releases stale reservations of one organization (caller holds the advisory lock). */
+  async releaseStale(tx: Tx, org: string, now = new Date()) {
+    const r = await tx.aIUsage.updateMany({
+      where: { organizationId: org, provider: { not: RULES_PROVIDER }, status: "PENDING", createdAt: { lt: this.cutoff(now) } },
+      data: { status: "FAILED", errorCode: RESERVATION_EXPIRED, inputTokens: 0, outputTokens: 0, costUsd: new Prisma.Decimal(0) },
+    });
+    return r.count;
+  }
+  /**
+   * Reserve one model call with its expected tokens/cost, or throw 429 with a precise reason.
+   * Caller holds the tenant tx; the advisory lock is released at commit/rollback (no leak).
+   */
+  async reserve(
+    tx: Tx,
+    org: string,
+    m: AuthorizedMembership,
+    feature: AiFeature,
+    provider: string,
+    model: string,
+    estimate: AiReservationEstimate,
+  ) {
     await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext('taskflow:ai-usage:' || ${org}))::text`;
-    const s = await this.snapshot(tx, org, m);
-    if (s.monthRequests >= s.limits.monthlyRequests || s.monthTokens >= s.limits.monthlyTokens)
+    const now = new Date();
+    await this.releaseStale(tx, org, now);
+    const inputTokens = Math.max(0, Math.ceil(estimate.inputTokens)),
+      outputTokens = Math.max(0, Math.ceil(estimate.outputTokens));
+    const expectedCost = this.cost(inputTokens, outputTokens);
+    const s = await this.snapshot(tx, org, m, now);
+    if (s.monthRequests + 1 > s.limits.monthlyRequests || s.monthTokens + inputTokens + outputTokens > s.limits.monthlyTokens)
       throw teamError(429, "Лимит ИИ-запросов организации на этот месяц исчерпан", "AI_QUOTA_EXCEEDED");
     if (s.memberTodayRequests >= s.limits.memberDailyRequests)
       throw teamError(429, "Ваш дневной лимит ИИ-запросов исчерпан. Попробуйте завтра.", "AI_MEMBER_QUOTA_EXCEEDED");
     const cap = this.budgetCap();
-    if (cap > 0 && s.spentUsd >= cap)
+    if (cap > 0 && s.spentUsd + Number(expectedCost) > cap)
       throw teamError(429, "Месячный бюджет на ИИ для организации исчерпан", "AI_BUDGET_EXCEEDED");
     return tx.aIUsage.create({
-      data: { organizationId: org, actorMemberId: m.id, provider, model, feature, requestId: randomUUID(), status: "PENDING" },
+      data: {
+        organizationId: org,
+        actorMemberId: m.id,
+        provider,
+        model,
+        feature,
+        requestId: randomUUID(),
+        status: "PENDING",
+        inputTokens,
+        outputTokens,
+        costUsd: expectedCost,
+      },
       select: { id: true },
     });
   }
@@ -76,6 +161,11 @@ export class AiUsageService {
     const output = this.config.getOrThrow<number>("AI_OUTPUT_COST_PER_1K_USD");
     return new Prisma.Decimal(((inputTokens * input + outputTokens * output) / 1000).toFixed(8));
   }
+  /**
+   * Replaces the reservation with the actual outcome. Also applies to a reservation the sweep
+   * already released (late answer after a hang), so real provider usage is never lost.
+   * Returns false when the row was already finalized (idempotent).
+   */
   async finish(
     tx: Tx,
     org: string,
@@ -84,8 +174,8 @@ export class AiUsageService {
   ) {
     const inputTokens = result.inputTokens ?? 0,
       outputTokens = result.outputTokens ?? 0;
-    await tx.aIUsage.updateMany({
-      where: { id, organizationId: org, status: "PENDING" },
+    const r = await tx.aIUsage.updateMany({
+      where: { id, organizationId: org, OR: [{ status: "PENDING" }, { status: "FAILED", errorCode: RESERVATION_EXPIRED }] },
       data: {
         status: result.ok ? "SUCCEEDED" : "FAILED",
         inputTokens,
@@ -97,6 +187,7 @@ export class AiUsageService {
         ...(result.model ? { model: result.model } : {}),
       },
     });
+    return r.count === 1;
   }
   /** Rule-based feature run: recorded for visibility, zero tokens/cost, never counted in quotas. */
   async recordRules(tx: Tx, org: string, m: AuthorizedMembership, feature: AiFeature, latencyMs: number) {

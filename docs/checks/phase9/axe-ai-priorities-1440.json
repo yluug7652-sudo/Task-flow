@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:21:32.446Z",
+  "timestamp": "2026-12-03T09:25:04.080Z",
   "url": "http://127.0.0.1:3000/ai",
   "toolOptions": {
     "runOnly": {
@@ -6579,7 +6579,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"8417a48e-e991-44a1-a75c-9cef1d662ae3\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"6445cc9f-d7d1-4d52-8958-ebdf0a8d7efa\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -6629,7 +6629,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"f04d1020-ebdf-4f5f-adb6-7a3a64e0df66\">Фокус</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"434d67f4-05a7-40cd-b574-ea7b48bb8f74\">Фокус</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -7765,15 +7765,15 @@
               "id": "color-contrast",
               "data": {
                 "fgColor": "#1c1430",
-                "bgColor": "#cdbcff",
-                "contrastRatio": 10.26,
+                "bgColor": "#cfbfff",
+                "contrastRatio": 10.52,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.26"
+              "message": "Element has sufficient color contrast of 10.52"
             }
           ],
           "all": [],
@@ -7829,7 +7829,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"mt-1 text-xs text-subtle\">3 дек. 2026 г., 08:21</p>",
+          "html": "<p class=\"mt-1 text-xs text-subtle\">3 дек. 2026 г., 09:25</p>",
           "target": [
             ".mt-1.text-subtle"
           ]
@@ -8204,7 +8204,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"8417a48e-e991-44a1-a75c-9cef1d662ae3\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"6445cc9f-d7d1-4d52-8958-ebdf0a8d7efa\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -8222,7 +8222,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"f04d1020-ebdf-4f5f-adb6-7a3a64e0df66\">Фокус</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"434d67f4-05a7-40cd-b574-ea7b48bb8f74\">Фокус</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -8537,7 +8537,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"8417a48e-e991-44a1-a75c-9cef1d662ae3\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"6445cc9f-d7d1-4d52-8958-ebdf0a8d7efa\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -8562,7 +8562,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"f04d1020-ebdf-4f5f-adb6-7a3a64e0df66\">Фокус</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"434d67f4-05a7-40cd-b574-ea7b48bb8f74\">Фокус</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -9340,7 +9340,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"8417a48e-e991-44a1-a75c-9cef1d662ae3\" selected=\"\">Личное пространство</option>",
+          "html": "<option value=\"6445cc9f-d7d1-4d52-8958-ebdf0a8d7efa\" selected=\"\">Личное пространство</option>",
           "target": [
             "#context-org > option"
           ]
@@ -9376,7 +9376,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"f04d1020-ebdf-4f5f-adb6-7a3a64e0df66\">Фокус</option>",
+          "html": "<option value=\"434d67f4-05a7-40cd-b574-ea7b48bb8f74\">Фокус</option>",
           "target": [
             "option:nth-child(2)"
           ]
@@ -9751,7 +9751,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"8417a48e-e991-44a1-a75c-9cef1d662ae3\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"6445cc9f-d7d1-4d52-8958-ebdf0a8d7efa\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -9786,7 +9786,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"f04d1020-ebdf-4f5f-adb6-7a3a64e0df66\">Фокус</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"434d67f4-05a7-40cd-b574-ea7b48bb8f74\">Фокус</option></select>",
           "target": [
             "#context-ws"
           ]

@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:20:24.805Z",
+  "timestamp": "2026-12-03T09:23:53.408Z",
   "url": "http://127.0.0.1:3000/calendar",
   "toolOptions": {
     "runOnly": {
@@ -1541,9 +1541,9 @@
             }
           ],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-03T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-03T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-03T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-03T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -1701,9 +1701,9 @@
             }
           ],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-04T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-04T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-04T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-04T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -1861,9 +1861,9 @@
             }
           ],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-05T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-05T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-05T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-05T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -2021,9 +2021,9 @@
             }
           ],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-06T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-06T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-06T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-06T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -4002,9 +4002,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-03T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-03T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-03T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-03T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -4074,9 +4074,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-04T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-04T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-04T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-04T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -4146,9 +4146,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-05T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-05T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-05T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-05T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -4218,9 +4218,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-06T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-06T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-06T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-06T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -6150,7 +6150,7 @@
           "impact": null,
           "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-grip-vertical size-4\" aria-hidden=\"true\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-03T10\\:00\\:00\\.000Z > .lucide-grip-vertical.size-4[width=\"24\"]"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-03T10\\:00\\:00\\.000Z > .lucide-grip-vertical.size-4[width=\"24\"]"
           ]
         },
         {
@@ -6182,7 +6182,7 @@
           "impact": null,
           "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-grip-vertical size-4\" aria-hidden=\"true\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-04T10\\:00\\:00\\.000Z > .lucide-grip-vertical.size-4[width=\"24\"]"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-04T10\\:00\\:00\\.000Z > .lucide-grip-vertical.size-4[width=\"24\"]"
           ]
         },
         {
@@ -6214,7 +6214,7 @@
           "impact": null,
           "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-grip-vertical size-4\" aria-hidden=\"true\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-05T10\\:00\\:00\\.000Z > .lucide-grip-vertical.size-4[width=\"24\"]"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-05T10\\:00\\:00\\.000Z > .lucide-grip-vertical.size-4[width=\"24\"]"
           ]
         },
         {
@@ -6246,7 +6246,7 @@
           "impact": null,
           "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-grip-vertical size-4\" aria-hidden=\"true\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-06T10\\:00\\:00\\.000Z > .lucide-grip-vertical.size-4[width=\"24\"]"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-06T10\\:00\\:00\\.000Z > .lucide-grip-vertical.size-4[width=\"24\"]"
           ]
         },
         {
@@ -6782,9 +6782,9 @@
             }
           ],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-03T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-03T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-03T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-03T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -6854,9 +6854,9 @@
             }
           ],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-04T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-04T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-04T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-04T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -6926,9 +6926,9 @@
             }
           ],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-05T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-05T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-05T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-05T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -6998,9 +6998,9 @@
             }
           ],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-06T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-06T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-06T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-06T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -8589,9 +8589,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-03T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-03T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-03T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-03T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -8717,9 +8717,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-04T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-04T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-04T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-04T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -8845,9 +8845,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-05T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-05T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-05T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-05T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -8973,9 +8973,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-06T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-06T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-06T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-06T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -10602,9 +10602,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-03T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-03T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-03T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-03T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -10674,9 +10674,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-04T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-04T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-04T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-04T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -10746,9 +10746,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-05T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-05T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-05T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-05T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -10818,9 +10818,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-06T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-06T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-06T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-06T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -11961,9 +11961,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-03T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-03T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-03T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-03T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -12029,9 +12029,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-04T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-04T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-04T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-04T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -12097,9 +12097,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-05T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-05T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-05T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-05T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -12165,9 +12165,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-06T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-06T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-06T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-06T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -13180,7 +13180,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -13200,7 +13200,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"2cc1d762-f2fb-4c82-8684-7cacbe01bb1c\">Команда календаря</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"58cffaae-1b19-4ef5-bf42-6ced07cf3110\">Команда календаря</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -13500,7 +13500,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#calendar-org"
           ]
@@ -16550,7 +16550,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -16568,7 +16568,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"2cc1d762-f2fb-4c82-8684-7cacbe01bb1c\">Команда календаря</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"58cffaae-1b19-4ef5-bf42-6ced07cf3110\">Команда календаря</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -16604,7 +16604,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#calendar-org"
           ]
@@ -16721,7 +16721,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#calendar-org"
           ]
@@ -17296,7 +17296,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option>",
+          "html": "<option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option>",
           "target": [
             "#calendar-org > option"
           ]
@@ -25090,9 +25090,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-03T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-03T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-03T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-03T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -25144,9 +25144,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-04T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-04T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-04T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-04T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -25198,9 +25198,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-05T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-05T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-05T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-05T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -25252,9 +25252,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-06T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+          "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-06T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
           "target": [
-            "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-06T10\\:00\\:00\\.000Z"
+            "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-06T10\\:00\\:00\\.000Z"
           ]
         },
         {
@@ -26005,7 +26005,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#calendar-org"
           ]

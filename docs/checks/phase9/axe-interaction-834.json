@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:21:47.629Z",
+  "timestamp": "2026-12-03T09:25:22.119Z",
   "url": "http://127.0.0.1:3000/design-system",
   "toolOptions": {
     "runOnly": {
@@ -5301,7 +5301,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"abca7d82-e4ad-4abf-8449-94ddd532fb28\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"23bcebcf-f711-4066-b4a7-3ffc56008710\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -5581,16 +5581,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#b1bbcc",
-                "bgColor": "#131822",
-                "contrastRatio": 9.18,
+                "fgColor": "#a6b1c5",
+                "bgColor": "#11151e",
+                "contrastRatio": 8.45,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 9.18"
+              "message": "Element has sufficient color contrast of 8.45"
             }
           ],
           "all": [],
@@ -5606,16 +5606,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#dee3ed",
-                "bgColor": "#1b2330",
-                "contrastRatio": 12.27,
+                "fgColor": "#e9edf4",
+                "bgColor": "#1d2634",
+                "contrastRatio": 12.96,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 12.27"
+              "message": "Element has sufficient color contrast of 12.96"
             }
           ],
           "all": [],
@@ -6521,7 +6521,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"abca7d82-e4ad-4abf-8449-94ddd532fb28\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"23bcebcf-f711-4066-b4a7-3ffc56008710\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]

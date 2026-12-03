@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:20:51.247Z",
+  "timestamp": "2026-12-03T09:24:19.457Z",
   "url": "http://127.0.0.1:3000/workspace/audit",
   "toolOptions": {
     "runOnly": {
@@ -3872,7 +3872,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"d10bad57-8432-44f1-bbe5-dbe40d692c31\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"9dd4c5d4-3319-48b3-a355-ddf1e96c71d9\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -4897,9 +4897,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<time class=\"text-xs text-subtle\" datetime=\"2026-12-03T08:20:50.954Z\">3 дек. 2026 г., 08:20</time>",
+          "html": "<time class=\"text-xs text-subtle\" datetime=\"2026-12-03T09:24:19.177Z\">3 дек. 2026 г., 09:24</time>",
           "target": [
-            "time[datetime=\"2026-12-03T08:20:50.954Z\"]"
+            "time[datetime=\"2026-12-03T09:24:19.177Z\"]"
           ]
         },
         {
@@ -4972,9 +4972,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<time class=\"text-xs text-subtle\" datetime=\"2026-12-03T08:20:50.737Z\">3 дек. 2026 г., 08:20</time>",
+          "html": "<time class=\"text-xs text-subtle\" datetime=\"2026-12-03T09:24:18.962Z\">3 дек. 2026 г., 09:24</time>",
           "target": [
-            "time[datetime=\"2026-12-03T08:20:50.737Z\"]"
+            "time[datetime=\"2026-12-03T09:24:18.962Z\"]"
           ]
         },
         {
@@ -5047,9 +5047,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<time class=\"text-xs text-subtle\" datetime=\"2026-12-03T08:20:48.004Z\">3 дек. 2026 г., 08:20</time>",
+          "html": "<time class=\"text-xs text-subtle\" datetime=\"2026-12-03T09:24:16.311Z\">3 дек. 2026 г., 09:24</time>",
           "target": [
-            "time[datetime=\"2026-12-03T08:20:48.004Z\"]"
+            "time[datetime=\"2026-12-03T09:24:16.311Z\"]"
           ]
         },
         {
@@ -5122,9 +5122,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<time class=\"text-xs text-subtle\" datetime=\"2026-12-03T08:20:45.470Z\">3 дек. 2026 г., 08:20</time>",
+          "html": "<time class=\"text-xs text-subtle\" datetime=\"2026-12-03T09:24:13.844Z\">3 дек. 2026 г., 09:24</time>",
           "target": [
-            "time[datetime=\"2026-12-03T08:20:45.470Z\"]"
+            "time[datetime=\"2026-12-03T09:24:13.844Z\"]"
           ]
         },
         {
@@ -5197,9 +5197,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<time class=\"text-xs text-subtle\" datetime=\"2026-12-03T08:20:44.563Z\">3 дек. 2026 г., 08:20</time>",
+          "html": "<time class=\"text-xs text-subtle\" datetime=\"2026-12-03T09:24:12.918Z\">3 дек. 2026 г., 09:24</time>",
           "target": [
-            "time[datetime=\"2026-12-03T08:20:44.563Z\"]"
+            "time[datetime=\"2026-12-03T09:24:12.918Z\"]"
           ]
         }
       ]
@@ -5272,7 +5272,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"d10bad57-8432-44f1-bbe5-dbe40d692c31\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"9dd4c5d4-3319-48b3-a355-ddf1e96c71d9\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -5353,7 +5353,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"d10bad57-8432-44f1-bbe5-dbe40d692c31\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"9dd4c5d4-3319-48b3-a355-ddf1e96c71d9\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -6348,7 +6348,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"d10bad57-8432-44f1-bbe5-dbe40d692c31\" selected=\"\">Личное пространство</option>",
+          "html": "<option value=\"9dd4c5d4-3319-48b3-a355-ddf1e96c71d9\" selected=\"\">Личное пространство</option>",
           "target": [
             "#context-org > option"
           ]
@@ -6626,7 +6626,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"d10bad57-8432-44f1-bbe5-dbe40d692c31\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"9dd4c5d4-3319-48b3-a355-ddf1e96c71d9\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]

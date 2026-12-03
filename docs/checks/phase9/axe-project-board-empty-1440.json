@@ -13,8 +13,8 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:20:03.585Z",
-  "url": "http://127.0.0.1:3000/projects/471eda3f-f2f1-4a0f-ace2-9a5191a65ac6?org=bfeb95b9-4789-401c-b763-2ce506f6f7db",
+  "timestamp": "2026-12-03T09:23:31.373Z",
+  "url": "http://127.0.0.1:3000/projects/6175141a-3bf2-4036-b16f-ba7c2a0a9059?org=e4d17266-2a5e-4dc8-9098-9409d1801c3a",
   "toolOptions": {
     "runOnly": {
       "type": "tag",
@@ -1397,7 +1397,7 @@
             }
           ],
           "impact": null,
-          "html": "<section data-board-column=\"ff6c761e-3759-4445-8ebf-57b94d81e23e\" aria-labelledby=\"column-ff6c761e-3759-4445-8ebf-57b94d81e23e\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
+          "html": "<section data-board-column=\"5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" aria-labelledby=\"column-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
           "target": [
             ".kanban-column.rounded-md.p-3:nth-child(1)"
           ]
@@ -1437,7 +1437,7 @@
             }
           ],
           "impact": null,
-          "html": "<section data-board-column=\"aa720ca7-1868-4b8e-8143-b03285acdda9\" aria-labelledby=\"column-aa720ca7-1868-4b8e-8143-b03285acdda9\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
+          "html": "<section data-board-column=\"1c56b318-4b35-418f-a0d4-612953f1bbb9\" aria-labelledby=\"column-1c56b318-4b35-418f-a0d4-612953f1bbb9\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
           "target": [
             ".kanban-column.rounded-md.p-3:nth-child(2)"
           ]
@@ -1477,7 +1477,7 @@
             }
           ],
           "impact": null,
-          "html": "<section data-board-column=\"2db7d771-b3ad-434d-9c13-18f349e4add0\" aria-labelledby=\"column-2db7d771-b3ad-434d-9c13-18f349e4add0\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
+          "html": "<section data-board-column=\"d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" aria-labelledby=\"column-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
           "target": [
             ".kanban-column.rounded-md.p-3:nth-child(3)"
           ]
@@ -1866,7 +1866,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<section data-board-column=\"ff6c761e-3759-4445-8ebf-57b94d81e23e\" aria-labelledby=\"column-ff6c761e-3759-4445-8ebf-57b94d81e23e\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
+          "html": "<section data-board-column=\"5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" aria-labelledby=\"column-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
           "target": [
             ".kanban-column.rounded-md.p-3:nth-child(1)"
           ]
@@ -1884,7 +1884,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<section data-board-column=\"aa720ca7-1868-4b8e-8143-b03285acdda9\" aria-labelledby=\"column-aa720ca7-1868-4b8e-8143-b03285acdda9\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
+          "html": "<section data-board-column=\"1c56b318-4b35-418f-a0d4-612953f1bbb9\" aria-labelledby=\"column-1c56b318-4b35-418f-a0d4-612953f1bbb9\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
           "target": [
             ".kanban-column.rounded-md.p-3:nth-child(2)"
           ]
@@ -1902,7 +1902,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<section data-board-column=\"2db7d771-b3ad-434d-9c13-18f349e4add0\" aria-labelledby=\"column-2db7d771-b3ad-434d-9c13-18f349e4add0\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
+          "html": "<section data-board-column=\"d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" aria-labelledby=\"column-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
           "target": [
             ".kanban-column.rounded-md.p-3:nth-child(3)"
           ]
@@ -3678,7 +3678,7 @@
             }
           ],
           "impact": null,
-          "html": "<section data-board-column=\"ff6c761e-3759-4445-8ebf-57b94d81e23e\" aria-labelledby=\"column-ff6c761e-3759-4445-8ebf-57b94d81e23e\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
+          "html": "<section data-board-column=\"5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" aria-labelledby=\"column-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
           "target": [
             ".kanban-column.rounded-md.p-3:nth-child(1)"
           ]
@@ -3696,7 +3696,7 @@
             }
           ],
           "impact": null,
-          "html": "<section data-board-column=\"aa720ca7-1868-4b8e-8143-b03285acdda9\" aria-labelledby=\"column-aa720ca7-1868-4b8e-8143-b03285acdda9\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
+          "html": "<section data-board-column=\"1c56b318-4b35-418f-a0d4-612953f1bbb9\" aria-labelledby=\"column-1c56b318-4b35-418f-a0d4-612953f1bbb9\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
           "target": [
             ".kanban-column.rounded-md.p-3:nth-child(2)"
           ]
@@ -3714,7 +3714,7 @@
             }
           ],
           "impact": null,
-          "html": "<section data-board-column=\"2db7d771-b3ad-434d-9c13-18f349e4add0\" aria-labelledby=\"column-2db7d771-b3ad-434d-9c13-18f349e4add0\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
+          "html": "<section data-board-column=\"d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" aria-labelledby=\"column-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
           "target": [
             ".kanban-column.rounded-md.p-3:nth-child(3)"
           ]
@@ -4525,7 +4525,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<section data-board-column=\"ff6c761e-3759-4445-8ebf-57b94d81e23e\" aria-labelledby=\"column-ff6c761e-3759-4445-8ebf-57b94d81e23e\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
+          "html": "<section data-board-column=\"5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" aria-labelledby=\"column-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
           "target": [
             ".kanban-column.rounded-md.p-3:nth-child(1)"
           ]
@@ -4557,7 +4557,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<section data-board-column=\"aa720ca7-1868-4b8e-8143-b03285acdda9\" aria-labelledby=\"column-aa720ca7-1868-4b8e-8143-b03285acdda9\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
+          "html": "<section data-board-column=\"1c56b318-4b35-418f-a0d4-612953f1bbb9\" aria-labelledby=\"column-1c56b318-4b35-418f-a0d4-612953f1bbb9\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
           "target": [
             ".kanban-column.rounded-md.p-3:nth-child(2)"
           ]
@@ -4589,7 +4589,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<section data-board-column=\"2db7d771-b3ad-434d-9c13-18f349e4add0\" aria-labelledby=\"column-2db7d771-b3ad-434d-9c13-18f349e4add0\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
+          "html": "<section data-board-column=\"d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" aria-labelledby=\"column-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
           "target": [
             ".kanban-column.rounded-md.p-3:nth-child(3)"
           ]
@@ -4962,7 +4962,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<section data-board-column=\"ff6c761e-3759-4445-8ebf-57b94d81e23e\" aria-labelledby=\"column-ff6c761e-3759-4445-8ebf-57b94d81e23e\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
+          "html": "<section data-board-column=\"5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" aria-labelledby=\"column-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
           "target": [
             ".kanban-column.rounded-md.p-3:nth-child(1)"
           ]
@@ -4980,7 +4980,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<section data-board-column=\"aa720ca7-1868-4b8e-8143-b03285acdda9\" aria-labelledby=\"column-aa720ca7-1868-4b8e-8143-b03285acdda9\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
+          "html": "<section data-board-column=\"1c56b318-4b35-418f-a0d4-612953f1bbb9\" aria-labelledby=\"column-1c56b318-4b35-418f-a0d4-612953f1bbb9\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
           "target": [
             ".kanban-column.rounded-md.p-3:nth-child(2)"
           ]
@@ -4998,7 +4998,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<section data-board-column=\"2db7d771-b3ad-434d-9c13-18f349e4add0\" aria-labelledby=\"column-2db7d771-b3ad-434d-9c13-18f349e4add0\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
+          "html": "<section data-board-column=\"d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" aria-labelledby=\"column-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" class=\"kanban-column min-w-0 rounded-md p-3 bg-background\">",
           "target": [
             ".kanban-column.rounded-md.p-3:nth-child(3)"
           ]
@@ -5300,21 +5300,21 @@
                   ]
                 },
                 {
-                  "html": "<h2 id=\"column-ff6c761e-3759-4445-8ebf-57b94d81e23e\" class=\"break-words text-sm font-semibold\">К выполнению</h2>",
+                  "html": "<h2 id=\"column-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" class=\"break-words text-sm font-semibold\">К выполнению</h2>",
                   "target": [
-                    "#column-ff6c761e-3759-4445-8ebf-57b94d81e23e"
+                    "#column-5ea2d254-4a8d-4dd3-aa58-1582a3027af4"
                   ]
                 },
                 {
-                  "html": "<h2 id=\"column-aa720ca7-1868-4b8e-8143-b03285acdda9\" class=\"break-words text-sm font-semibold\">В работе</h2>",
+                  "html": "<h2 id=\"column-1c56b318-4b35-418f-a0d4-612953f1bbb9\" class=\"break-words text-sm font-semibold\">В работе</h2>",
                   "target": [
-                    "#column-aa720ca7-1868-4b8e-8143-b03285acdda9"
+                    "#column-1c56b318-4b35-418f-a0d4-612953f1bbb9"
                   ]
                 },
                 {
-                  "html": "<h2 id=\"column-2db7d771-b3ad-434d-9c13-18f349e4add0\" class=\"break-words text-sm font-semibold\">Готово</h2>",
+                  "html": "<h2 id=\"column-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" class=\"break-words text-sm font-semibold\">Готово</h2>",
                   "target": [
-                    "#column-2db7d771-b3ad-434d-9c13-18f349e4add0"
+                    "#column-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4"
                   ]
                 },
                 {
@@ -5441,7 +5441,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -5491,7 +5491,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"ef790915-a6ff-4acf-9197-d92bd64d2019\">Продуктовая команда</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"7a6a2a9c-5b93-469d-b18d-caa9ec334d49\">Продуктовая команда</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -6891,9 +6891,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 id=\"column-ff6c761e-3759-4445-8ebf-57b94d81e23e\" class=\"break-words text-sm font-semibold\">К выполнению</h2>",
+          "html": "<h2 id=\"column-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" class=\"break-words text-sm font-semibold\">К выполнению</h2>",
           "target": [
-            "#column-ff6c761e-3759-4445-8ebf-57b94d81e23e"
+            "#column-5ea2d254-4a8d-4dd3-aa58-1582a3027af4"
           ]
         },
         {
@@ -6966,9 +6966,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 id=\"column-aa720ca7-1868-4b8e-8143-b03285acdda9\" class=\"break-words text-sm font-semibold\">В работе</h2>",
+          "html": "<h2 id=\"column-1c56b318-4b35-418f-a0d4-612953f1bbb9\" class=\"break-words text-sm font-semibold\">В работе</h2>",
           "target": [
-            "#column-aa720ca7-1868-4b8e-8143-b03285acdda9"
+            "#column-1c56b318-4b35-418f-a0d4-612953f1bbb9"
           ]
         },
         {
@@ -7041,9 +7041,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 id=\"column-2db7d771-b3ad-434d-9c13-18f349e4add0\" class=\"break-words text-sm font-semibold\">Готово</h2>",
+          "html": "<h2 id=\"column-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" class=\"break-words text-sm font-semibold\">Готово</h2>",
           "target": [
-            "#column-2db7d771-b3ad-434d-9c13-18f349e4add0"
+            "#column-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4"
           ]
         },
         {
@@ -7241,7 +7241,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -7259,7 +7259,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"ef790915-a6ff-4acf-9197-d92bd64d2019\">Продуктовая команда</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"7a6a2a9c-5b93-469d-b18d-caa9ec334d49\">Продуктовая команда</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -7322,7 +7322,7 @@
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "column-ff6c761e-3759-4445-8ebf-57b94d81e23e",
+              "data": "column-5ea2d254-4a8d-4dd3-aa58-1582a3027af4",
               "relatedNodes": [],
               "impact": "critical",
               "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -7331,16 +7331,16 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 id=\"column-ff6c761e-3759-4445-8ebf-57b94d81e23e\" class=\"break-words text-sm font-semibold\">К выполнению</h2>",
+          "html": "<h2 id=\"column-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" class=\"break-words text-sm font-semibold\">К выполнению</h2>",
           "target": [
-            "#column-ff6c761e-3759-4445-8ebf-57b94d81e23e"
+            "#column-5ea2d254-4a8d-4dd3-aa58-1582a3027af4"
           ]
         },
         {
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "column-aa720ca7-1868-4b8e-8143-b03285acdda9",
+              "data": "column-1c56b318-4b35-418f-a0d4-612953f1bbb9",
               "relatedNodes": [],
               "impact": "critical",
               "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -7349,16 +7349,16 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 id=\"column-aa720ca7-1868-4b8e-8143-b03285acdda9\" class=\"break-words text-sm font-semibold\">В работе</h2>",
+          "html": "<h2 id=\"column-1c56b318-4b35-418f-a0d4-612953f1bbb9\" class=\"break-words text-sm font-semibold\">В работе</h2>",
           "target": [
-            "#column-aa720ca7-1868-4b8e-8143-b03285acdda9"
+            "#column-1c56b318-4b35-418f-a0d4-612953f1bbb9"
           ]
         },
         {
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "column-2db7d771-b3ad-434d-9c13-18f349e4add0",
+              "data": "column-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4",
               "relatedNodes": [],
               "impact": "critical",
               "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -7367,9 +7367,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 id=\"column-2db7d771-b3ad-434d-9c13-18f349e4add0\" class=\"break-words text-sm font-semibold\">Готово</h2>",
+          "html": "<h2 id=\"column-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" class=\"break-words text-sm font-semibold\">Готово</h2>",
           "target": [
-            "#column-2db7d771-b3ad-434d-9c13-18f349e4add0"
+            "#column-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4"
           ]
         }
       ]
@@ -7412,7 +7412,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -7437,7 +7437,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"ef790915-a6ff-4acf-9197-d92bd64d2019\">Продуктовая команда</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"7a6a2a9c-5b93-469d-b18d-caa9ec334d49\">Продуктовая команда</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -8294,7 +8294,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option>",
+          "html": "<option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option>",
           "target": [
             "#context-org > option"
           ]
@@ -8330,7 +8330,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"ef790915-a6ff-4acf-9197-d92bd64d2019\">Продуктовая команда</option>",
+          "html": "<option value=\"7a6a2a9c-5b93-469d-b18d-caa9ec334d49\">Продуктовая команда</option>",
           "target": [
             "#context-ws > option:nth-child(2)"
           ]
@@ -8806,7 +8806,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -8841,7 +8841,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"ef790915-a6ff-4acf-9197-d92bd64d2019\">Продуктовая команда</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"7a6a2a9c-5b93-469d-b18d-caa9ec334d49\">Продуктовая команда</option></select>",
           "target": [
             "#context-ws"
           ]

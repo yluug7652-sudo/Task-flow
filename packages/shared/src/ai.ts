@@ -146,6 +146,12 @@ export const aiActionSchema = z.discriminatedUnion("type", [
     id: z.uuid(),
     type: z.literal("SCHEDULE_BLOCK"),
     taskId: z.uuid().nullable(),
+    /**
+     * Version of the source task when the block was planned (PHASE9 audit fix 3). Apply re-reads the
+     * task and returns 409 AI_STALE if it changed, was completed/canceled, deleted or became
+     * inaccessible. Missing (suggestions stored before the fix) = cannot be verified = stale.
+     */
+    taskVersion: versionSchema.nullable().default(null),
     title,
     startsAt: instant,
     endsAt: instant,

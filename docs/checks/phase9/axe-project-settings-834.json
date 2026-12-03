@@ -13,8 +13,8 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:20:09.716Z",
-  "url": "http://127.0.0.1:3000/projects/471eda3f-f2f1-4a0f-ace2-9a5191a65ac6?org=bfeb95b9-4789-401c-b763-2ce506f6f7db",
+  "timestamp": "2026-12-03T09:23:38.353Z",
+  "url": "http://127.0.0.1:3000/projects/6175141a-3bf2-4036-b16f-ba7c2a0a9059?org=e4d17266-2a5e-4dc8-9098-9409d1801c3a",
   "toolOptions": {
     "runOnly": {
       "type": "tag",
@@ -5878,7 +5878,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -5898,7 +5898,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"ef790915-a6ff-4acf-9197-d92bd64d2019\">Продуктовая команда</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"7a6a2a9c-5b93-469d-b18d-caa9ec334d49\">Продуктовая команда</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -6898,7 +6898,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<label class=\"text-sm font-medium\" for=\"column-name-ff6c761e-3759-4445-8ebf-57b94d81e23e\">Колонка 1</label>",
+          "html": "<label class=\"text-sm font-medium\" for=\"column-name-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\">Колонка 1</label>",
           "target": [
             "li:nth-child(1) > form > fieldset > label:nth-child(1)"
           ]
@@ -6923,9 +6923,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input class=\"control state text-sm\" id=\"column-name-ff6c761e-3759-4445-8ebf-57b94d81e23e\" maxlength=\"80\" required=\"\" value=\"К выполнению\" name=\"name\" style=\"\">",
+          "html": "<input class=\"control state text-sm\" id=\"column-name-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" maxlength=\"80\" required=\"\" value=\"К выполнению\" name=\"name\" style=\"\">",
           "target": [
-            "#column-name-ff6c761e-3759-4445-8ebf-57b94d81e23e"
+            "#column-name-5ea2d254-4a8d-4dd3-aa58-1582a3027af4"
           ]
         },
         {
@@ -6948,7 +6948,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<label class=\"text-sm font-medium\" for=\"column-status-ff6c761e-3759-4445-8ebf-57b94d81e23e\">Статус К выполнению</label>",
+          "html": "<label class=\"text-sm font-medium\" for=\"column-status-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\">Статус К выполнению</label>",
           "target": [
             "li:nth-child(1) > form > fieldset > label:nth-child(3)"
           ]
@@ -6973,9 +6973,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"column-status-ff6c761e-3759-4445-8ebf-57b94d81e23e\" name=\"status\" class=\"control state text-sm\">",
+          "html": "<select id=\"column-status-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" name=\"status\" class=\"control state text-sm\">",
           "target": [
-            "#column-status-ff6c761e-3759-4445-8ebf-57b94d81e23e"
+            "#column-status-5ea2d254-4a8d-4dd3-aa58-1582a3027af4"
           ]
         },
         {
@@ -7023,7 +7023,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<label class=\"text-sm font-medium\" for=\"column-name-aa720ca7-1868-4b8e-8143-b03285acdda9\">Колонка 2</label>",
+          "html": "<label class=\"text-sm font-medium\" for=\"column-name-1c56b318-4b35-418f-a0d4-612953f1bbb9\">Колонка 2</label>",
           "target": [
             "li:nth-child(2) > form > fieldset > label:nth-child(1)"
           ]
@@ -7048,9 +7048,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input class=\"control state text-sm\" id=\"column-name-aa720ca7-1868-4b8e-8143-b03285acdda9\" maxlength=\"80\" required=\"\" value=\"В работе\" name=\"name\" style=\"\">",
+          "html": "<input class=\"control state text-sm\" id=\"column-name-1c56b318-4b35-418f-a0d4-612953f1bbb9\" maxlength=\"80\" required=\"\" value=\"В работе\" name=\"name\" style=\"\">",
           "target": [
-            "#column-name-aa720ca7-1868-4b8e-8143-b03285acdda9"
+            "#column-name-1c56b318-4b35-418f-a0d4-612953f1bbb9"
           ]
         },
         {
@@ -7073,7 +7073,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<label class=\"text-sm font-medium\" for=\"column-status-aa720ca7-1868-4b8e-8143-b03285acdda9\">Статус В работе</label>",
+          "html": "<label class=\"text-sm font-medium\" for=\"column-status-1c56b318-4b35-418f-a0d4-612953f1bbb9\">Статус В работе</label>",
           "target": [
             "li:nth-child(2) > form > fieldset > label:nth-child(3)"
           ]
@@ -7098,9 +7098,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"column-status-aa720ca7-1868-4b8e-8143-b03285acdda9\" name=\"status\" class=\"control state text-sm\">",
+          "html": "<select id=\"column-status-1c56b318-4b35-418f-a0d4-612953f1bbb9\" name=\"status\" class=\"control state text-sm\">",
           "target": [
-            "#column-status-aa720ca7-1868-4b8e-8143-b03285acdda9"
+            "#column-status-1c56b318-4b35-418f-a0d4-612953f1bbb9"
           ]
         },
         {
@@ -7148,7 +7148,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<label class=\"text-sm font-medium\" for=\"column-name-2db7d771-b3ad-434d-9c13-18f349e4add0\">Колонка 3</label>",
+          "html": "<label class=\"text-sm font-medium\" for=\"column-name-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\">Колонка 3</label>",
           "target": [
             "li:nth-child(3) > form > fieldset > label:nth-child(1)"
           ]
@@ -7173,9 +7173,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input class=\"control state text-sm\" id=\"column-name-2db7d771-b3ad-434d-9c13-18f349e4add0\" maxlength=\"80\" required=\"\" value=\"Готово\" name=\"name\" style=\"\">",
+          "html": "<input class=\"control state text-sm\" id=\"column-name-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" maxlength=\"80\" required=\"\" value=\"Готово\" name=\"name\" style=\"\">",
           "target": [
-            "#column-name-2db7d771-b3ad-434d-9c13-18f349e4add0"
+            "#column-name-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4"
           ]
         },
         {
@@ -7198,7 +7198,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<label class=\"text-sm font-medium\" for=\"column-status-2db7d771-b3ad-434d-9c13-18f349e4add0\">Статус Готово</label>",
+          "html": "<label class=\"text-sm font-medium\" for=\"column-status-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\">Статус Готово</label>",
           "target": [
             "li:nth-child(3) > form > fieldset > label:nth-child(3)"
           ]
@@ -7223,9 +7223,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"column-status-2db7d771-b3ad-434d-9c13-18f349e4add0\" name=\"status\" class=\"control state text-sm\">",
+          "html": "<select id=\"column-status-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" name=\"status\" class=\"control state text-sm\">",
           "target": [
-            "#column-status-2db7d771-b3ad-434d-9c13-18f349e4add0"
+            "#column-status-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4"
           ]
         },
         {
@@ -7523,7 +7523,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -7541,7 +7541,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"ef790915-a6ff-4acf-9197-d92bd64d2019\">Продуктовая команда</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"7a6a2a9c-5b93-469d-b18d-caa9ec334d49\">Продуктовая команда</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -7622,7 +7622,7 @@
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "column-name-ff6c761e-3759-4445-8ebf-57b94d81e23e",
+              "data": "column-name-5ea2d254-4a8d-4dd3-aa58-1582a3027af4",
               "relatedNodes": [],
               "impact": "critical",
               "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -7631,16 +7631,16 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input class=\"control state text-sm\" id=\"column-name-ff6c761e-3759-4445-8ebf-57b94d81e23e\" maxlength=\"80\" required=\"\" value=\"К выполнению\" name=\"name\" style=\"\">",
+          "html": "<input class=\"control state text-sm\" id=\"column-name-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" maxlength=\"80\" required=\"\" value=\"К выполнению\" name=\"name\" style=\"\">",
           "target": [
-            "#column-name-ff6c761e-3759-4445-8ebf-57b94d81e23e"
+            "#column-name-5ea2d254-4a8d-4dd3-aa58-1582a3027af4"
           ]
         },
         {
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "column-status-ff6c761e-3759-4445-8ebf-57b94d81e23e",
+              "data": "column-status-5ea2d254-4a8d-4dd3-aa58-1582a3027af4",
               "relatedNodes": [],
               "impact": "critical",
               "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -7649,16 +7649,16 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"column-status-ff6c761e-3759-4445-8ebf-57b94d81e23e\" name=\"status\" class=\"control state text-sm\">",
+          "html": "<select id=\"column-status-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" name=\"status\" class=\"control state text-sm\">",
           "target": [
-            "#column-status-ff6c761e-3759-4445-8ebf-57b94d81e23e"
+            "#column-status-5ea2d254-4a8d-4dd3-aa58-1582a3027af4"
           ]
         },
         {
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "column-name-aa720ca7-1868-4b8e-8143-b03285acdda9",
+              "data": "column-name-1c56b318-4b35-418f-a0d4-612953f1bbb9",
               "relatedNodes": [],
               "impact": "critical",
               "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -7667,16 +7667,16 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input class=\"control state text-sm\" id=\"column-name-aa720ca7-1868-4b8e-8143-b03285acdda9\" maxlength=\"80\" required=\"\" value=\"В работе\" name=\"name\" style=\"\">",
+          "html": "<input class=\"control state text-sm\" id=\"column-name-1c56b318-4b35-418f-a0d4-612953f1bbb9\" maxlength=\"80\" required=\"\" value=\"В работе\" name=\"name\" style=\"\">",
           "target": [
-            "#column-name-aa720ca7-1868-4b8e-8143-b03285acdda9"
+            "#column-name-1c56b318-4b35-418f-a0d4-612953f1bbb9"
           ]
         },
         {
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "column-status-aa720ca7-1868-4b8e-8143-b03285acdda9",
+              "data": "column-status-1c56b318-4b35-418f-a0d4-612953f1bbb9",
               "relatedNodes": [],
               "impact": "critical",
               "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -7685,16 +7685,16 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"column-status-aa720ca7-1868-4b8e-8143-b03285acdda9\" name=\"status\" class=\"control state text-sm\">",
+          "html": "<select id=\"column-status-1c56b318-4b35-418f-a0d4-612953f1bbb9\" name=\"status\" class=\"control state text-sm\">",
           "target": [
-            "#column-status-aa720ca7-1868-4b8e-8143-b03285acdda9"
+            "#column-status-1c56b318-4b35-418f-a0d4-612953f1bbb9"
           ]
         },
         {
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "column-name-2db7d771-b3ad-434d-9c13-18f349e4add0",
+              "data": "column-name-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4",
               "relatedNodes": [],
               "impact": "critical",
               "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -7703,16 +7703,16 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input class=\"control state text-sm\" id=\"column-name-2db7d771-b3ad-434d-9c13-18f349e4add0\" maxlength=\"80\" required=\"\" value=\"Готово\" name=\"name\" style=\"\">",
+          "html": "<input class=\"control state text-sm\" id=\"column-name-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" maxlength=\"80\" required=\"\" value=\"Готово\" name=\"name\" style=\"\">",
           "target": [
-            "#column-name-2db7d771-b3ad-434d-9c13-18f349e4add0"
+            "#column-name-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4"
           ]
         },
         {
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "column-status-2db7d771-b3ad-434d-9c13-18f349e4add0",
+              "data": "column-status-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4",
               "relatedNodes": [],
               "impact": "critical",
               "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -7721,9 +7721,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"column-status-2db7d771-b3ad-434d-9c13-18f349e4add0\" name=\"status\" class=\"control state text-sm\">",
+          "html": "<select id=\"column-status-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" name=\"status\" class=\"control state text-sm\">",
           "target": [
-            "#column-status-2db7d771-b3ad-434d-9c13-18f349e4add0"
+            "#column-status-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4"
           ]
         }
       ]
@@ -7855,7 +7855,7 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium\" for=\"column-name-ff6c761e-3759-4445-8ebf-57b94d81e23e\">Колонка 1</label>",
+                  "html": "<label class=\"text-sm font-medium\" for=\"column-name-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\">Колонка 1</label>",
                   "target": [
                     "li:nth-child(1) > form > fieldset > label:nth-child(1)"
                   ]
@@ -7866,9 +7866,9 @@
             }
           ],
           "impact": null,
-          "html": "<input class=\"control state text-sm\" id=\"column-name-ff6c761e-3759-4445-8ebf-57b94d81e23e\" maxlength=\"80\" required=\"\" value=\"К выполнению\" name=\"name\" style=\"\">",
+          "html": "<input class=\"control state text-sm\" id=\"column-name-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" maxlength=\"80\" required=\"\" value=\"К выполнению\" name=\"name\" style=\"\">",
           "target": [
-            "#column-name-ff6c761e-3759-4445-8ebf-57b94d81e23e"
+            "#column-name-5ea2d254-4a8d-4dd3-aa58-1582a3027af4"
           ]
         },
         {
@@ -7880,7 +7880,7 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium\" for=\"column-status-ff6c761e-3759-4445-8ebf-57b94d81e23e\">Статус К выполнению</label>",
+                  "html": "<label class=\"text-sm font-medium\" for=\"column-status-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\">Статус К выполнению</label>",
                   "target": [
                     "li:nth-child(1) > form > fieldset > label:nth-child(3)"
                   ]
@@ -7891,9 +7891,9 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"column-status-ff6c761e-3759-4445-8ebf-57b94d81e23e\" name=\"status\" class=\"control state text-sm\">",
+          "html": "<select id=\"column-status-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" name=\"status\" class=\"control state text-sm\">",
           "target": [
-            "#column-status-ff6c761e-3759-4445-8ebf-57b94d81e23e"
+            "#column-status-5ea2d254-4a8d-4dd3-aa58-1582a3027af4"
           ]
         },
         {
@@ -7905,7 +7905,7 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium\" for=\"column-name-aa720ca7-1868-4b8e-8143-b03285acdda9\">Колонка 2</label>",
+                  "html": "<label class=\"text-sm font-medium\" for=\"column-name-1c56b318-4b35-418f-a0d4-612953f1bbb9\">Колонка 2</label>",
                   "target": [
                     "li:nth-child(2) > form > fieldset > label:nth-child(1)"
                   ]
@@ -7916,9 +7916,9 @@
             }
           ],
           "impact": null,
-          "html": "<input class=\"control state text-sm\" id=\"column-name-aa720ca7-1868-4b8e-8143-b03285acdda9\" maxlength=\"80\" required=\"\" value=\"В работе\" name=\"name\" style=\"\">",
+          "html": "<input class=\"control state text-sm\" id=\"column-name-1c56b318-4b35-418f-a0d4-612953f1bbb9\" maxlength=\"80\" required=\"\" value=\"В работе\" name=\"name\" style=\"\">",
           "target": [
-            "#column-name-aa720ca7-1868-4b8e-8143-b03285acdda9"
+            "#column-name-1c56b318-4b35-418f-a0d4-612953f1bbb9"
           ]
         },
         {
@@ -7930,7 +7930,7 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium\" for=\"column-status-aa720ca7-1868-4b8e-8143-b03285acdda9\">Статус В работе</label>",
+                  "html": "<label class=\"text-sm font-medium\" for=\"column-status-1c56b318-4b35-418f-a0d4-612953f1bbb9\">Статус В работе</label>",
                   "target": [
                     "li:nth-child(2) > form > fieldset > label:nth-child(3)"
                   ]
@@ -7941,9 +7941,9 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"column-status-aa720ca7-1868-4b8e-8143-b03285acdda9\" name=\"status\" class=\"control state text-sm\">",
+          "html": "<select id=\"column-status-1c56b318-4b35-418f-a0d4-612953f1bbb9\" name=\"status\" class=\"control state text-sm\">",
           "target": [
-            "#column-status-aa720ca7-1868-4b8e-8143-b03285acdda9"
+            "#column-status-1c56b318-4b35-418f-a0d4-612953f1bbb9"
           ]
         },
         {
@@ -7955,7 +7955,7 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium\" for=\"column-name-2db7d771-b3ad-434d-9c13-18f349e4add0\">Колонка 3</label>",
+                  "html": "<label class=\"text-sm font-medium\" for=\"column-name-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\">Колонка 3</label>",
                   "target": [
                     "li:nth-child(3) > form > fieldset > label:nth-child(1)"
                   ]
@@ -7966,9 +7966,9 @@
             }
           ],
           "impact": null,
-          "html": "<input class=\"control state text-sm\" id=\"column-name-2db7d771-b3ad-434d-9c13-18f349e4add0\" maxlength=\"80\" required=\"\" value=\"Готово\" name=\"name\" style=\"\">",
+          "html": "<input class=\"control state text-sm\" id=\"column-name-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" maxlength=\"80\" required=\"\" value=\"Готово\" name=\"name\" style=\"\">",
           "target": [
-            "#column-name-2db7d771-b3ad-434d-9c13-18f349e4add0"
+            "#column-name-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4"
           ]
         },
         {
@@ -7980,7 +7980,7 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium\" for=\"column-status-2db7d771-b3ad-434d-9c13-18f349e4add0\">Статус Готово</label>",
+                  "html": "<label class=\"text-sm font-medium\" for=\"column-status-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\">Статус Готово</label>",
                   "target": [
                     "li:nth-child(3) > form > fieldset > label:nth-child(3)"
                   ]
@@ -7991,9 +7991,9 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"column-status-2db7d771-b3ad-434d-9c13-18f349e4add0\" name=\"status\" class=\"control state text-sm\">",
+          "html": "<select id=\"column-status-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" name=\"status\" class=\"control state text-sm\">",
           "target": [
-            "#column-status-2db7d771-b3ad-434d-9c13-18f349e4add0"
+            "#column-status-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4"
           ]
         }
       ]
@@ -8211,7 +8211,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium\" for=\"column-name-ff6c761e-3759-4445-8ebf-57b94d81e23e\">Колонка 1</label>",
+                  "html": "<label class=\"text-sm font-medium\" for=\"column-name-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\">Колонка 1</label>",
                   "target": [
                     "li:nth-child(1) > form > fieldset > label:nth-child(1)"
                   ]
@@ -8232,9 +8232,9 @@
             }
           ],
           "impact": null,
-          "html": "<input class=\"control state text-sm\" id=\"column-name-ff6c761e-3759-4445-8ebf-57b94d81e23e\" maxlength=\"80\" required=\"\" value=\"К выполнению\" name=\"name\" style=\"\">",
+          "html": "<input class=\"control state text-sm\" id=\"column-name-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" maxlength=\"80\" required=\"\" value=\"К выполнению\" name=\"name\" style=\"\">",
           "target": [
-            "#column-name-ff6c761e-3759-4445-8ebf-57b94d81e23e"
+            "#column-name-5ea2d254-4a8d-4dd3-aa58-1582a3027af4"
           ]
         },
         {
@@ -8246,7 +8246,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium\" for=\"column-name-aa720ca7-1868-4b8e-8143-b03285acdda9\">Колонка 2</label>",
+                  "html": "<label class=\"text-sm font-medium\" for=\"column-name-1c56b318-4b35-418f-a0d4-612953f1bbb9\">Колонка 2</label>",
                   "target": [
                     "li:nth-child(2) > form > fieldset > label:nth-child(1)"
                   ]
@@ -8267,9 +8267,9 @@
             }
           ],
           "impact": null,
-          "html": "<input class=\"control state text-sm\" id=\"column-name-aa720ca7-1868-4b8e-8143-b03285acdda9\" maxlength=\"80\" required=\"\" value=\"В работе\" name=\"name\" style=\"\">",
+          "html": "<input class=\"control state text-sm\" id=\"column-name-1c56b318-4b35-418f-a0d4-612953f1bbb9\" maxlength=\"80\" required=\"\" value=\"В работе\" name=\"name\" style=\"\">",
           "target": [
-            "#column-name-aa720ca7-1868-4b8e-8143-b03285acdda9"
+            "#column-name-1c56b318-4b35-418f-a0d4-612953f1bbb9"
           ]
         },
         {
@@ -8281,7 +8281,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium\" for=\"column-name-2db7d771-b3ad-434d-9c13-18f349e4add0\">Колонка 3</label>",
+                  "html": "<label class=\"text-sm font-medium\" for=\"column-name-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\">Колонка 3</label>",
                   "target": [
                     "li:nth-child(3) > form > fieldset > label:nth-child(1)"
                   ]
@@ -8302,9 +8302,9 @@
             }
           ],
           "impact": null,
-          "html": "<input class=\"control state text-sm\" id=\"column-name-2db7d771-b3ad-434d-9c13-18f349e4add0\" maxlength=\"80\" required=\"\" value=\"Готово\" name=\"name\" style=\"\">",
+          "html": "<input class=\"control state text-sm\" id=\"column-name-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" maxlength=\"80\" required=\"\" value=\"Готово\" name=\"name\" style=\"\">",
           "target": [
-            "#column-name-2db7d771-b3ad-434d-9c13-18f349e4add0"
+            "#column-name-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4"
           ]
         }
       ]
@@ -8928,7 +8928,7 @@
           "impact": null,
           "html": "<option value=\"BACKLOG\">Запланировано</option>",
           "target": [
-            "#column-status-ff6c761e-3759-4445-8ebf-57b94d81e23e > option[value=\"BACKLOG\"]"
+            "#column-status-5ea2d254-4a8d-4dd3-aa58-1582a3027af4 > option[value=\"BACKLOG\"]"
           ]
         },
         {
@@ -8946,7 +8946,7 @@
           "impact": null,
           "html": "<option value=\"TODO\" selected=\"\">К выполнению</option>",
           "target": [
-            "#column-status-ff6c761e-3759-4445-8ebf-57b94d81e23e > option[value=\"TODO\"]"
+            "#column-status-5ea2d254-4a8d-4dd3-aa58-1582a3027af4 > option[value=\"TODO\"]"
           ]
         },
         {
@@ -8964,7 +8964,7 @@
           "impact": null,
           "html": "<option value=\"IN_PROGRESS\">В работе</option>",
           "target": [
-            "#column-status-ff6c761e-3759-4445-8ebf-57b94d81e23e > option[value=\"IN_PROGRESS\"]"
+            "#column-status-5ea2d254-4a8d-4dd3-aa58-1582a3027af4 > option[value=\"IN_PROGRESS\"]"
           ]
         },
         {
@@ -8982,7 +8982,7 @@
           "impact": null,
           "html": "<option value=\"DONE\">Готово</option>",
           "target": [
-            "#column-status-ff6c761e-3759-4445-8ebf-57b94d81e23e > option[value=\"DONE\"]"
+            "#column-status-5ea2d254-4a8d-4dd3-aa58-1582a3027af4 > option[value=\"DONE\"]"
           ]
         },
         {
@@ -9000,7 +9000,7 @@
           "impact": null,
           "html": "<option value=\"CANCELED\">Отменено</option>",
           "target": [
-            "#column-status-ff6c761e-3759-4445-8ebf-57b94d81e23e > option[value=\"CANCELED\"]"
+            "#column-status-5ea2d254-4a8d-4dd3-aa58-1582a3027af4 > option[value=\"CANCELED\"]"
           ]
         },
         {
@@ -9090,7 +9090,7 @@
           "impact": null,
           "html": "<option value=\"BACKLOG\">Запланировано</option>",
           "target": [
-            "#column-status-aa720ca7-1868-4b8e-8143-b03285acdda9 > option[value=\"BACKLOG\"]"
+            "#column-status-1c56b318-4b35-418f-a0d4-612953f1bbb9 > option[value=\"BACKLOG\"]"
           ]
         },
         {
@@ -9108,7 +9108,7 @@
           "impact": null,
           "html": "<option value=\"TODO\">К выполнению</option>",
           "target": [
-            "#column-status-aa720ca7-1868-4b8e-8143-b03285acdda9 > option[value=\"TODO\"]"
+            "#column-status-1c56b318-4b35-418f-a0d4-612953f1bbb9 > option[value=\"TODO\"]"
           ]
         },
         {
@@ -9126,7 +9126,7 @@
           "impact": null,
           "html": "<option value=\"IN_PROGRESS\" selected=\"\">В работе</option>",
           "target": [
-            "#column-status-aa720ca7-1868-4b8e-8143-b03285acdda9 > option[value=\"IN_PROGRESS\"]"
+            "#column-status-1c56b318-4b35-418f-a0d4-612953f1bbb9 > option[value=\"IN_PROGRESS\"]"
           ]
         },
         {
@@ -9144,7 +9144,7 @@
           "impact": null,
           "html": "<option value=\"DONE\">Готово</option>",
           "target": [
-            "#column-status-aa720ca7-1868-4b8e-8143-b03285acdda9 > option[value=\"DONE\"]"
+            "#column-status-1c56b318-4b35-418f-a0d4-612953f1bbb9 > option[value=\"DONE\"]"
           ]
         },
         {
@@ -9162,7 +9162,7 @@
           "impact": null,
           "html": "<option value=\"CANCELED\">Отменено</option>",
           "target": [
-            "#column-status-aa720ca7-1868-4b8e-8143-b03285acdda9 > option[value=\"CANCELED\"]"
+            "#column-status-1c56b318-4b35-418f-a0d4-612953f1bbb9 > option[value=\"CANCELED\"]"
           ]
         },
         {
@@ -9252,7 +9252,7 @@
           "impact": null,
           "html": "<option value=\"BACKLOG\">Запланировано</option>",
           "target": [
-            "#column-status-2db7d771-b3ad-434d-9c13-18f349e4add0 > option[value=\"BACKLOG\"]"
+            "#column-status-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4 > option[value=\"BACKLOG\"]"
           ]
         },
         {
@@ -9270,7 +9270,7 @@
           "impact": null,
           "html": "<option value=\"TODO\">К выполнению</option>",
           "target": [
-            "#column-status-2db7d771-b3ad-434d-9c13-18f349e4add0 > option[value=\"TODO\"]"
+            "#column-status-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4 > option[value=\"TODO\"]"
           ]
         },
         {
@@ -9288,7 +9288,7 @@
           "impact": null,
           "html": "<option value=\"IN_PROGRESS\">В работе</option>",
           "target": [
-            "#column-status-2db7d771-b3ad-434d-9c13-18f349e4add0 > option[value=\"IN_PROGRESS\"]"
+            "#column-status-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4 > option[value=\"IN_PROGRESS\"]"
           ]
         },
         {
@@ -9306,7 +9306,7 @@
           "impact": null,
           "html": "<option value=\"DONE\" selected=\"\">Готово</option>",
           "target": [
-            "#column-status-2db7d771-b3ad-434d-9c13-18f349e4add0 > option[value=\"DONE\"]"
+            "#column-status-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4 > option[value=\"DONE\"]"
           ]
         },
         {
@@ -9324,7 +9324,7 @@
           "impact": null,
           "html": "<option value=\"CANCELED\">Отменено</option>",
           "target": [
-            "#column-status-2db7d771-b3ad-434d-9c13-18f349e4add0 > option[value=\"CANCELED\"]"
+            "#column-status-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4 > option[value=\"CANCELED\"]"
           ]
         },
         {
@@ -9520,7 +9520,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium\" for=\"column-status-ff6c761e-3759-4445-8ebf-57b94d81e23e\">Статус К выполнению</label>",
+                  "html": "<label class=\"text-sm font-medium\" for=\"column-status-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\">Статус К выполнению</label>",
                   "target": [
                     "li:nth-child(1) > form > fieldset > label:nth-child(3)"
                   ]
@@ -9541,9 +9541,9 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"column-status-ff6c761e-3759-4445-8ebf-57b94d81e23e\" name=\"status\" class=\"control state text-sm\">",
+          "html": "<select id=\"column-status-5ea2d254-4a8d-4dd3-aa58-1582a3027af4\" name=\"status\" class=\"control state text-sm\">",
           "target": [
-            "#column-status-ff6c761e-3759-4445-8ebf-57b94d81e23e"
+            "#column-status-5ea2d254-4a8d-4dd3-aa58-1582a3027af4"
           ]
         },
         {
@@ -9555,7 +9555,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium\" for=\"column-status-aa720ca7-1868-4b8e-8143-b03285acdda9\">Статус В работе</label>",
+                  "html": "<label class=\"text-sm font-medium\" for=\"column-status-1c56b318-4b35-418f-a0d4-612953f1bbb9\">Статус В работе</label>",
                   "target": [
                     "li:nth-child(2) > form > fieldset > label:nth-child(3)"
                   ]
@@ -9576,9 +9576,9 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"column-status-aa720ca7-1868-4b8e-8143-b03285acdda9\" name=\"status\" class=\"control state text-sm\">",
+          "html": "<select id=\"column-status-1c56b318-4b35-418f-a0d4-612953f1bbb9\" name=\"status\" class=\"control state text-sm\">",
           "target": [
-            "#column-status-aa720ca7-1868-4b8e-8143-b03285acdda9"
+            "#column-status-1c56b318-4b35-418f-a0d4-612953f1bbb9"
           ]
         },
         {
@@ -9590,7 +9590,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium\" for=\"column-status-2db7d771-b3ad-434d-9c13-18f349e4add0\">Статус Готово</label>",
+                  "html": "<label class=\"text-sm font-medium\" for=\"column-status-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\">Статус Готово</label>",
                   "target": [
                     "li:nth-child(3) > form > fieldset > label:nth-child(3)"
                   ]
@@ -9611,9 +9611,9 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"column-status-2db7d771-b3ad-434d-9c13-18f349e4add0\" name=\"status\" class=\"control state text-sm\">",
+          "html": "<select id=\"column-status-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4\" name=\"status\" class=\"control state text-sm\">",
           "target": [
-            "#column-status-2db7d771-b3ad-434d-9c13-18f349e4add0"
+            "#column-status-d7bfb62a-2de7-4a5d-8e06-7e488ecf56d4"
           ]
         }
       ]

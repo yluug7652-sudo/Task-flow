@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:21:14.347Z",
+  "timestamp": "2026-12-03T09:24:43.232Z",
   "url": "http://127.0.0.1:3000/notifications",
   "toolOptions": {
     "runOnly": {
@@ -4572,7 +4572,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"38135b48-9fcc-49bc-bd79-45460e6234cd\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"b2d682d6-4e53-4e23-a0d2-e65c22f6ed83\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -4942,7 +4942,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"mt-1 text-xs text-subtle\">Комментарий · <time datetime=\"2026-12-03T08:21:11.948Z\" title=\"03.12.2026, 08:21:11\">только что</time></p>",
+          "html": "<p class=\"mt-1 text-xs text-subtle\">Комментарий · <time datetime=\"2026-12-03T09:24:40.872Z\" title=\"03.12.2026, 09:24:40\">только что</time></p>",
           "target": [
             ".mt-1"
           ]
@@ -4967,7 +4967,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<time datetime=\"2026-12-03T08:21:11.948Z\" title=\"03.12.2026, 08:21:11\">только что</time>",
+          "html": "<time datetime=\"2026-12-03T09:24:40.872Z\" title=\"03.12.2026, 09:24:40\">только что</time>",
           "target": [
             "time"
           ]
@@ -5192,7 +5192,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"38135b48-9fcc-49bc-bd79-45460e6234cd\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"b2d682d6-4e53-4e23-a0d2-e65c22f6ed83\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]

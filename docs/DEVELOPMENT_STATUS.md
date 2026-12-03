@@ -2,8 +2,32 @@
 
 ## Текущее состояние
 PHASE0–8 — завершены (PHASE0–5 одобрены, PHASE7 и PHASE8 подтверждены пользователем словом «продолжи»).
-**PHASE9 — TASKFLOW AI: реализована и проверена** на ветке `feat/phase9` (ожидает подтверждения пользователя).
+**PHASE9 — TASKFLOW AI: реализована и проверена** на ветке `feat/phase9`; замечания финального аудита (FIX 1–3)
+исправлены и проверены полным регрессом (`docs/checks/phase9/audit-fixes/`). Ожидает подтверждения пользователя.
 **PHASE10–14 — pending, не начаты.** PHASE10 начинается только после отдельного подтверждения.
+
+## PHASE9 — FINAL AUDIT FIXES (поверх `895b950`)
+
+### Исправлено
+- FIX 1 — резервы квоты/бюджета (`ai-usage.service.ts`, `ai.service.ts`, `ai.config.ts`): строка PENDING хранит ожидаемые
+  токены (оценка промпта + `AI_MAX_OUTPUT_TOKENS`) и стоимость; проверки месяца/дня/бюджета считают резервы параллельных
+  запросов; `finish()` заменяет оценку фактическим расходом (идемпотентно); зависшие резервы истекают по
+  `AI_RESERVATION_TTL_SECONDS` (60–3600, по умолчанию 300) → `FAILED/RESERVATION_EXPIRED`. Без новой миграции.
+- FIX 2 — `ai-provider.ts`: `readBodyCapped()` читает тело потоком, ≤256 КБ, при превышении прекращает чтение и отменяет
+  поток → `BAD_RESPONSE` без повтора; чтение тела ограничено тем же таймаутом попытки (зависшее тело → TIMEOUT + повтор);
+  тела ошибок отменяются непрочитанными.
+- FIX 3 — `SCHEDULE_BLOCK.taskVersion` (shared, nullable для старых предложений); apply: `FOR SHARE` на задаче,
+  `TasksService.find`, статус DONE/CANCELED, версия, проект → `409 AI_STALE`; всё в одной транзакции.
+
+### Проверки — `docs/checks/phase9/audit-fixes/results.tsv` (реальные exit codes, все 0)
+prisma validate, generate, migrate status, миграции на чистой БД (9/9), shared build, typegen, typecheck, lint,
+unit 146 (shared 63, API 42 — в т.ч. 8 новых `ai-stream.test.cjs`, web 41), PostgreSQL integration 134 (11 новых
+`ai-audit-fixes.test.cjs` + 123 прежних), production build, services smoke, redis ping, Playwright E2E 37, git diff --check,
+secret-scan. Подробности по каждой команде — `docs/checks/phase9/audit-fixes/README.md`.
+
+### Ограничения
+Реальный LLM-провайдер не проверялся (тест-двойник `scripts/ai-provider-stub.cjs` и injected fetch). Оценка резерва
+эвристическая; зависший резерв держит квоту до TTL. E2E перезаписали скриншоты/axe JSON PHASE9 в `docs/checks/phase9/`.
 
 ## PHASE9 — TASKFLOW AI
 

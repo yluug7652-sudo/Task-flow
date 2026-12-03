@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:20:32.582Z",
+  "timestamp": "2026-12-03T09:24:01.107Z",
   "url": "http://127.0.0.1:3000/calendar",
   "toolOptions": {
     "runOnly": {
@@ -2585,7 +2585,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#calendar-org"
           ]
@@ -3635,7 +3635,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"calendar-workspace\" name=\"workspaceId\" class=\"control text-sm w-full\" required=\"\"><option value=\"2cc1d762-f2fb-4c82-8684-7cacbe01bb1c\">Команда календаря</option></select>",
+          "html": "<select id=\"calendar-workspace\" name=\"workspaceId\" class=\"control text-sm w-full\" required=\"\"><option value=\"58cffaae-1b19-4ef5-bf42-6ced07cf3110\">Команда календаря</option></select>",
           "target": [
             "#calendar-workspace"
           ]
@@ -3810,7 +3810,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input class=\"control state text-sm\" id=\"calendar-start\" required=\"\" type=\"datetime-local\" value=\"2026-12-03T09:20\" name=\"startsAt\">",
+          "html": "<input class=\"control state text-sm\" id=\"calendar-start\" required=\"\" type=\"datetime-local\" value=\"2026-12-03T10:24\" name=\"startsAt\">",
           "target": [
             "#calendar-start"
           ]
@@ -3860,7 +3860,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input class=\"control state text-sm\" id=\"calendar-end\" required=\"\" type=\"datetime-local\" value=\"2026-12-03T10:20\" name=\"endsAt\">",
+          "html": "<input class=\"control state text-sm\" id=\"calendar-end\" required=\"\" type=\"datetime-local\" value=\"2026-12-03T11:24\" name=\"endsAt\">",
           "target": [
             "#calendar-end"
           ]
@@ -4160,7 +4160,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -4178,7 +4178,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"2cc1d762-f2fb-4c82-8684-7cacbe01bb1c\">Команда календаря</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"58cffaae-1b19-4ef5-bf42-6ced07cf3110\">Команда календаря</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -4214,7 +4214,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#calendar-org"
           ]
@@ -4376,7 +4376,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"calendar-workspace\" name=\"workspaceId\" class=\"control text-sm w-full\" required=\"\"><option value=\"2cc1d762-f2fb-4c82-8684-7cacbe01bb1c\">Команда календаря</option></select>",
+          "html": "<select id=\"calendar-workspace\" name=\"workspaceId\" class=\"control text-sm w-full\" required=\"\"><option value=\"58cffaae-1b19-4ef5-bf42-6ced07cf3110\">Команда календаря</option></select>",
           "target": [
             "#calendar-workspace"
           ]
@@ -4430,7 +4430,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input class=\"control state text-sm\" id=\"calendar-start\" required=\"\" type=\"datetime-local\" value=\"2026-12-03T09:20\" name=\"startsAt\">",
+          "html": "<input class=\"control state text-sm\" id=\"calendar-start\" required=\"\" type=\"datetime-local\" value=\"2026-12-03T10:24\" name=\"startsAt\">",
           "target": [
             "#calendar-start"
           ]
@@ -4448,7 +4448,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input class=\"control state text-sm\" id=\"calendar-end\" required=\"\" type=\"datetime-local\" value=\"2026-12-03T10:20\" name=\"endsAt\">",
+          "html": "<input class=\"control state text-sm\" id=\"calendar-end\" required=\"\" type=\"datetime-local\" value=\"2026-12-03T11:24\" name=\"endsAt\">",
           "target": [
             "#calendar-end"
           ]
@@ -4615,7 +4615,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"calendar-workspace\" name=\"workspaceId\" class=\"control text-sm w-full\" required=\"\"><option value=\"2cc1d762-f2fb-4c82-8684-7cacbe01bb1c\">Команда календаря</option></select>",
+          "html": "<select id=\"calendar-workspace\" name=\"workspaceId\" class=\"control text-sm w-full\" required=\"\"><option value=\"58cffaae-1b19-4ef5-bf42-6ced07cf3110\">Команда календаря</option></select>",
           "target": [
             "#calendar-workspace"
           ]
@@ -4690,7 +4690,7 @@
             }
           ],
           "impact": null,
-          "html": "<input class=\"control state text-sm\" id=\"calendar-start\" required=\"\" type=\"datetime-local\" value=\"2026-12-03T09:20\" name=\"startsAt\">",
+          "html": "<input class=\"control state text-sm\" id=\"calendar-start\" required=\"\" type=\"datetime-local\" value=\"2026-12-03T10:24\" name=\"startsAt\">",
           "target": [
             "#calendar-start"
           ]
@@ -4715,7 +4715,7 @@
             }
           ],
           "impact": null,
-          "html": "<input class=\"control state text-sm\" id=\"calendar-end\" required=\"\" type=\"datetime-local\" value=\"2026-12-03T10:20\" name=\"endsAt\">",
+          "html": "<input class=\"control state text-sm\" id=\"calendar-end\" required=\"\" type=\"datetime-local\" value=\"2026-12-03T11:24\" name=\"endsAt\">",
           "target": [
             "#calendar-end"
           ]
@@ -5256,7 +5256,7 @@
             }
           ],
           "impact": null,
-          "html": "<input class=\"control state text-sm\" id=\"calendar-start\" required=\"\" type=\"datetime-local\" value=\"2026-12-03T09:20\" name=\"startsAt\">",
+          "html": "<input class=\"control state text-sm\" id=\"calendar-start\" required=\"\" type=\"datetime-local\" value=\"2026-12-03T10:24\" name=\"startsAt\">",
           "target": [
             "#calendar-start"
           ]
@@ -5291,7 +5291,7 @@
             }
           ],
           "impact": null,
-          "html": "<input class=\"control state text-sm\" id=\"calendar-end\" required=\"\" type=\"datetime-local\" value=\"2026-12-03T10:20\" name=\"endsAt\">",
+          "html": "<input class=\"control state text-sm\" id=\"calendar-end\" required=\"\" type=\"datetime-local\" value=\"2026-12-03T11:24\" name=\"endsAt\">",
           "target": [
             "#calendar-end"
           ]
@@ -5758,7 +5758,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"2cc1d762-f2fb-4c82-8684-7cacbe01bb1c\">Команда календаря</option>",
+          "html": "<option value=\"58cffaae-1b19-4ef5-bf42-6ced07cf3110\">Команда календаря</option>",
           "target": [
             "#calendar-workspace > option"
           ]
@@ -6144,7 +6144,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"calendar-workspace\" name=\"workspaceId\" class=\"control text-sm w-full\" required=\"\"><option value=\"2cc1d762-f2fb-4c82-8684-7cacbe01bb1c\">Команда календаря</option></select>",
+          "html": "<select id=\"calendar-workspace\" name=\"workspaceId\" class=\"control text-sm w-full\" required=\"\"><option value=\"58cffaae-1b19-4ef5-bf42-6ced07cf3110\">Команда календаря</option></select>",
           "target": [
             "#calendar-workspace"
           ]
@@ -6307,13 +6307,13 @@
                   ]
                 },
                 {
-                  "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option></select>",
+                  "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option></select>",
                   "target": [
                     "#context-org"
                   ]
                 },
                 {
-                  "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"2cc1d762-f2fb-4c82-8684-7cacbe01bb1c\">Команда календаря</option></select>",
+                  "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"58cffaae-1b19-4ef5-bf42-6ced07cf3110\">Команда календаря</option></select>",
                   "target": [
                     "#context-ws"
                   ]
@@ -6507,7 +6507,7 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option></select>",
+                  "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option></select>",
                   "target": [
                     "#calendar-org"
                   ]
@@ -6639,9 +6639,9 @@
                   ]
                 },
                 {
-                  "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-03T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+                  "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-03T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
                   "target": [
-                    "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-03T10\\:00\\:00\\.000Z"
+                    "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-03T10\\:00\\:00\\.000Z"
                   ]
                 },
                 {
@@ -6651,9 +6651,9 @@
                   ]
                 },
                 {
-                  "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-04T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+                  "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-04T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
                   "target": [
-                    "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-04T10\\:00\\:00\\.000Z"
+                    "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-04T10\\:00\\:00\\.000Z"
                   ]
                 },
                 {
@@ -6663,9 +6663,9 @@
                   ]
                 },
                 {
-                  "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-05T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+                  "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-05T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
                   "target": [
-                    "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-05T10\\:00\\:00\\.000Z"
+                    "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-05T10\\:00\\:00\\.000Z"
                   ]
                 },
                 {
@@ -6675,9 +6675,9 @@
                   ]
                 },
                 {
-                  "html": "<button id=\"calendar-handle-EVENT:f4c91617-b04c-40b2-9e56-3b8f4b479ec0:2026-12-06T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
+                  "html": "<button id=\"calendar-handle-EVENT:876f4986-cbb8-4b15-b00f-3ad6fdf69831:2026-12-06T10:00:00.000Z\" class=\"calendar-drag\" aria-label=\"Переместить: Редакционная встреча\" aria-describedby=\"calendar-drag-help\" aria-pressed=\"false\">",
                   "target": [
-                    "#calendar-handle-EVENT\\:f4c91617-b04c-40b2-9e56-3b8f4b479ec0\\:2026-12-06T10\\:00\\:00\\.000Z"
+                    "#calendar-handle-EVENT\\:876f4986-cbb8-4b15-b00f-3ad6fdf69831\\:2026-12-06T10\\:00\\:00\\.000Z"
                   ]
                 }
               ],
@@ -6809,7 +6809,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ],
@@ -6859,7 +6859,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"2cc1d762-f2fb-4c82-8684-7cacbe01bb1c\">Команда календаря</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"58cffaae-1b19-4ef5-bf42-6ced07cf3110\">Команда календаря</option></select>",
           "target": [
             "#context-ws"
           ],

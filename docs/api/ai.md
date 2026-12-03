@@ -29,13 +29,20 @@ Redis-лимиты по IP и пользователю, единый конве�
 
 ## Типы действий (`aiActionSchema`, строгие; типа «удалить» нет)
 `CREATE_TASK {title, description, priority, dueAt, projectId}` · `CREATE_SUBTASK {taskId, taskVersion, title, estimateMinutes}` ·
-`UPDATE_PRIORITY {taskId, taskVersion, taskTitle, from, to, reasons}` · `SCHEDULE_BLOCK {taskId, title, startsAt, endsAt, timeZone, workspaceId, projectId}`.
+`UPDATE_PRIORITY {taskId, taskVersion, taskTitle, from, to, reasons}` · `SCHEDULE_BLOCK {taskId, taskVersion, title, startsAt, endsAt, timeZone, workspaceId, projectId}` (`taskVersion` — версия исходной задачи на момент генерации; `null` только у старых предложений).
 
 ## Apply
 Одна транзакция с `FOR UPDATE` на предложении: только автор, только `PENDING` и не истёкшее (`AI_SUGGESTION_TTL_MINUTES`),
 только действия из предложения (`UNKNOWN_ACTION`), новое название — только для создаваемых объектов (`TITLE_NOT_EDITABLE`).
 Каждое действие идёт через существующий сервис (TasksService / ProjectsService / CalendarService) с теми же правами, версиями,
 аудитом и outbox. Любая ошибка откатывает всё; конфликт версии → `409 AI_STALE`. Повтор → `409 AI_SUGGESTION_CLOSED`.
+
+`SCHEDULE_BLOCK` с `taskId` (аудит-фикс 3): перед созданием события строка задачи блокируется `FOR SHARE` (до конца
+транзакции её нельзя изменить/удалить параллельно), затем доступ проверяется через `TasksService.find` (те же права
+workspace/project). `409 AI_STALE`, если задача удалена или недоступна, имеет статус `DONE`/`CANCELED`, её `version`
+не равна `taskVersion` действия (или `taskVersion` отсутствует — старое предложение), либо задача перенесена в другой
+проект. Проверки и создание событий — в одной транзакции: при отказе любого действия ничего не создаётся, предложение
+остаётся `PENDING`, аудит не пишется.
 
 ## Причины ошибок (`reason`)
 | HTTP | reason | Когда |
@@ -53,5 +60,15 @@ Redis-лимиты по IP и пользователю, единый конве�
 ## Лимиты тарифов (`aiPlanLimits`, packages/shared/src/ai.ts)
 FREE 30 запросов/60K токенов в месяц, 10 на участника в день; PRO 300/600K/40; TEAM 1500/3M/80; BUSINESS 6000/12M/200.
 Тариф берётся из `Subscription` (ACTIVE/TRIALING), иначе FREE. Коммерческие тарифы — PHASE 11.
-Учитываются только вызовы модели (`AIUsage.provider <> 'rules'`, статусы PENDING/SUCCEEDED); резерв строки PENDING —
-под advisory lock организации, поэтому параллельные запросы не превышают лимит.
+Учитываются только вызовы модели (`AIUsage.provider <> 'rules'`).
+
+Резервирование (аудит-фикс 1): `reserve()` под advisory lock организации создаёт строку `PENDING`, в которой уже записан
+ОЖИДАЕМЫЙ расход — оценка входных токенов реального промпта (UTF-8 байты / 3 + 16, завышенная оценка) + жёсткий потолок
+вывода `AI_MAX_OUTPUT_TOKENS` и их стоимость. Все проверки (запросы/токены в месяц, дневной лимит участника, бюджет)
+считают завершённый расход ПЛЮС резервы незавершённых запросов, поэтому параллельные запросы не могут превысить лимит:
+запрос допускается, только если его собственная оценка ещё помещается. После ответа провайдера `finish()` заменяет оценку
+фактическими токенами/стоимостью (SUCCEEDED) или фактическим расходом ошибки (FAILED, обычно 0) — резерв освобождается.
+Бюджет учитывает и стоимость FAILED-вызовов. Резерв старше `AI_RESERVATION_TTL_SECONDS` (60–3600, по умолчанию 300;
+минимум больше максимального общего дедлайна 35 с) перестаёт учитываться сразу и при следующем `reserve()` переводится
+в `FAILED`/`RESERVATION_EXPIRED` с нулевым расходом; поздний ответ всё равно записывает фактический расход (идемпотентно).
+Квоты и учёт — внутри `withOrganization` (FORCE RLS).

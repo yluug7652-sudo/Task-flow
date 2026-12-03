@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:20:22.090Z",
+  "timestamp": "2026-12-03T09:23:50.814Z",
   "url": "http://127.0.0.1:3000/calendar",
   "toolOptions": {
     "runOnly": {
@@ -5125,7 +5125,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -5175,7 +5175,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"2cc1d762-f2fb-4c82-8684-7cacbe01bb1c\">Команда календаря</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"58cffaae-1b19-4ef5-bf42-6ced07cf3110\">Команда календаря</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -5950,7 +5950,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#calendar-org"
           ]
@@ -6550,7 +6550,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -6568,7 +6568,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"2cc1d762-f2fb-4c82-8684-7cacbe01bb1c\">Команда календаря</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"58cffaae-1b19-4ef5-bf42-6ced07cf3110\">Команда календаря</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -6604,7 +6604,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#calendar-org"
           ]
@@ -6703,7 +6703,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -6728,7 +6728,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"2cc1d762-f2fb-4c82-8684-7cacbe01bb1c\">Команда календаря</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"58cffaae-1b19-4ef5-bf42-6ced07cf3110\">Команда календаря</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -6753,7 +6753,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#calendar-org"
           ]
@@ -7549,7 +7549,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option>",
+          "html": "<option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option>",
           "target": [
             "#context-org > option"
           ]
@@ -7585,7 +7585,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"2cc1d762-f2fb-4c82-8684-7cacbe01bb1c\">Команда календаря</option>",
+          "html": "<option value=\"58cffaae-1b19-4ef5-bf42-6ced07cf3110\">Команда календаря</option>",
           "target": [
             "#context-ws > option:nth-child(2)"
           ]
@@ -7675,7 +7675,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option>",
+          "html": "<option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option>",
           "target": [
             "#calendar-org > option"
           ]
@@ -15459,7 +15459,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -15494,7 +15494,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"2cc1d762-f2fb-4c82-8684-7cacbe01bb1c\">Команда календаря</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"58cffaae-1b19-4ef5-bf42-6ced07cf3110\">Команда календаря</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -15529,7 +15529,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"d44bac95-9059-4ac1-bb4a-75fd18b7cdf8\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"calendar-org\" class=\"control text-sm w-full\"><option value=\"f995c8d5-3520-482e-b898-14b6e7ed44e5\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#calendar-org"
           ]

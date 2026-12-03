@@ -13,8 +13,8 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:21:02.116Z",
-  "url": "http://127.0.0.1:3000/workspace/spaces/3fd1b4a6-eddb-4060-9d1a-83a9095c7b10",
+  "timestamp": "2026-12-03T09:24:30.825Z",
+  "url": "http://127.0.0.1:3000/workspace/spaces/2dabe338-8ebf-4be3-86af-19f73cd6717d",
   "toolOptions": {
     "runOnly": {
       "type": "tag",
@@ -3696,7 +3696,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"state inline-flex items-center justify-center gap-2 rounded-sm text-sm font-semibold disabled:pointer-events-none disabled:opacity-45 bg-danger-tint text-danger hover:bg-hover min-h-11 px-3\" type=\"button\">Удалить</button>",
+          "html": "<button class=\"state inline-flex items-center justify-center gap-2 rounded-sm text-sm font-semibold disabled:pointer-events-none disabled:opacity-45 bg-danger-tint text-danger hover:bg-hover min-h-11 px-3\" type=\"button\">Выйти</button>",
           "target": [
             "li:nth-child(1) > .bg-danger-tint.text-danger.hover\\:bg-hover"
           ]
@@ -3714,7 +3714,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"state inline-flex items-center justify-center gap-2 rounded-sm text-sm font-semibold disabled:pointer-events-none disabled:opacity-45 bg-danger-tint text-danger hover:bg-hover min-h-11 px-3\" type=\"button\">Выйти</button>",
+          "html": "<button class=\"state inline-flex items-center justify-center gap-2 rounded-sm text-sm font-semibold disabled:pointer-events-none disabled:opacity-45 bg-danger-tint text-danger hover:bg-hover min-h-11 px-3\" type=\"button\">Удалить</button>",
           "target": [
             "li:nth-child(2) > .bg-danger-tint.text-danger.hover\\:bg-hover"
           ]
@@ -3890,7 +3890,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"eb2ef195-eb93-48cd-8510-229d06bfbd47\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"977e0adc-1241-43e7-b088-d5aba5e17952\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -3910,7 +3910,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"3fd1b4a6-eddb-4060-9d1a-83a9095c7b10\">Закрытый релиз<!-- --> (приватное)</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"2dabe338-8ebf-4be3-86af-19f73cd6717d\">Закрытый релиз<!-- --> (приватное)</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -4485,84 +4485,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"truncate font-medium\">Иван Смирнов</p>",
-          "target": [
-            "li:nth-child(1) > .basis-48.min-w-0.flex-1 > .truncate.font-medium"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#edf0f7",
-                "bgColor": "#1e2735",
-                "contrastRatio": 13.17,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.17"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<select id=\"ws-role-bd4f6f3d-3f00-4120-8a65-9bcb0b1d487c\" class=\"control state text-sm\"><option value=\"ADMIN\">Администратор</option><option value=\"MEMBER\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
-          "target": [
-            "#ws-role-bd4f6f3d-3f00-4120-8a65-9bcb0b1d487c"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#ffb2bd",
-                "bgColor": "#3e242e",
-                "contrastRatio": 8.25,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 8.25"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"state inline-flex items-center justify-center gap-2 rounded-sm text-sm font-semibold disabled:pointer-events-none disabled:opacity-45 bg-danger-tint text-danger hover:bg-hover min-h-11 px-3\" type=\"button\">Удалить</button>",
-          "target": [
-            "li:nth-child(1) > .bg-danger-tint.text-danger.hover\\:bg-hover"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#edf0f7",
-                "bgColor": "#151b26",
-                "contrastRatio": 15.13,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.13"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
           "html": "<p class=\"truncate font-medium\">Владелец команды<span class=\"text-subtle\"> (вы)</span></p>",
           "target": [
-            "li:nth-child(2) > .basis-48.min-w-0.flex-1 > .truncate.font-medium"
+            "li:nth-child(1) > .basis-48.min-w-0.flex-1 > .truncate.font-medium"
           ]
         },
         {
@@ -4610,9 +4535,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"ws-role-e5c24eae-22a0-4f95-b691-fa704bc051ec\" class=\"control state text-sm\"><option value=\"ADMIN\" selected=\"\">Администратор</option><option value=\"MEMBER\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
+          "html": "<select id=\"ws-role-6bf10f7f-7b31-4e34-a9d6-c60050652755\" class=\"control state text-sm\"><option value=\"ADMIN\" selected=\"\">Администратор</option><option value=\"MEMBER\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
           "target": [
-            "#ws-role-e5c24eae-22a0-4f95-b691-fa704bc051ec"
+            "#ws-role-6bf10f7f-7b31-4e34-a9d6-c60050652755"
           ]
         },
         {
@@ -4636,6 +4561,81 @@
           "none": [],
           "impact": null,
           "html": "<button class=\"state inline-flex items-center justify-center gap-2 rounded-sm text-sm font-semibold disabled:pointer-events-none disabled:opacity-45 bg-danger-tint text-danger hover:bg-hover min-h-11 px-3\" type=\"button\">Выйти</button>",
+          "target": [
+            "li:nth-child(1) > .bg-danger-tint.text-danger.hover\\:bg-hover"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#edf0f7",
+                "bgColor": "#151b26",
+                "contrastRatio": 15.13,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 15.13"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<p class=\"truncate font-medium\">Иван Смирнов</p>",
+          "target": [
+            "li:nth-child(2) > .basis-48.min-w-0.flex-1 > .truncate.font-medium"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#edf0f7",
+                "bgColor": "#1e2735",
+                "contrastRatio": 13.17,
+                "fontSize": "10.5pt (14px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 13.17"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"ws-role-957bcb83-087b-44cf-bff0-ea5c1a8ab8d5\" class=\"control state text-sm\"><option value=\"ADMIN\">Администратор</option><option value=\"MEMBER\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
+          "target": [
+            "#ws-role-957bcb83-087b-44cf-bff0-ea5c1a8ab8d5"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#ffb2bd",
+                "bgColor": "#3e242e",
+                "contrastRatio": 8.25,
+                "fontSize": "10.5pt (14px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 8.25"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"state inline-flex items-center justify-center gap-2 rounded-sm text-sm font-semibold disabled:pointer-events-none disabled:opacity-45 bg-danger-tint text-danger hover:bg-hover min-h-11 px-3\" type=\"button\">Удалить</button>",
           "target": [
             "li:nth-child(2) > .bg-danger-tint.text-danger.hover\\:bg-hover"
           ]
@@ -4935,7 +4935,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"eb2ef195-eb93-48cd-8510-229d06bfbd47\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"977e0adc-1241-43e7-b088-d5aba5e17952\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -4953,7 +4953,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"3fd1b4a6-eddb-4060-9d1a-83a9095c7b10\">Закрытый релиз<!-- --> (приватное)</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"2dabe338-8ebf-4be3-86af-19f73cd6717d\">Закрытый релиз<!-- --> (приватное)</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -5052,7 +5052,7 @@
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "ws-role-bd4f6f3d-3f00-4120-8a65-9bcb0b1d487c",
+              "data": "ws-role-6bf10f7f-7b31-4e34-a9d6-c60050652755",
               "relatedNodes": [],
               "impact": "critical",
               "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -5061,16 +5061,16 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"ws-role-bd4f6f3d-3f00-4120-8a65-9bcb0b1d487c\" class=\"control state text-sm\"><option value=\"ADMIN\">Администратор</option><option value=\"MEMBER\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
+          "html": "<select id=\"ws-role-6bf10f7f-7b31-4e34-a9d6-c60050652755\" class=\"control state text-sm\"><option value=\"ADMIN\" selected=\"\">Администратор</option><option value=\"MEMBER\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
           "target": [
-            "#ws-role-bd4f6f3d-3f00-4120-8a65-9bcb0b1d487c"
+            "#ws-role-6bf10f7f-7b31-4e34-a9d6-c60050652755"
           ]
         },
         {
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "ws-role-e5c24eae-22a0-4f95-b691-fa704bc051ec",
+              "data": "ws-role-957bcb83-087b-44cf-bff0-ea5c1a8ab8d5",
               "relatedNodes": [],
               "impact": "critical",
               "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -5079,9 +5079,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"ws-role-e5c24eae-22a0-4f95-b691-fa704bc051ec\" class=\"control state text-sm\"><option value=\"ADMIN\" selected=\"\">Администратор</option><option value=\"MEMBER\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
+          "html": "<select id=\"ws-role-957bcb83-087b-44cf-bff0-ea5c1a8ab8d5\" class=\"control state text-sm\"><option value=\"ADMIN\">Администратор</option><option value=\"MEMBER\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
           "target": [
-            "#ws-role-e5c24eae-22a0-4f95-b691-fa704bc051ec"
+            "#ws-role-957bcb83-087b-44cf-bff0-ea5c1a8ab8d5"
           ]
         },
         {
@@ -5206,7 +5206,7 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium sr-only\" for=\"ws-role-bd4f6f3d-3f00-4120-8a65-9bcb0b1d487c\">Роль Иван Смирнов в пространстве</label>",
+                  "html": "<label class=\"text-sm font-medium sr-only\" for=\"ws-role-6bf10f7f-7b31-4e34-a9d6-c60050652755\">Роль <!-- -->Владелец команды<!-- --> в пространстве</label>",
                   "target": [
                     "li:nth-child(1) > .sr-only"
                   ]
@@ -5217,9 +5217,9 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"ws-role-bd4f6f3d-3f00-4120-8a65-9bcb0b1d487c\" class=\"control state text-sm\"><option value=\"ADMIN\">Администратор</option><option value=\"MEMBER\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
+          "html": "<select id=\"ws-role-6bf10f7f-7b31-4e34-a9d6-c60050652755\" class=\"control state text-sm\"><option value=\"ADMIN\" selected=\"\">Администратор</option><option value=\"MEMBER\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
           "target": [
-            "#ws-role-bd4f6f3d-3f00-4120-8a65-9bcb0b1d487c"
+            "#ws-role-6bf10f7f-7b31-4e34-a9d6-c60050652755"
           ]
         },
         {
@@ -5231,7 +5231,7 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium sr-only\" for=\"ws-role-e5c24eae-22a0-4f95-b691-fa704bc051ec\">Роль <!-- -->Владелец команды<!-- --> в пространстве</label>",
+                  "html": "<label class=\"text-sm font-medium sr-only\" for=\"ws-role-957bcb83-087b-44cf-bff0-ea5c1a8ab8d5\">Роль Иван Смирнов в пространстве</label>",
                   "target": [
                     "li:nth-child(2) > .sr-only"
                   ]
@@ -5242,9 +5242,9 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"ws-role-e5c24eae-22a0-4f95-b691-fa704bc051ec\" class=\"control state text-sm\"><option value=\"ADMIN\" selected=\"\">Администратор</option><option value=\"MEMBER\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
+          "html": "<select id=\"ws-role-957bcb83-087b-44cf-bff0-ea5c1a8ab8d5\" class=\"control state text-sm\"><option value=\"ADMIN\">Администратор</option><option value=\"MEMBER\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
           "target": [
-            "#ws-role-e5c24eae-22a0-4f95-b691-fa704bc051ec"
+            "#ws-role-957bcb83-087b-44cf-bff0-ea5c1a8ab8d5"
           ]
         },
         {
@@ -6043,9 +6043,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"ADMIN\">Администратор</option>",
+          "html": "<option value=\"ADMIN\" selected=\"\">Администратор</option>",
           "target": [
-            "#ws-role-bd4f6f3d-3f00-4120-8a65-9bcb0b1d487c > option[value=\"ADMIN\"]"
+            "#ws-role-6bf10f7f-7b31-4e34-a9d6-c60050652755 > option[value=\"ADMIN\"]"
           ]
         },
         {
@@ -6063,7 +6063,7 @@
           "impact": null,
           "html": "<option value=\"MEMBER\">Участник</option>",
           "target": [
-            "#ws-role-bd4f6f3d-3f00-4120-8a65-9bcb0b1d487c > option[value=\"MEMBER\"]"
+            "#ws-role-6bf10f7f-7b31-4e34-a9d6-c60050652755 > option[value=\"MEMBER\"]"
           ]
         },
         {
@@ -6081,7 +6081,7 @@
           "impact": null,
           "html": "<option value=\"VIEWER\">Наблюдатель</option>",
           "target": [
-            "#ws-role-bd4f6f3d-3f00-4120-8a65-9bcb0b1d487c > option[value=\"VIEWER\"]"
+            "#ws-role-6bf10f7f-7b31-4e34-a9d6-c60050652755 > option[value=\"VIEWER\"]"
           ]
         },
         {
@@ -6097,7 +6097,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"state inline-flex items-center justify-center gap-2 rounded-sm text-sm font-semibold disabled:pointer-events-none disabled:opacity-45 bg-danger-tint text-danger hover:bg-hover min-h-11 px-3\" type=\"button\">Удалить</button>",
+          "html": "<button class=\"state inline-flex items-center justify-center gap-2 rounded-sm text-sm font-semibold disabled:pointer-events-none disabled:opacity-45 bg-danger-tint text-danger hover:bg-hover min-h-11 px-3\" type=\"button\">Выйти</button>",
           "target": [
             "li:nth-child(1) > .bg-danger-tint.text-danger.hover\\:bg-hover"
           ]
@@ -6115,9 +6115,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"ADMIN\" selected=\"\">Администратор</option>",
+          "html": "<option value=\"ADMIN\">Администратор</option>",
           "target": [
-            "#ws-role-e5c24eae-22a0-4f95-b691-fa704bc051ec > option[value=\"ADMIN\"]"
+            "#ws-role-957bcb83-087b-44cf-bff0-ea5c1a8ab8d5 > option[value=\"ADMIN\"]"
           ]
         },
         {
@@ -6135,7 +6135,7 @@
           "impact": null,
           "html": "<option value=\"MEMBER\">Участник</option>",
           "target": [
-            "#ws-role-e5c24eae-22a0-4f95-b691-fa704bc051ec > option[value=\"MEMBER\"]"
+            "#ws-role-957bcb83-087b-44cf-bff0-ea5c1a8ab8d5 > option[value=\"MEMBER\"]"
           ]
         },
         {
@@ -6153,7 +6153,7 @@
           "impact": null,
           "html": "<option value=\"VIEWER\">Наблюдатель</option>",
           "target": [
-            "#ws-role-e5c24eae-22a0-4f95-b691-fa704bc051ec > option[value=\"VIEWER\"]"
+            "#ws-role-957bcb83-087b-44cf-bff0-ea5c1a8ab8d5 > option[value=\"VIEWER\"]"
           ]
         },
         {
@@ -6169,7 +6169,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"state inline-flex items-center justify-center gap-2 rounded-sm text-sm font-semibold disabled:pointer-events-none disabled:opacity-45 bg-danger-tint text-danger hover:bg-hover min-h-11 px-3\" type=\"button\">Выйти</button>",
+          "html": "<button class=\"state inline-flex items-center justify-center gap-2 rounded-sm text-sm font-semibold disabled:pointer-events-none disabled:opacity-45 bg-danger-tint text-danger hover:bg-hover min-h-11 px-3\" type=\"button\">Удалить</button>",
           "target": [
             "li:nth-child(2) > .bg-danger-tint.text-danger.hover\\:bg-hover"
           ]
@@ -6240,7 +6240,7 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium sr-only\" for=\"ws-role-bd4f6f3d-3f00-4120-8a65-9bcb0b1d487c\">Роль Иван Смирнов в пространстве</label>",
+                  "html": "<label class=\"text-sm font-medium sr-only\" for=\"ws-role-6bf10f7f-7b31-4e34-a9d6-c60050652755\">Роль <!-- -->Владелец команды<!-- --> в пространстве</label>",
                   "target": [
                     "li:nth-child(1) > .sr-only"
                   ]
@@ -6261,9 +6261,9 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"ws-role-bd4f6f3d-3f00-4120-8a65-9bcb0b1d487c\" class=\"control state text-sm\"><option value=\"ADMIN\">Администратор</option><option value=\"MEMBER\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
+          "html": "<select id=\"ws-role-6bf10f7f-7b31-4e34-a9d6-c60050652755\" class=\"control state text-sm\"><option value=\"ADMIN\" selected=\"\">Администратор</option><option value=\"MEMBER\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
           "target": [
-            "#ws-role-bd4f6f3d-3f00-4120-8a65-9bcb0b1d487c"
+            "#ws-role-6bf10f7f-7b31-4e34-a9d6-c60050652755"
           ]
         },
         {
@@ -6273,7 +6273,7 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium sr-only\" for=\"ws-role-e5c24eae-22a0-4f95-b691-fa704bc051ec\">Роль <!-- -->Владелец команды<!-- --> в пространстве</label>",
+                  "html": "<label class=\"text-sm font-medium sr-only\" for=\"ws-role-957bcb83-087b-44cf-bff0-ea5c1a8ab8d5\">Роль Иван Смирнов в пространстве</label>",
                   "target": [
                     "li:nth-child(2) > .sr-only"
                   ]
@@ -6294,9 +6294,9 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"ws-role-e5c24eae-22a0-4f95-b691-fa704bc051ec\" class=\"control state text-sm\"><option value=\"ADMIN\" selected=\"\">Администратор</option><option value=\"MEMBER\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
+          "html": "<select id=\"ws-role-957bcb83-087b-44cf-bff0-ea5c1a8ab8d5\" class=\"control state text-sm\"><option value=\"ADMIN\">Администратор</option><option value=\"MEMBER\">Участник</option><option value=\"VIEWER\">Наблюдатель</option></select>",
           "target": [
-            "#ws-role-e5c24eae-22a0-4f95-b691-fa704bc051ec"
+            "#ws-role-957bcb83-087b-44cf-bff0-ea5c1a8ab8d5"
           ]
         }
       ]

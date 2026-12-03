@@ -13,8 +13,8 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:20:11.121Z",
-  "url": "http://127.0.0.1:3000/projects/471eda3f-f2f1-4a0f-ace2-9a5191a65ac6?org=bfeb95b9-4789-401c-b763-2ce506f6f7db",
+  "timestamp": "2026-12-03T09:23:39.750Z",
+  "url": "http://127.0.0.1:3000/projects/6175141a-3bf2-4036-b16f-ba7c2a0a9059?org=e4d17266-2a5e-4dc8-9098-9409d1801c3a",
   "toolOptions": {
     "runOnly": {
       "type": "tag",
@@ -4161,7 +4161,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -4181,7 +4181,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"ef790915-a6ff-4acf-9197-d92bd64d2019\">Продуктовая команда</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"7a6a2a9c-5b93-469d-b18d-caa9ec334d49\">Продуктовая команда</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -4881,7 +4881,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"break-all\">project.created</span>",
+          "html": "<span class=\"break-all\">project.board.moved</span>",
           "target": [
             "li:nth-child(1) > .break-all"
           ]
@@ -4906,9 +4906,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<time class=\"text-xs text-subtle\" datetime=\"2026-12-03T08:20:03.372Z\">03.12.2026, 08:20:03 UTC</time>",
+          "html": "<time class=\"text-xs text-subtle\" datetime=\"2026-12-03T09:23:33.072Z\">03.12.2026, 09:23:33 UTC</time>",
           "target": [
-            "time[datetime=\"2026-12-03T08:20:03.372Z\"]"
+            "time[datetime=\"2026-12-03T09:23:33.072Z\"]"
           ]
         },
         {
@@ -4956,59 +4956,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<time class=\"text-xs text-subtle\" datetime=\"2026-12-03T08:20:05.023Z\">03.12.2026, 08:20:05 UTC</time>",
+          "html": "<time class=\"text-xs text-subtle\" datetime=\"2026-12-03T09:23:32.966Z\">03.12.2026, 09:23:32 UTC</time>",
           "target": [
-            "time[datetime=\"2026-12-03T08:20:05.023Z\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#edf0f7",
-                "bgColor": "#151b26",
-                "contrastRatio": 15.13,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.13"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"break-all\">project.board.moved</span>",
-          "target": [
-            "li:nth-child(3) > .break-all"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#8e9bb2",
-                "bgColor": "#151b26",
-                "contrastRatio": 6.14,
-                "fontSize": "9.0pt (12px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 6.14"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<time class=\"text-xs text-subtle\" datetime=\"2026-12-03T08:20:05.329Z\">03.12.2026, 08:20:05 UTC</time>",
-          "target": [
-            "time[datetime=\"2026-12-03T08:20:05.329Z\"]"
+            "time[datetime=\"2026-12-03T09:23:32.966Z\"]"
           ]
         },
         {
@@ -5033,6 +4983,56 @@
           "impact": null,
           "html": "<span class=\"break-all\">project.task.created</span>",
           "target": [
+            "li:nth-child(3) > .break-all"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#8e9bb2",
+                "bgColor": "#151b26",
+                "contrastRatio": 6.14,
+                "fontSize": "9.0pt (12px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 6.14"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<time class=\"text-xs text-subtle\" datetime=\"2026-12-03T09:23:32.797Z\">03.12.2026, 09:23:32 UTC</time>",
+          "target": [
+            "time[datetime=\"2026-12-03T09:23:32.797Z\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#edf0f7",
+                "bgColor": "#151b26",
+                "contrastRatio": 15.13,
+                "fontSize": "10.5pt (14px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 15.13"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"break-all\">project.created</span>",
+          "target": [
             "li:nth-child(4) > .break-all"
           ]
         },
@@ -5056,9 +5056,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<time class=\"text-xs text-subtle\" datetime=\"2026-12-03T08:20:05.208Z\">03.12.2026, 08:20:05 UTC</time>",
+          "html": "<time class=\"text-xs text-subtle\" datetime=\"2026-12-03T09:23:31.148Z\">03.12.2026, 09:23:31 UTC</time>",
           "target": [
-            "time[datetime=\"2026-12-03T08:20:05.208Z\"]"
+            "time[datetime=\"2026-12-03T09:23:31.148Z\"]"
           ]
         },
         {
@@ -5106,9 +5106,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<time class=\"text-xs text-subtle\" datetime=\"2026-12-03T08:20:04.841Z\">03.12.2026, 08:20:04 UTC</time>",
+          "html": "<time class=\"text-xs text-subtle\" datetime=\"2026-12-03T09:23:32.631Z\">03.12.2026, 09:23:32 UTC</time>",
           "target": [
-            "time[datetime=\"2026-12-03T08:20:04.841Z\"]"
+            "time[datetime=\"2026-12-03T09:23:32.631Z\"]"
           ]
         },
         {
@@ -5306,7 +5306,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"bfeb95b9-4789-401c-b763-2ce506f6f7db\" selected=\"\">Личное пространство</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"e4d17266-2a5e-4dc8-9098-9409d1801c3a\" selected=\"\">Личное пространство</option></select>",
           "target": [
             "#context-org"
           ]
@@ -5324,7 +5324,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"ef790915-a6ff-4acf-9197-d92bd64d2019\">Продуктовая команда</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\" selected=\"\">Все доступные пространства</option><option value=\"7a6a2a9c-5b93-469d-b18d-caa9ec334d49\">Продуктовая команда</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -5699,7 +5699,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li class=\"flex flex-wrap justify-between gap-3 rounded-md bg-surface p-4 text-sm\"><span class=\"break-all\">project.created</span><time class=\"text-xs text-subtle\" datetime=\"2026-12-03T08:20:03.372Z\">03.12.2026, 08:20:03 UTC</time></li>",
+          "html": "<li class=\"flex flex-wrap justify-between gap-3 rounded-md bg-surface p-4 text-sm\"><span class=\"break-all\">project.board.moved</span><time class=\"text-xs text-subtle\" datetime=\"2026-12-03T09:23:33.072Z\">03.12.2026, 09:23:33 UTC</time></li>",
           "target": [
             "li:nth-child(1)"
           ]
@@ -5717,7 +5717,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li class=\"flex flex-wrap justify-between gap-3 rounded-md bg-surface p-4 text-sm\"><span class=\"break-all\">project.task.created</span><time class=\"text-xs text-subtle\" datetime=\"2026-12-03T08:20:05.023Z\">03.12.2026, 08:20:05 UTC</time></li>",
+          "html": "<li class=\"flex flex-wrap justify-between gap-3 rounded-md bg-surface p-4 text-sm\"><span class=\"break-all\">project.task.created</span><time class=\"text-xs text-subtle\" datetime=\"2026-12-03T09:23:32.966Z\">03.12.2026, 09:23:32 UTC</time></li>",
           "target": [
             "li:nth-child(2)"
           ]
@@ -5735,7 +5735,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li class=\"flex flex-wrap justify-between gap-3 rounded-md bg-surface p-4 text-sm\"><span class=\"break-all\">project.board.moved</span><time class=\"text-xs text-subtle\" datetime=\"2026-12-03T08:20:05.329Z\">03.12.2026, 08:20:05 UTC</time></li>",
+          "html": "<li class=\"flex flex-wrap justify-between gap-3 rounded-md bg-surface p-4 text-sm\"><span class=\"break-all\">project.task.created</span><time class=\"text-xs text-subtle\" datetime=\"2026-12-03T09:23:32.797Z\">03.12.2026, 09:23:32 UTC</time></li>",
           "target": [
             "li:nth-child(3)"
           ]
@@ -5753,7 +5753,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li class=\"flex flex-wrap justify-between gap-3 rounded-md bg-surface p-4 text-sm\"><span class=\"break-all\">project.task.created</span><time class=\"text-xs text-subtle\" datetime=\"2026-12-03T08:20:05.208Z\">03.12.2026, 08:20:05 UTC</time></li>",
+          "html": "<li class=\"flex flex-wrap justify-between gap-3 rounded-md bg-surface p-4 text-sm\"><span class=\"break-all\">project.created</span><time class=\"text-xs text-subtle\" datetime=\"2026-12-03T09:23:31.148Z\">03.12.2026, 09:23:31 UTC</time></li>",
           "target": [
             "li:nth-child(4)"
           ]
@@ -5771,7 +5771,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li class=\"flex flex-wrap justify-between gap-3 rounded-md bg-surface p-4 text-sm\"><span class=\"break-all\">project.task.created</span><time class=\"text-xs text-subtle\" datetime=\"2026-12-03T08:20:04.841Z\">03.12.2026, 08:20:04 UTC</time></li>",
+          "html": "<li class=\"flex flex-wrap justify-between gap-3 rounded-md bg-surface p-4 text-sm\"><span class=\"break-all\">project.task.created</span><time class=\"text-xs text-subtle\" datetime=\"2026-12-03T09:23:32.631Z\">03.12.2026, 09:23:32 UTC</time></li>",
           "target": [
             "li:nth-child(5)"
           ]

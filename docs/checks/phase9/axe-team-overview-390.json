@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-03T08:20:44.072Z",
+  "timestamp": "2026-12-03T09:24:12.430Z",
   "url": "http://127.0.0.1:3000/workspace",
   "toolOptions": {
     "runOnly": {
@@ -4376,7 +4376,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"f6dbc7b8-f556-4c10-89e0-db0fdccf6104\" selected=\"\">Личное пространство</option><option value=\"1609af89-87ce-4ed0-86ec-f11ee6256d0c\">Студия Север</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"5a8a9956-8ef4-43d6-bb00-ad30ce4a1579\" selected=\"\">Личное пространство</option><option value=\"5185df92-be7f-465a-9fc9-2ba48efd48aa\">Студия Север</option></select>",
           "target": [
             "#context-org"
           ]
@@ -4396,7 +4396,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\">Все доступные пространства</option><option value=\"bd6fbe24-1bc2-4885-8826-11d334adcce3\" selected=\"\">Первое</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\">Все доступные пространства</option><option value=\"82a79cb8-f95d-4d14-b604-8d036a99f51d\" selected=\"\">Первое</option></select>",
           "target": [
             "#context-ws"
           ]
@@ -4621,7 +4621,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"text-xs text-subtle\">Создана <!-- -->3 дек. 2026 г., 08:20</span>",
+          "html": "<span class=\"text-xs text-subtle\">Создана <!-- -->3 дек. 2026 г., 09:24</span>",
           "target": [
             ".flex-wrap > .text-subtle.text-xs"
           ]
@@ -5346,7 +5346,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"f6dbc7b8-f556-4c10-89e0-db0fdccf6104\" selected=\"\">Личное пространство</option><option value=\"1609af89-87ce-4ed0-86ec-f11ee6256d0c\">Студия Север</option></select>",
+          "html": "<select id=\"context-org\" class=\"control state w-full text-sm\"><option value=\"5a8a9956-8ef4-43d6-bb00-ad30ce4a1579\" selected=\"\">Личное пространство</option><option value=\"5185df92-be7f-465a-9fc9-2ba48efd48aa\">Студия Север</option></select>",
           "target": [
             "#context-org"
           ]
@@ -5364,7 +5364,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\">Все доступные пространства</option><option value=\"bd6fbe24-1bc2-4885-8826-11d334adcce3\" selected=\"\">Первое</option></select>",
+          "html": "<select id=\"context-ws\" class=\"control state w-full text-sm\"><option value=\"\">Все доступные пространства</option><option value=\"82a79cb8-f95d-4d14-b604-8d036a99f51d\" selected=\"\">Первое</option></select>",
           "target": [
             "#context-ws"
           ]
