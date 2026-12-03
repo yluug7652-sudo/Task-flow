@@ -29,7 +29,7 @@ import {
 } from "@/lib/team-client";
 import { ConfirmDialog, ErrorNotice, TeamHeader } from "./common";
 
-type Delivery = { invitation: TeamInvitation; delivery: { sent: boolean; transport: "smtp" | "file" } };
+type Delivery = { invitation: TeamInvitation; delivery: { queued: boolean; transport: "smtp" | "file" } };
 const tone = (s: string) =>
   (s === "PENDING" ? "primary" : s === "ACCEPTED" ? "success" : s === "EXPIRED" ? "warning" : "neutral") as
     | "primary"
@@ -37,10 +37,9 @@ const tone = (s: string) =>
     | "warning"
     | "neutral";
 function deliveryText(d: Delivery["delivery"]) {
-  if (!d.sent) return "Приглашение сохранено, но письмо не отправлено: почтовый транспорт недоступен. Повторите отправку позже.";
   return d.transport === "file"
-    ? "Приглашение сохранено. Режим разработки: письмо записано в локальный файловый транспорт, во внешнюю почту оно не уходило."
-    : "Приглашение сохранено, письмо передано SMTP-провайдеру.";
+    ? "Приглашение сохранено, письмо поставлено в очередь. Режим разработки: фоновый обработчик запишет его в локальный файловый транспорт, во внешнюю почту оно не уходит."
+    : "Приглашение сохранено, письмо поставлено в очередь отправки через SMTP-провайдера.";
 }
 
 export function TeamInvitations({
@@ -150,6 +149,7 @@ export function TeamInvitations({
                 <p className="text-xs text-subtle">
                   {i.status === "PENDING" ? `Действует до ${formatDate(i.expiresAt)}` : `Срок: ${formatDate(i.expiresAt)}`}
                   {i.deliveryStatus === "FAILED" && " · письмо не отправлено"}
+                  {i.deliveryStatus === "PENDING" && i.status === "PENDING" && " · письмо в очереди"}
                   {i.sendCount > 1 && ` · отправок: ${i.sendCount}`}
                 </p>
               </div>

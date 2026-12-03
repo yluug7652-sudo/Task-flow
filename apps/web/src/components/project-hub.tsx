@@ -705,7 +705,7 @@ export function ProjectHub({
           </div>
           <p className="text-sm text-muted">
             Руководитель управляет проектом, участник — задачами, наблюдатель —
-            только читает. Приглашения новых пользователей появятся в PHASE 7.
+            только читает. Новых людей приглашают в разделе «Команда».
           </p>
           {panelLoading && (
             <p role="status" className="text-sm text-muted">

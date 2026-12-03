@@ -1,9 +1,76 @@
 # TASKFLOW — DEVELOPMENT STATUS
 
 ## Текущее состояние
-PHASE0–6 — завершены (PHASE0–5 одобрены). **PHASE7 — Team Workspace: реализована и проверена**
-на ветке `feat/phase7` (ожидает подтверждения пользователя). **PHASE8–14 — pending, не начаты.**
-PHASE8 начинается только после отдельного подтверждения.
+PHASE0–7 — завершены (PHASE0–5 одобрены, PHASE7 подтверждена пользователем словом «продолжи»).
+**PHASE8 — Notifications & Background Delivery: реализована и проверена** на ветке `feat/phase8`
+(ожидает подтверждения пользователя). **PHASE9–14 — pending, не начаты.** PHASE9 начинается только после
+отдельного подтверждения.
+
+## PHASE8 — NOTIFICATIONS & BACKGROUND DELIVERY
+
+### Реализовано (implemented)
+- Миграция `20261204090000_notifications_delivery` (8-я, аддитивная): Notification.archivedAt/dedupeKey/inApp/email
+  (+ partial UNIQUE `Notification_recipient_dedupe_key`, индекс центра), OutboxEvent lease/dead-letter
+  (lockedUntil, lockToken, lastAttemptAt, deadLetteredAt, partial-индексы dispatch/DLQ), OrganizationInvitation.deliveryVersion,
+  новые таблицы ScheduledReminder и NotificationDelivery (FORCE RLS `tenant_scope`), enum ReminderSource/ReminderStatus/DeliveryStatus,
+  RLS-политики worker-а `outbox_dispatcher_read/claim`, `scheduler_directory` (активны только без org-контекста и с `app.worker_scope`).
+- Outbox-dispatcher (PostgreSQL transactional outbox, `FOR UPDATE SKIP LOCKED` + lease + экспоненциальный backoff с jitter +
+  dead-letter после `OUTBOX_MAX_ATTEMPTS`, идемпотентность через ledger NotificationDelivery). Отдельный процесс
+  `pnpm start:worker` (`apps/api/src/worker.ts`, health `:4010/health`). BullMQ не добавлен (deprecated транзитивная зависимость).
+- Письма-приглашения PHASE7 теперь отправляет worker через outbox (токен генерирует worker, в БД только хеш; fence по
+  `deliveryVersion`), включая повторную отправку и письмо об отзыве.
+- Центр уведомлений: список all/unread/archived с курсором, unread-count (cap 99+), read/unread/archive/restore, read-all.
+- Настройки уведомлений пользователя (UserSettings): каналы in-app/email, категории, напоминания (lead time),
+  часовой пояс IANA, тихие часы для писем; SYSTEM in-app нельзя отключить.
+- Email-уведомления через существующую абстракцию транспорта `deliverMail` с перепроверкой настроек, тихими часами
+  (отсрочка) и лимитом `NOTIFICATION_EMAIL_HOURLY_LIMIT` (SKIPPED).
+- Планировщик напоминаний о дедлайнах задач и событиях календаря (переиспользует CalendarService.list с ACL,
+  повторениями и исключениями), timezone/DST-aware, отмена/перепланирование при изменении задач/событий/членства.
+- Realtime: SSE `GET /realtime/stream` + BFF `/api/realtime` (Redis pub/sub, события без содержимого, лимиты,
+  перепроверка сессии). Socket.IO не используется: Next route handler не проксирует WebSocket upgrade.
+- Уведомления о новых комментариях к задачам (только участникам, видящим задачу; не автору комментария).
+- Delivery health для OWNER/ADMIN (`/workspace/delivery`): очередь, повторы, DLQ, ручной retry с аудитом `outbox.retried`.
+- Web: колокольчик с live-счётчиком, `/notifications`, `/settings/notifications`, вкладка «Доставка», блок
+  «Последние уведомления» на обзоре команды.
+- Документация: `docs/api/notifications.md`, разделы PHASE8 в ARCHITECTURE (ADR-011)/SECURITY_MODEL/API/DEPENDENCIES/README,
+  permissions-matrix, `docs/checks/phase8/{audit-and-plan,visual-review}.md`.
+
+### Проверки (tested) — `docs/checks/phase8/results.tsv`, реальные exit codes
+Runtime: Node 22.23.5, pnpm 12.25.1, PostgreSQL 15 (native), Redis 7.0 (native), Chromium Playwright.
+- install/validate/generate/deploy/status — 0; миграции на новой пустой БД (`clean-db-migrate.log`) — 0, политики/индексы на месте.
+- shared build, typegen, typecheck, lint, build, smoke API+web+worker, redis PONG, dependencies, deprecations,
+  `git diff --check`, секрет-скан — 0.
+- Первый полный прогон `pnpm test:e2e` — **exit 1** (4 из 35 упали: лишний `role="status"` у колокольчика ломал
+  строгий локатор auth.spec; axe `link-in-text-block` на обзоре команды; SSE-лимит 30 подключений/мин на IP
+  исчерпывался, т.к. все потоки идут с адреса BFF). Исправлено (live-region без role, ссылка отдельным блоком,
+  `REALTIME_IP_LIMIT`/`REALTIME_USER_LIMIT`); повторены typecheck/lint/unit/integration/build/e2e (`*-after-fix`) — все 0.
+  Строка с exit 1 сохранена в results.tsv.
+- Unit: 121 (shared 56, API 28, web 37 — vitest) — все pass.
+- PostgreSQL integration: 112 (13 новых PHASE8 + 99 исторических) — все pass. Покрыто: дубли (dedupe, replay),
+  retry/backoff, DLQ и ручной retry, lease и два конкурентных worker-а, DST/часовые пояса, отмена напоминаний,
+  тихие часы, лимит писем, tenant isolation, Redis недоступен, права delivery API, приглашения через outbox.
+- Playwright: 35 (3 новых + 32 регрессия) — все pass; 159 axe-отчётов, 0 нарушений (15 новых);
+  171 PNG (15 новых notifications 1440/834/390), просмотрены (`visual-review.md`).
+- Baseline до изменений: `docs/checks/phase8/baseline/` (все 0; E2E baseline = финальный прогон PHASE7).
+
+### Не проверено (not tested)
+- Реальная отправка email через SMTP/провайдера — только файловый dev-транспорт; push-уведомлений нет.
+- Docker Compose PG18/Redis8, hosted CI, HTTPS/production deploy, физические мобильные устройства, pentest.
+- Нагрузочные тесты, несколько инстансов API/worker под нагрузкой (проверены 2 worker-а в integration).
+
+### Known limitations PHASE8
+- Digest-уведомления не реализованы (не согласованы продуктом); ASSIGNMENT зарезервирован (в API задач нет исполнителя).
+- Очередь — PostgreSQL outbox, а не BullMQ; worker использует ту же роль БД с узкими RLS-политиками (отдельная роль — PHASE13/14).
+- Лимит одновременных SSE-потоков считается на процесс API; за BFF IP-лимит общий для всех пользователей web-инстанса.
+- События realtime без содержимого — клиент перечитывает данные через REST.
+- Pre-existing Prisma drift имён FK (CalendarException/TaskTag) из прежних фаз не исправлялся.
+
+### Следующий безопасный шаг
+Ревью PHASE8 пользователем → подтверждение → PHASE9 (TASKFLOW AI).
+Worker: перед командами `bash /workspace/pre.sh` (поднимает PostgreSQL и Redis после паузы).
+
+---
+
 
 ## PHASE7 — TEAM WORKSPACE
 

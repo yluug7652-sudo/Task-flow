@@ -196,11 +196,14 @@ export function TeamOverview({
         <section aria-labelledby="team-notifications" className="rounded-xl bg-surface p-6">
           <h2 id="team-notifications" className="flex items-center gap-2 text-lg font-semibold">
             <Bell size={18} aria-hidden="true" />
-            События команды
+            Последние уведомления
           </h2>
-          <p className="mt-1 text-xs text-subtle">
-            Последние 20 уведомлений для вас. Центр уведомлений и доставка появятся в фазе 8.
-          </p>
+          <p className="mt-1 text-xs text-subtle">Пять последних уведомлений для вас.</p>
+          <div className="mt-1 text-sm">
+            <Link prefetch={false} href="/notifications" className="font-medium text-primary underline underline-offset-4">
+              Открыть центр уведомлений
+            </Link>
+          </div>
           {notificationsError ? (
             <div className="mt-4">
               <ErrorNotice message="Не удалось загрузить уведомления." />
@@ -215,7 +218,7 @@ export function TeamOverview({
               ))}
             </ul>
           ) : (
-            <p className="mt-4 text-sm text-muted">Пока нет событий о членстве и приглашениях.</p>
+            <p className="mt-4 text-sm text-muted">Пока нет уведомлений.</p>
           )}
         </section>
       </div>

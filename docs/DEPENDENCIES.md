@@ -1,4 +1,4 @@
-# TASKFLOW dependency inventory — PHASE 6
+# TASKFLOW dependency inventory — PHASE 6 (PHASE7–8: без новых зависимостей)
 
 Exact direct versions from package manifests; lockfile records transitive packages.
 
@@ -87,3 +87,8 @@ Exact direct versions from package manifests; lockfile records transitive packag
 
 | Package | Version | Kind |
 |---|---|---|
+
+## PHASE8 note
+Новых пакетов нет (lockfile не изменён). Оценён `bullmq@6.7.10`: транзитивно `node-abort-controller@3.1.1`
+(deprecated) и build-скрипт `msgpackr-extract` — отклонён; очередь реализована на PostgreSQL outbox,
+Redis-клиент — существующий `redis@6.4.0` (pub/sub, лимиты).

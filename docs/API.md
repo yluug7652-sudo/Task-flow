@@ -299,3 +299,8 @@ Reminders delivery/realtime→PHASE8; Google sync not implemented. No endpoint c
 Полный контракт: `docs/api/team-workspace.md` (organizations, members, invitations, invitee endpoints,
 workspaces, audit, notifications). BFF allowlist расширен только этими путями и `/api/context`
 (Next route: проверенное переключение организации/пространства).
+
+## Действующий Notifications/Delivery API — PHASE8
+Полный контракт: `docs/api/notifications.md`. Realtime реализован как SSE (`/api/realtime` → `/realtime/stream`),
+а не WebSocket design contract выше. PHASE7 invitation ответы теперь `delivery: { queued, transport }` /
+`noticeQueued` — письма отправляет outbox-dispatcher.

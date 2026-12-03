@@ -1,0 +1,1 @@
+{"status":"ok","dispatcher":{"lastTickAt":"2026-12-03T07:24:17.482Z","lastError":null,"processed":1,"retried":0,"deadLettered":0,"deferred":0},"reminders":{"lastSweepAt":null,"lastError":null,"planned":0,"canceled":0,"fired":0},"redis":"up"}

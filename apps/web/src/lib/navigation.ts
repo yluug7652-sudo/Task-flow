@@ -123,6 +123,14 @@ export const extraNavigation = [
     summary: "Приглашения в организации на ваш подтверждённый email.",
   },
   {
+    href: "/settings/notifications",
+    label: "Настройки уведомлений",
+    icon: Bell,
+    group: "Настройки",
+    phase: 8,
+    summary: "Каналы, напоминания, часовой пояс и тихие часы.",
+  },
+  {
     href: "/settings/billing",
     label: "Подписка",
     icon: CreditCard,

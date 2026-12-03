@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SessionSettings } from "@/components/session-settings";
@@ -14,5 +15,22 @@ export default async function Page() {
   );
   if (!res.ok) throw new Error("Не удалось получить список сессий");
   const initial = await res.json();
-  return <SessionSettings initial={{ ...initial, email: me.user.email }} />;
+  return (
+    <div className="space-y-10">
+      <SessionSettings initial={{ ...initial, email: me.user.email }} />
+      <section aria-labelledby="settings-notifications" className="rounded-xl bg-surface p-6">
+        <h2 id="settings-notifications" className="text-lg font-semibold">
+          Уведомления
+        </h2>
+        <p className="mt-1 text-sm text-muted">Каналы, напоминания о дедлайнах и событиях, часовой пояс и тихие часы.</p>
+        <Link
+          prefetch={false}
+          href="/settings/notifications"
+          className="state mt-4 inline-flex min-h-11 items-center rounded-sm bg-raised px-4 text-sm hover:bg-primary-tint hover:text-primary"
+        >
+          Настроить уведомления
+        </Link>
+      </section>
+    </div>
+  );
 }

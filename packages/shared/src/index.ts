@@ -16,3 +16,4 @@ export * from "./projects-engine";
 export * from "./calendar-engine";
 
 export * from "./team";
+export * from "./notifications";

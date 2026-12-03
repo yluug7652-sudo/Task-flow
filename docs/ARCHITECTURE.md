@@ -204,3 +204,29 @@ Workspace list/create перенесены из ProjectsController в Workspaces
 отправка после commit, статус доставки фиксируется отдельной короткой транзакцией. Web: контекст организации —
 HttpOnly preference cookie, которая лишь упорядочивает проверенный список членств; смена — полная навигация.
 Подробно: docs/api/team-workspace.md, docs/security/permissions-matrix.md.
+
+## PHASE8 implementation / ADR-011 PostgreSQL outbox queue, worker process, SSE realtime
+- **Очередь = transactional outbox в PostgreSQL** (BullMQ отклонён: текущий релиз тянет deprecated
+  `node-abort-controller`, а правило проекта запрещает deprecated-зависимости; кроме того, outbox уже был
+  источником истины). Claim: один кросс-тенантный `UPDATE … WHERE id IN (SELECT … FOR UPDATE SKIP LOCKED)` под
+  RLS-скоупом `outbox-dispatcher` + аренда (`lockedUntil`, `lockToken`); финализация только владельцем аренды,
+  в single-tenant контексте. Ошибка → `availableAt = now + min(max, base·2^(attempt-1))`; после
+  `OUTBOX_MAX_ATTEMPTS` → `deadLetteredAt` (DLQ), ручной повтор с аудитом. Упавший worker: аренда истекает,
+  событие забирается снова (at-least-once). Отсрочка (тихие часы) не тратит попытку.
+- **Идемпотентность обработчиков**: `NotificationDelivery` (UNIQUE organizationId+idempotencyKey) для писем,
+  `Notification.dedupeKey` (partial UNIQUE) для напоминаний, `OrganizationInvitation.deliveryVersion` как fence
+  против устаревших событий. Внешние вызовы (SMTP) — вне транзакций БД.
+- **Приглашения через outbox**: API сохраняет непригодный placeholder-хеш; единственный пригодный токен
+  создаёт worker перед отправкой (в БД — только SHA-256, raw — только в письме).
+- **Worker-процесс** (`src/worker.ts`, `WorkerModule`): без HTTP-контроллеров и auth-поверхности, health на
+  loopback `WORKER_HEALTH_PORT`; масштабируется горизонтально (SKIP LOCKED + advisory lock планировщика на организацию).
+- **Напоминания**: `ReminderScheduler` раз в `REMINDER_TICK_MS` (и сразу после task/calendar событий)
+  планирует по организациям: `CalendarService.list` от имени получателя (ACL, повторения, исключения) →
+  upsert `ScheduledReminder` (UNIQUE на вхождение) → отмена устаревших → срабатывание due → Notification.
+  Время: timed = start − lead; all-day = 09:00 в поясе получателя (`reminderFireAt`, Temporal, DST-safe).
+  Пропущенные из-за простоя вхождения помечаются `SKIPPED/EXPIRED`, «поздний спам» не отправляется.
+- **Realtime = SSE** вместо Socket.IO (ADR-уточнение): Next route handler BFF стримит SSE, но не проксирует
+  WebSocket upgrade; поток односторонний. Redis pub/sub, канал на пользователя, content-free события;
+  клиент перечитывает данные через REST. При недоступности Redis — нет live push, доставка в БД продолжается.
+- **Настройки** — существующие `UserSettings` (колонки emailNotifications/inAppNotifications/timeZone +
+  `preferences.notifications`), новой таблицы нет.

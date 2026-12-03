@@ -1,4 +1,5 @@
 // PHASE7 Team Workspace: real HTTP API + real PostgreSQL (FORCE RLS) + real Redis limits + file mail.
+// PHASE8: invitation mail is delivered asynchronously by the real worker process (outbox dispatcher).
 const { test, before, beforeEach, after } = require("node:test");
 const assert = require("node:assert/strict");
 const { spawn } = require("node:child_process");
@@ -10,7 +11,17 @@ const { PrismaClient } = require("@prisma/client");
 const { PrismaPg } = require("@prisma/adapter-pg");
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
 const base = "http://127.0.0.1:4301", origin = "http://127.0.0.1:3000";
-let server, output = "";
+let server, worker, output = "", workerOutput = "";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function waitFor(check, label, timeout = 15000) {
+  const deadline = Date.now() + timeout;
+  for (;;) {
+    const value = await check();
+    if (value) return value;
+    if (Date.now() > deadline) throw new Error("Timed out waiting for " + label + "\n" + workerOutput.slice(-2000));
+    await sleep(100);
+  }
+}
 const identities = [];
 function client() {
   const jar = new Map();
@@ -35,13 +46,17 @@ function client() {
     },
   };
 }
-async function mails(email, purpose) {
+async function readMails(email, purpose) {
   const out = [];
   for (const f of await readdir(resolve("../../.local/mail"))) {
     const m = JSON.parse(await readFile(resolve("../../.local/mail", f), "utf8"));
     if (m.to === email && m.purpose === purpose) out.push(m);
   }
   return out.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+/** Waits (bounded) until at least `min` real file-transport messages exist (async worker delivery). */
+async function mails(email, purpose, min = 1) {
+  return waitFor(async () => { const m = await readMails(email, purpose); return m.length >= min ? m : null; }, purpose + " mail");
 }
 async function register(email = randomUUID() + "@example.test") {
   const c = client(), password = "Team workspace security password!";
@@ -60,8 +75,15 @@ async function ok(c, p, method = "GET", body, status = 200) {
   return r.data;
 }
 const linkOf = (mail) => Object.fromEntries(new URLSearchParams(new URL(mail.link).hash.slice(1)));
+async function sentInvitation(owner, id) {
+  return waitFor(() => scoped(owner.org, owner.user.id, async (tx) => {
+    const row = await tx.organizationInvitation.findUnique({ where: { id } });
+    return row?.deliveryStatus === "SENT" ? row : null;
+  }), "invitation SENT");
+}
 async function invite(owner, email, role = "MEMBER") {
   const r = await ok(owner.c, `organizations/${owner.org}/invitations`, "POST", { email, role }, 201);
+  await sentInvitation(owner, r.invitation.id);
   const mail = (await mails(email, "invitation"))[0];
   return { ...r, link: linkOf(mail), mail };
 }
@@ -105,13 +127,27 @@ async function restart() {
   output = "";
   await start();
 }
+async function startWorker() {
+  worker = spawn(process.execPath, ["--env-file=../../.env", "dist/worker.js"], {
+    cwd: process.cwd(),
+    env: { ...process.env, OUTBOX_POLL_MS: "150", WORKER_HEALTH_PORT: "4311", AUTH_RATE_NAMESPACE: "taskflow:test:team-worker:" + randomUUID() },
+  });
+  await new Promise((ok_, fail) => {
+    const t = setTimeout(() => fail(Error(workerOutput)), 15000);
+    const read = (b) => { workerOutput += b; if (workerOutput.includes("TASKFLOW worker ready")) { clearTimeout(t); ok_(); } };
+    worker.stdout.on("data", read); worker.stderr.on("data", read);
+    worker.once("exit", () => { clearTimeout(t); fail(Error(workerOutput)); });
+  });
+}
 before(async () => {
+  await startWorker();
   await start();
   A = await register();
 });
 after(async () => {
   if (process.env.TEAM_DEBUG) console.log(output.split("\n").filter((l) => l.includes('"level"')).join("\n"));
   if (server) { server.kill("SIGTERM"); await once(server, "close"); }
+  if (worker) { worker.kill("SIGTERM"); await once(worker, "close"); }
   for (const email of identities) {
     const u = await db.user.findUnique({ where: { email } });
     if (u) {
@@ -128,9 +164,11 @@ test("invitation create stores only a SHA-256 hash, sends mail after commit, aud
   const normalized = email.trim().toLowerCase();
   assert.equal(r.invitation.email, normalized);
   assert.equal(r.invitation.status, "PENDING");
-  assert.equal(r.invitation.deliveryStatus, "SENT");
-  assert.deepEqual(r.delivery, { sent: true, transport: "file" });
+  // PHASE8: the API only queues; the worker sends after commit and marks the row SENT.
+  assert.equal(r.invitation.deliveryStatus, "PENDING");
+  assert.deepEqual(r.delivery, { queued: true, transport: "file" });
   assert.equal(JSON.stringify(r).includes("token"), false);
+  await sentInvitation(A, r.invitation.id);
   const mail = (await mails(normalized, "invitation"))[0];
   const { org, token } = linkOf(mail);
   assert.equal(org, A.org);
@@ -139,6 +177,7 @@ test("invitation create stores only a SHA-256 hash, sends mail after commit, aud
   const row = await scoped(A.org, A.user.id, (tx) => tx.organizationInvitation.findUnique({ where: { id: r.invitation.id } }));
   assert.equal(row.tokenHash, createHash("sha256").update(token).digest("hex"));
   assert.notEqual(row.tokenHash, token);
+  assert.equal(row.sendCount, 1);
   const ttl = row.expiresAt.getTime() - row.createdAt.getTime();
   assert.ok(ttl > 6.9 * 86400e3 && ttl <= 7 * 86400e3 + 5000, "7 day default TTL");
   const [audit] = await audits(A, "invitation.created", r.invitation.id);
@@ -252,7 +291,7 @@ test("expired, revoked, declined and used invitations are refused; expiry is per
   // A new invitation for the same email is allowed after expiry; revoke it.
   const revoked = await invite(A, x.email);
   const rv = await ok(A.c, `organizations/${A.org}/invitations/${revoked.invitation.id}/revoke`, "POST", {});
-  assert.equal(rv.noticeSent, true);
+  assert.equal(rv.noticeQueued, true);
   assert.equal((await mails(x.email, "invitation-revoked")).length, 1);
   const r = await x.c.call("invitations/accept", "POST", { organizationId: A.org, token: revoked.link.token });
   assert.equal(r.status, 410);
@@ -272,7 +311,10 @@ test("resend rotates the token (old link dead), renews expiry, enforces cooldown
   const inv = await invite(A, x.email);
   await scoped(A.org, A.user.id, (tx) => tx.$executeRaw`UPDATE "OrganizationInvitation" SET "lastSentAt" = now() - interval '2 minutes' WHERE id = ${inv.invitation.id}::uuid`);
   const r = await ok(A.c, `organizations/${A.org}/invitations/${inv.invitation.id}/resend`, "POST", {});
-  assert.equal(r.invitation.sendCount, 2);
+  assert.equal(r.invitation.deliveryStatus, "PENDING");
+  // Old link is dead immediately at resend time, before the new mail is even sent.
+  assert.equal((await x.c.call("invitations/preview", "POST", { organizationId: A.org, token: inv.link.token })).status, 404);
+  assert.equal((await sentInvitation(A, inv.invitation.id)).sendCount, 2);
   const fresh = linkOf((await mails(x.email, "invitation-resend"))[0]);
   assert.notEqual(fresh.token, inv.link.token);
   assert.equal((await x.c.call("invitations/preview", "POST", { organizationId: A.org, token: inv.link.token })).status, 404);

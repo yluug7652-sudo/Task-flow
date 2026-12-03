@@ -11,7 +11,7 @@ import { digest, secret } from "../auth/auth.security";
 import { recordTeamChange } from "../audit/audit";
 import { notifyMember } from "../notifications/notify";
 import { canAssignRole, hasOrganizationPermission } from "./permissions";
-import { InvitationMailer, renderInvitation, renderRevocation } from "./invitation.mail";
+import { InvitationMailer } from "./invitation.mail";
 import { teamError, parseInput } from "./team-http";
 import { type Tx, fingerprint, readCursor, page, maskEmail } from "./team-shared";
 
@@ -110,7 +110,14 @@ export class InvitationsService {
     return { ...result, data: result.data.map((r) => this.dto(m, r)) };
   }
 
-  /** Returns the raw token ONLY to the caller for immediate mail delivery; it is never stored/logged. */
+  get transport() {
+    return this.mailer.transport;
+  }
+  /**
+   * PHASE8: the row gets an UNUSABLE placeholder hash (its random token is discarded immediately).
+   * The outbox dispatcher generates the real single-use token at send time, stores only its hash and
+   * puts the raw token solely into the email, so no raw token ever exists in PostgreSQL or the outbox.
+   */
   async create(tx: Tx, org: string, m: M, body: unknown) {
     this.requireManager(m);
     const input = parseInput(S.invitationCreateSchema, body);
@@ -140,7 +147,6 @@ export class InvitationsService {
     });
     if (pending >= PENDING_LIMIT)
       throw teamError(409, "Слишком много ожидающих приглашений. Отзовите неактуальные.", "PENDING_LIMIT");
-    const token = secret();
     let invitation: OrganizationInvitation;
     try {
       invitation = await tx.organizationInvitation.create({
@@ -148,8 +154,9 @@ export class InvitationsService {
           organizationId: org,
           email: input.email,
           role: input.role,
-          tokenHash: digest(token),
+          tokenHash: digest(secret()),
           invitedById: m.id,
+          lastSentAt: new Date(),
           expiresAt: new Date(Date.now() + this.ttl()),
         },
       });
@@ -164,19 +171,17 @@ export class InvitationsService {
       action: "invitation.created",
       resourceType: "OrganizationInvitation",
       resourceId: invitation.id,
+      version: invitation.deliveryVersion,
       metadata: { role: input.role },
     });
-    return { invitation, token, mail: await this.mailContext(tx, org, m) };
+    return this.withInviter(tx, m, invitation);
   }
-  private async mailContext(tx: Tx, org: string, m: M) {
-    const [o, inviter] = await Promise.all([
-      tx.organization.findUniqueOrThrow({ where: { id: org }, select: { name: true } }),
-      tx.organizationMember.findUniqueOrThrow({
-        where: { id: m.id },
-        select: { user: { select: { displayName: true } } },
-      }),
-    ]);
-    return { organizationName: o.name, inviterName: inviter.user.displayName };
+  private async withInviter(tx: Tx, m: M, invitation: OrganizationInvitation) {
+    const inviter = await tx.organizationMember.findUniqueOrThrow({
+      where: { id: invitation.invitedById },
+      select: { user: { select: { displayName: true } } },
+    });
+    return this.dto(m, { ...invitation, invitedBy: inviter });
   }
   private async managed(tx: Tx, org: string, m: M, id: string) {
     this.requireManager(m);
@@ -190,18 +195,23 @@ export class InvitationsService {
       throw teamError(409, "Приглашение уже закрыто", "NOT_PENDING");
     return i;
   }
-  /** Rotates the token (old link stops working) and renews expiry. Rate limited by the caller. */
+  /**
+   * Invalidates the old link immediately (placeholder hash), renews expiry and bumps deliveryVersion;
+   * the dispatcher sends a fresh link for exactly this version. Rate limited by the caller.
+   */
   async resend(tx: Tx, org: string, m: M, id: string) {
     const i = await this.managed(tx, org, m, id);
     if (i.lastSentAt && Date.now() - i.lastSentAt.getTime() < 60_000)
       throw teamError(429, "Повторная отправка возможна не чаще раза в минуту", "COOLDOWN");
-    const token = secret();
     const invitation = await tx.organizationInvitation.update({
       where: { id },
       data: {
-        tokenHash: digest(token),
+        tokenHash: digest(secret()),
         expiresAt: new Date(Date.now() + this.ttl()),
         deliveryStatus: "PENDING",
+        deliveryVersion: { increment: 1 },
+        // Cooldown anchor: a resend counts from the request, not from the async send.
+        lastSentAt: new Date(),
       },
     });
     await recordTeamChange(tx, {
@@ -210,9 +220,10 @@ export class InvitationsService {
       action: "invitation.resent",
       resourceType: "OrganizationInvitation",
       resourceId: id,
+      version: invitation.deliveryVersion,
       metadata: { sendCount: i.sendCount + 1 },
     });
-    return { invitation, token, mail: await this.mailContext(tx, org, m) };
+    return this.withInviter(tx, m, invitation);
   }
   async revoke(tx: Tx, org: string, m: M, id: string) {
     const i = await this.managed(tx, org, m, id);
@@ -226,52 +237,11 @@ export class InvitationsService {
       action: "invitation.revoked",
       resourceType: "OrganizationInvitation",
       resourceId: id,
+      version: invitation.deliveryVersion,
       metadata: { wasExpired: i.expiresAt <= new Date() },
     });
-    return { invitation, mail: await this.mailContext(tx, org, m) };
+    return invitation;
   }
-  async markDelivery(userId: string, org: string, id: string, sent: boolean) {
-    // Separate short transaction AFTER the invitation commit: mail is never sent for an uncommitted row.
-    return this.tenant.withOrganization({ userId, organizationId: org }, async (tx, m) => {
-      const updated = await tx.organizationInvitation.update({
-        where: { id },
-        data: {
-          deliveryStatus: sent ? "SENT" : "FAILED",
-          ...(sent ? { lastSentAt: new Date(), sendCount: { increment: 1 } } : {}),
-        },
-        include: { invitedBy: { select: { user: { select: { displayName: true } } } } },
-      });
-      return this.dto(m, updated);
-    });
-  }
-  async deliver(
-    userId: string,
-    org: string,
-    kind: "invitation" | "invitation-resend",
-    created: { invitation: OrganizationInvitation; token: string; mail: { organizationName: string; inviterName: string } },
-  ) {
-    const sent = await this.mailer.send(
-      renderInvitation(
-        kind,
-        {
-          to: created.invitation.email,
-          organizationName: created.mail.organizationName,
-          inviterName: created.mail.inviterName,
-          role: created.invitation.role,
-          expiresAt: created.invitation.expiresAt,
-        },
-        this.mailer.link(org, created.token),
-      ),
-    );
-    return {
-      invitation: await this.markDelivery(userId, org, created.invitation.id, sent),
-      delivery: { sent, transport: this.mailer.transport },
-    };
-  }
-  async notifyRevoked(email: string, organizationName: string) {
-    return this.mailer.send(renderRevocation({ to: email, organizationName }));
-  }
-
   // ---------- Invitee side: authenticated user, not necessarily a member ----------
   /** Own pending invitations (RLS invitee_directory + explicit email filter), max 20, no N+1 per row. */
   async inbox(userId: string) {

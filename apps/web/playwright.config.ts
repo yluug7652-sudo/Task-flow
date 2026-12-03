@@ -17,6 +17,7 @@ export default defineConfig({
     { name: "projects", testMatch: "projects.spec.ts" },
     { name: "calendar", testMatch: "calendar.spec.ts" },
     { name: "team", testMatch: "team.spec.ts" },
+    { name: "notifications", testMatch: "notifications.spec.ts" },
     {
       name: "design-system",
       testMatch: "design-system.spec.ts",
@@ -32,10 +33,10 @@ export default defineConfig({
     ["list"],
     [
       "json",
-      { outputFile: "../../docs/checks/phase7/playwright-results.json" },
+      { outputFile: "../../docs/checks/phase8/playwright-results.json" },
     ],
   ],
-  outputDir: "../../docs/checks/phase7/playwright-artifacts",
+  outputDir: "../../docs/checks/phase8/playwright-artifacts",
   webServer: [
     {
       command: "pnpm --filter @taskflow/api start",
@@ -51,7 +52,19 @@ export default defineConfig({
         AUTH_REGISTER_IP_LIMIT: "100",
         AUTH_MAIL_IP_LIMIT: "100",
         INVITATION_TOKEN_IP_LIMIT: "200",
+        // every browser page opens one SSE stream through the BFF (single source IP)
+        REALTIME_IP_LIMIT: "5000",
+        REALTIME_USER_LIMIT: "200",
       },
+    },
+    {
+      // PHASE8 background worker: outbox dispatcher (invitation/notification mail) + reminders.
+      command: "pnpm --filter @taskflow/api start:worker",
+      cwd: "../..",
+      url: "http://127.0.0.1:4010/health",
+      reuseExistingServer: false,
+      timeout: 60000,
+      env: { OUTBOX_POLL_MS: "200", REMINDER_TICK_MS: "5000", AUTH_RATE_NAMESPACE: "taskflow:test:e2e-worker:" + randomUUID() },
     },
     {
       command: "pnpm start",

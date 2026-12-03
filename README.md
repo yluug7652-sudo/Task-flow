@@ -20,8 +20,9 @@ pnpm install --frozen-lockfile
 pnpm db:generate
 pnpm db:deploy
 pnpm build
-# Two terminals:
+# Three terminals (PHASE8: the background worker delivers mail, reminders and realtime events):
 pnpm --filter @taskflow/api start
+pnpm start:worker
 pnpm --filter @taskflow/web start
 ```
 Web: http://127.0.0.1:3000; API: http://127.0.0.1:4000/health.
@@ -32,6 +33,7 @@ Start at http://127.0.0.1:3000/register. Open the real verification link in `.lo
 ```bash
 pnpm --filter @taskflow/shared build
 pnpm dev  # Next.js dev server + NestJS watch server
+pnpm dev:worker  # second terminal, after the first API build: outbox dispatcher + reminders (node --watch)
 ```
 NestJS watch recompiles/restarts the API. PostgreSQL/Redis must already be running.
 If shared contracts change, rebuild `@taskflow/shared`.
@@ -205,3 +207,14 @@ Evidence `docs/checks/phase6/`:91 unit/84 PG integration/27 browser,102 zero-vio
 `INVITATION_TTL_SECONDS` (по умолчанию 604800) и `INVITATION_TOKEN_IP_LIMIT` (20/мин).
 После обновления: `pnpm db:deploy` (миграция `20261203090000_team_workspace`). В dev письма-приглашения
 пишутся в `.local/mail` (не публикуйте каталог: в ссылках есть токены). Статус: `docs/DEVELOPMENT_STATUS.md`.
+
+## PHASE8 — уведомления и фоновая доставка
+- Отдельный процесс `pnpm start:worker` (dev: `pnpm dev:worker`): outbox-dispatcher (письма-приглашения,
+  письма-уведомления, realtime-события) и планировщик напоминаний; health: `http://127.0.0.1:4010/health`.
+  Без worker приглашения и уведомления сохраняются, но письма и напоминания не уходят (`deliveryStatus=PENDING`).
+- Центр уведомлений `/notifications`, колокольчик с live-счётчиком (SSE через `/api/realtime`), настройки
+  `/settings/notifications`, состояние доставки для OWNER/ADMIN — «Команда → Доставка».
+- После обновления: `pnpm db:deploy` (миграция `20261204090000_notifications_delivery`). Новые необязательные
+  переменные — в `.env.example` (секция PHASE8: OUTBOX_*, REMINDER_*, NOTIFICATION_EMAIL_HOURLY_LIMIT, REALTIME_*, WORKER_HEALTH_PORT).
+- `pnpm test:integration` теперь запускает файлы последовательно (`--test-concurrency=1`): тесты PHASE8 сами
+  поднимают процессы worker (в т.ч. с намеренно сломанным SMTP) и не должны конкурировать за общий outbox.

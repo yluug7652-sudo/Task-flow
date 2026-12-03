@@ -85,4 +85,38 @@ export class TenantDatabaseService {
       return work(tx);
     });
   }
+
+  /**
+   * PHASE8 background worker, single tenant. INTERNAL ONLY (worker process): the organization id comes
+   * from a claimed outbox row / scheduler directory, never from request data. No membership gate:
+   * handlers must re-check recipient membership/ACL themselves (they do, at send time).
+   */
+  async withWorkerTenant<T>(
+    organizationId: string,
+    work: (tx: Prisma.TransactionClient) => Promise<T>,
+    options: { timeout?: number } = {},
+  ): Promise<T> {
+    const org = z.uuid().parse(organizationId);
+    return this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT set_config('app.organization_id', ${org}, true),
+        set_config('app.user_id', '', true), set_config('app.worker_scope', '', true)`;
+      return work(tx);
+    }, { maxWait: 5000, timeout: options.timeout ?? 15000 });
+  }
+
+  /**
+   * PHASE8 cross-tenant worker scope WITHOUT organization context. RLS grants exactly: claim
+   * (SELECT/UPDATE) of OutboxEvent rows for 'outbox-dispatcher', live Organization ids for
+   * 'reminder-scheduler'. Everything else stays invisible (no tenant context).
+   */
+  async withWorkerScope<T>(
+    scope: "outbox-dispatcher" | "reminder-scheduler",
+    work: (tx: Prisma.TransactionClient) => Promise<T>,
+  ): Promise<T> {
+    return this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT set_config('app.organization_id', '', true),
+        set_config('app.user_id', '', true), set_config('app.worker_scope', ${scope}, true)`;
+      return work(tx);
+    }, { maxWait: 5000, timeout: 10000 });
+  }
 }

@@ -9,6 +9,8 @@ async function proxy(
     path[0] === "auth" ||
     // PHASE7 team workspace: own invitations inbox/accept, org create/overview and team resources.
     path[0] === "invitations" ||
+    // PHASE8: own notification preferences (user level).
+    (path[0] === "notification-preferences" && path.length === 1) ||
     (path[0] === "organizations" && path.length <= 2) ||
     (path[0] === "organizations" &&
       (path[2] === "calendar" ||
@@ -16,6 +18,7 @@ async function proxy(
         path[2] === "invitations" ||
         path[2] === "audit" ||
         path[2] === "notifications" ||
+        path[2] === "delivery" ||
         (path[2] === "leave" && path.length === 3) ||
         (path[2] === "ownership-transfer" && path.length === 3) ||
         path[2] === "tasks" ||

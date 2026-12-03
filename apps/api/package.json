@@ -6,6 +6,8 @@
     "dev": "nest start --watch",
     "build": "nest build",
     "start": "node --env-file=../../.env dist/main.js",
+    "start:worker": "node --env-file=../../.env dist/worker.js",
+    "dev:worker": "node --watch --env-file=../../.env dist/worker.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint src prisma.config.ts",
     "db:generate": "prisma generate",
@@ -13,7 +15,7 @@
     "db:deploy": "prisma migrate deploy",
     "db:status": "prisma migrate status",
     "test": "pnpm build && node --test test/*.test.cjs",
-    "test:integration": "node --env-file=../../.env --test test-integration/*.test.cjs"
+    "test:integration": "node --env-file=../../.env --test --test-concurrency=1 test-integration/*.test.cjs"
   },
   "dependencies": {
     "@nestjs/common": "12.6.3",

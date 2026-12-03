@@ -18,6 +18,7 @@ import {
 } from "../../database/tenant-database.service";
 import { requireTaskWriter, requireTaskOwner } from "./task-policy";
 import { accessProject } from "../projects/project-access";
+import { notifyTaskPeople } from "../notifications/task-notify";
 type Tx = Prisma.TransactionClient;
 export const taskInclude = {
   taskTagRows: {
@@ -512,6 +513,10 @@ export class TasksService {
       include,
     });
     await this.audit(tx, org, m, action, id, updated.version);
+    // PHASE8: a new comment notifies the task's assignee/author who can see it (never the actor).
+    // (The current task API has no assignee field yet, so ASSIGNMENT is reserved, not emitted.)
+    if (op === "comments.create")
+      await notifyTaskPeople(tx, org, m, updated, "COMMENT", [row.assigneeId, row.createdById]);
     if (row.projectId) {
       const p = await tx.project.update({
         where: { id: row.projectId },

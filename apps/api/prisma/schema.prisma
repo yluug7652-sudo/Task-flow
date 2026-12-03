@@ -224,6 +224,8 @@ model Organization {
   aIUsageRows                AIUsage[]                @relation("AIUsage_organization")
   integrationRows            Integration[]            @relation("Integration_organization")
   outboxEventRows            OutboxEvent[]            @relation("OutboxEvent_organization")
+  scheduledReminderRows      ScheduledReminder[]      @relation("ScheduledReminder_organization")
+  notificationDeliveryRows   NotificationDelivery[]   @relation("NotificationDelivery_organization")
 }
 
 model OrganizationMember {
@@ -253,6 +255,7 @@ model OrganizationMember {
   auditLogRows        AuditLog[]               @relation("AuditLog_actor")
   aIUsageRows         AIUsage[]                @relation("AIUsage_actor")
   integrationRows     Integration[]            @relation("Integration_connectedBy")
+  reminderRows        ScheduledReminder[]      @relation("ScheduledReminder_recipient")
 
   @@unique([organizationId, id])
   @@unique([organizationId, userId])
@@ -276,11 +279,13 @@ model OrganizationInvitation {
   lastSentAt       DateTime?           @db.Timestamptz(3)
   sendCount        Int                 @default(0)
   deliveryStatus   InvitationDelivery  @default(PENDING)
+  deliveryVersion  Int                 @default(1)
   createdAt        DateTime            @default(now()) @db.Timestamptz(3)
   updatedAt        DateTime            @updatedAt @db.Timestamptz(3)
   organization     Organization        @relation("OrganizationInvitation_organization", fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   invitedBy        OrganizationMember  @relation("OrganizationInvitation_invitedBy", fields: [organizationId, invitedById], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
   acceptedMember   OrganizationMember? @relation("OrganizationInvitation_acceptedMember", fields: [organizationId, acceptedMemberId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict, map: "OrganizationInvitation_acceptedMember_fkey")
+  deliveryRows     NotificationDelivery[] @relation("NotificationDelivery_invitation")
 
   @@unique([organizationId, id])
   @@index([organizationId, email, expiresAt])
@@ -652,14 +657,21 @@ model Notification {
   title          String             @db.VarChar(300)
   payload        Json               @default("{}")
   readAt         DateTime?          @db.Timestamptz(3)
+  archivedAt     DateTime?          @db.Timestamptz(3)
+  dedupeKey      String?            @db.VarChar(200)
+  inApp          Boolean            @default(true)
+  email          Boolean            @default(false)
   createdAt      DateTime           @default(now()) @db.Timestamptz(3)
   updatedAt      DateTime           @updatedAt @db.Timestamptz(3)
+  reminderRows   ScheduledReminder[] @relation("ScheduledReminder_notification")
+  deliveryRows   NotificationDelivery[] @relation("NotificationDelivery_notification")
   organization   Organization       @relation("Notification_organization", fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   task           Task?              @relation("Notification_task", fields: [organizationId, taskId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
   recipient      OrganizationMember @relation("Notification_recipient", fields: [organizationId, recipientId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
 
   @@unique([organizationId, id])
   @@index([organizationId, recipientId, readAt, createdAt, id])
+  @@index([organizationId, recipientId, inApp, archivedAt, createdAt(sort: Desc), id(sort: Desc)], map: "Notification_center_idx")
 }
 
 model Subscription {
@@ -771,6 +783,10 @@ model OutboxEvent {
   publishedAt     DateTime?    @db.Timestamptz(3)
   attempts        Int          @default(0)
   lastErrorCode   String?      @db.VarChar(100)
+  lockedUntil     DateTime?    @db.Timestamptz(3)
+  lockToken       String?      @db.Uuid
+  lastAttemptAt   DateTime?    @db.Timestamptz(3)
+  deadLetteredAt  DateTime?    @db.Timestamptz(3)
   createdAt       DateTime     @default(now()) @db.Timestamptz(3)
   updatedAt       DateTime     @updatedAt @db.Timestamptz(3)
   organization    Organization @relation("OutboxEvent_organization", fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
@@ -812,4 +828,78 @@ model CalendarException {
   @@unique([organizationId, eventId, originalStartAt], map: "CalendarException_org_event_original_key")
   @@unique([organizationId, taskId, originalStartAt], map: "CalendarException_org_task_original_key")
   @@index([organizationId, startsAt, endsAt], map: "CalendarException_org_range_idx")
+}
+
+enum ReminderSource {
+  TASK
+  EVENT
+}
+
+enum ReminderStatus {
+  SCHEDULED
+  SENT
+  CANCELED
+  SKIPPED
+}
+
+enum DeliveryStatus {
+  PENDING
+  SENT
+  FAILED
+  SKIPPED
+}
+
+/// PHASE8 materialized reminder for one occurrence of a task deadline / calendar event.
+/// Unique per (recipient, source, occurrence): replanning and repeated ticks never duplicate.
+model ScheduledReminder {
+  id                 String             @id @default(uuid()) @db.Uuid
+  organizationId     String             @db.Uuid
+  recipientId        String             @db.Uuid
+  sourceType         ReminderSource
+  sourceId           String             @db.Uuid
+  originalStartAt    DateTime           @db.Timestamptz(3)
+  occurrenceStartsAt DateTime           @db.Timestamptz(3)
+  allDay             Boolean            @default(false)
+  fireAt             DateTime           @db.Timestamptz(3)
+  leadMinutes        Int
+  status             ReminderStatus     @default(SCHEDULED)
+  reason             String?            @db.VarChar(50)
+  notificationId     String?            @db.Uuid
+  sentAt             DateTime?          @db.Timestamptz(3)
+  canceledAt         DateTime?          @db.Timestamptz(3)
+  createdAt          DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime           @updatedAt @db.Timestamptz(3)
+  organization       Organization       @relation("ScheduledReminder_organization", fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  recipient          OrganizationMember @relation("ScheduledReminder_recipient", fields: [organizationId, recipientId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
+  notification       Notification?      @relation("ScheduledReminder_notification", fields: [organizationId, notificationId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, recipientId, sourceType, sourceId, originalStartAt], map: "ScheduledReminder_occurrence_key")
+  @@index([organizationId, status, fireAt])
+  @@index([organizationId, status, occurrenceStartsAt])
+}
+
+/// PHASE8 per-message delivery ledger (email). idempotencyKey makes retries/duplicate outbox
+/// deliveries send at most once (unless the process dies between the provider call and commit).
+model NotificationDelivery {
+  id             String                  @id @default(uuid()) @db.Uuid
+  organizationId String                  @db.Uuid
+  channel        String                  @default("EMAIL") @db.VarChar(20)
+  purpose        String                  @db.VarChar(50)
+  idempotencyKey String                  @db.VarChar(200)
+  notificationId String?                 @db.Uuid
+  invitationId   String?                 @db.Uuid
+  status         DeliveryStatus          @default(PENDING)
+  attempts       Int                     @default(0)
+  lastErrorCode  String?                 @db.VarChar(100)
+  sentAt         DateTime?               @db.Timestamptz(3)
+  createdAt      DateTime                @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime                @updatedAt @db.Timestamptz(3)
+  organization   Organization            @relation("NotificationDelivery_organization", fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  notification   Notification?           @relation("NotificationDelivery_notification", fields: [organizationId, notificationId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
+  invitation     OrganizationInvitation? @relation("NotificationDelivery_invitation", fields: [organizationId, invitationId], references: [organizationId, id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, idempotencyKey])
+  @@index([organizationId, status, createdAt])
 }

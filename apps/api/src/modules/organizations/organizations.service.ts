@@ -511,15 +511,4 @@ export class OrganizationsService {
       })),
     };
   }
-
-  /** Read-only list of the caller's own in-app team notifications (center/read-state is PHASE8). */
-  async notifications(tx: Tx, org: string, m: M) {
-    const rows = await tx.notification.findMany({
-      where: { organizationId: org, recipientId: m.id },
-      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-      take: 20,
-      select: { id: true, kind: true, title: true, readAt: true, createdAt: true, payload: true },
-    });
-    return { data: rows };
-  }
 }

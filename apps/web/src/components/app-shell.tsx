@@ -51,6 +51,7 @@ import {
   ContextSwitcher,
   type ShellContext,
 } from "@/components/team/context-switcher";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 
 const NavigationContext = createContext<() => void>(() => {});
 export function useCommandPalette() {
@@ -196,7 +197,7 @@ function Sidebar({
           <ArrowUpRight size={14} className="ml-auto" aria-hidden="true" />
         </Button>
         <p className="px-3 pt-2 text-xs text-subtle">
-          Версия 0.7 <span className="px-1">·</span> PHASE 7
+          Версия 0.8 <span className="px-1">·</span> PHASE 8
         </p>
       </div>
       <Dialog open={help} onOpenChange={setHelp}>
@@ -225,6 +226,7 @@ function Sidebar({
               "PHASE 5 — проекты, доступ и канбан",
               "PHASE 6 — календарь, повторы и часовые пояса",
               "PHASE 7 — команды, приглашения и роли",
+              "PHASE 8 — уведомления, напоминания и фоновая доставка",
             ].map((text) => (
               <li className="flex items-center gap-3" key={text}>
                 <Check size={16} className="text-primary" aria-hidden="true" />
@@ -235,7 +237,8 @@ function Sidebar({
           <p className="mt-5 text-sm text-muted">
             Регистрация, подтверждение почты и восстановление пароля работают.
             Задачи, проекты, участники и приглашения сохраняются в базе.
-            Уведомления в реальном времени и фоновые рассылки появятся в фазе 8.
+            Уведомления приходят в реальном времени, напоминания и письма
+            отправляет фоновый обработчик. AI-ассистент появится в фазе 9.
           </p>
         </DialogContent>
       </Dialog>
@@ -333,8 +336,11 @@ export function AppShell({
                     ⌘ K
                   </kbd>
                   <span className="hidden h-5 w-px bg-border sm:block" />
+                  <NotificationBell
+                    organizationId={context?.currentOrgId ?? null}
+                  />
                   <Badge tone="primary" className="hidden sm:inline-flex">
-                    PHASE 7
+                    PHASE 8
                   </Badge>
                   <BrandMark className="size-8 lg:hidden" />
                 </div>
@@ -449,7 +455,7 @@ export function AppShell({
                             {item.label}
                           </span>
                           <span className="text-xs text-muted">
-                            {item.phase <= 7
+                            {item.phase <= 8
                               ? "Доступно"
                               : `Фаза ${item.phase}`}
                           </span>

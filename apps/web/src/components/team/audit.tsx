@@ -35,6 +35,7 @@ export const auditLabels: Record<string, string> = {
   "workspace.member_added": "Участник добавлен в пространство",
   "workspace.member_role_changed": "Роль в пространстве изменена",
   "workspace.member_removed": "Участник удалён из пространства",
+  "outbox.retried": "Повторная доставка запущена вручную",
 };
 export function AuditLog({ overview, initial, initialError }: { overview: OrganizationOverview; initial: Page<AuditItem>; initialError: string }) {
   const [result, setResult] = useState(initial),

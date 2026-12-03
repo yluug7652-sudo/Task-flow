@@ -33,6 +33,7 @@ export function TeamHeader({
     { href: "/workspace/spaces", label: "Пространства", show: true },
     { href: "/workspace/settings", label: "Настройки", show: true },
     { href: "/workspace/audit", label: "Журнал", show: can("audit.read") },
+    { href: "/workspace/delivery", label: "Доставка", show: can("audit.read") },
   ].filter((t) => t.show);
   return (
     <header className="space-y-6">

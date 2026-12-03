@@ -2,18 +2,26 @@ import { request } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, readdir } from "node:fs/promises";
 import { resolve } from "node:path";
-export async function mailLink(email: string, purpose: string) {
+/**
+ * Newest real file-transport message. PHASE8: invitation/notification mail is written by the
+ * background worker after the API commit, so wait (bounded) instead of reading once.
+ */
+export async function mailLink(email: string, purpose: string, timeout = 15000) {
   const dir = resolve("../../.local/mail");
-  const all = await Promise.all(
-    (await readdir(dir))
-      .filter((n) => n.endsWith(".json"))
-      .map(async (n) => JSON.parse(await readFile(resolve(dir, n), "utf8"))),
-  );
-  const item = all
-    .filter((m) => m.to === email && m.purpose === purpose)
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
-  if (!item) throw new Error("Expected a real file-transport email");
-  return item.link as string;
+  const deadline = Date.now() + timeout;
+  for (;;) {
+    const all = await Promise.all(
+      (await readdir(dir))
+        .filter((n) => n.endsWith(".json"))
+        .map(async (n) => JSON.parse(await readFile(resolve(dir, n), "utf8"))),
+    );
+    const item = all
+      .filter((m) => m.to === email && m.purpose === purpose)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
+    if (item) return item.link as string;
+    if (Date.now() > deadline) throw new Error("Expected a real file-transport email");
+    await new Promise((r) => setTimeout(r, 150));
+  }
 }
 export async function apiPost(
   client: Awaited<ReturnType<typeof request.newContext>>,

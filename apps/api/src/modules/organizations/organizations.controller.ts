@@ -28,7 +28,6 @@ export class OrganizationsController {
     "organizations/:organizationId/leave",
     "organizations/:organizationId/ownership-transfer",
     "organizations/:organizationId/audit",
-    "organizations/:organizationId/notifications",
   ])
   organization(@Req() req: Request, @Res() res: Response) {
     return this.http.handle(req, res, "team", async ({ principal, limiter }) => {
@@ -70,8 +69,6 @@ export class OrganizationsController {
           return { status: 200, body: await run((tx, m) => this.orgs.transferOwnership(tx, org, m, req.body), serializeMembers) };
         case "GET audit":
           return { body: await run((tx, m) => this.orgs.audit(tx, org, m, req.query)) };
-        case "GET notifications":
-          return { body: await run((tx, m) => this.orgs.notifications(tx, org, m)) };
         case "GET invitations":
           return { body: await run((tx, m) => this.invitations.list(tx, org, m, req.query)) };
         case "POST invitations": {
@@ -80,7 +77,8 @@ export class OrganizationsController {
           const created = await this.orgs.run(user, org, (tx, m) =>
             this.invitations.create(tx, org, m, req.body),
           );
-          return { body: await this.invitations.deliver(user, org, "invitation", created) };
+          // PHASE8: the mail is sent by the outbox dispatcher after this commit (durable, retried).
+          return { body: { invitation: created, delivery: { queued: true, transport: this.invitations.transport } } };
         }
         case "POST invitations/:id/resend": {
           parseInput(z.uuid(), id);
@@ -88,17 +86,13 @@ export class OrganizationsController {
           const renewed = await this.orgs.run(user, org, (tx, m) =>
             this.invitations.resend(tx, org, m, id!),
           );
-          return { status: 200, body: await this.invitations.deliver(user, org, "invitation-resend", renewed) };
+          return { status: 200, body: { invitation: renewed, delivery: { queued: true, transport: this.invitations.transport } } };
         }
         case "POST invitations/:id/revoke": {
           const revoked = await this.orgs.run(user, org, (tx, m) =>
             this.invitations.revoke(tx, org, m, id!),
           );
-          const sent = await this.invitations.notifyRevoked(
-            revoked.invitation.email,
-            revoked.mail.organizationName,
-          );
-          return { status: 200, body: { status: "REVOKED", id: revoked.invitation.id, noticeSent: sent } };
+          return { status: 200, body: { status: "REVOKED", id: revoked.id, noticeQueued: true } };
         }
         default:
           throw new NotFoundException();

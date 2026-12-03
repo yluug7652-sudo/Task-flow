@@ -7,7 +7,7 @@ export default async function Page() {
   const team = await loadTeam();
   if (team.kind !== "ok") return <TeamFallback team={team} />;
   const notifications = await safe(
-    () => apiGet<{ data: { id: string; title: string; createdAt: string; readAt: string | null }[] }>(`/organizations/${team.org}/notifications`),
+    () => apiGet<{ data: { id: string; title: string; createdAt: string; readAt: string | null }[] }>(`/organizations/${team.org}/notifications?limit=5`),
     { data: [] },
     "error",
   );

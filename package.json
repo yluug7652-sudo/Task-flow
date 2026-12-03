@@ -10,6 +10,8 @@
   "scripts": {
     "dev": "pnpm --filter @taskflow/shared build && pnpm --parallel --filter @taskflow/web --filter @taskflow/api dev",
     "build": "pnpm --filter @taskflow/shared build && pnpm --filter @taskflow/api build && pnpm --filter @taskflow/web build",
+    "dev:worker": "pnpm --filter @taskflow/api dev:worker",
+    "start:worker": "pnpm --filter @taskflow/api start:worker",
     "typecheck": "pnpm -r typecheck",
     "lint": "pnpm -r lint",
     "test": "pnpm --filter @taskflow/shared test && pnpm --filter @taskflow/api test && pnpm --filter @taskflow/web test",

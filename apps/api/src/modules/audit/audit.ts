@@ -4,7 +4,7 @@ import type { Prisma } from "@prisma/client";
 /**
  * PHASE7 shared helper over the EXISTING append-only AuditLog + OutboxEvent (same transaction as the
  * change, so both commit or neither does). Metadata must be content-free: never emails, tokens,
- * passwords, cookies or names. Dispatch of outbox rows is PHASE8 (no dispatcher runs yet).
+ * passwords, cookies or names. PHASE8: outbox rows are dispatched by the worker (modules/queues).
  */
 export type AuditMetadata = Record<string, string | number | boolean | null | string[]>;
 export const auditActions = [
@@ -29,6 +29,7 @@ export const auditActions = [
   "workspace.member_added",
   "workspace.member_role_changed",
   "workspace.member_removed",
+  "outbox.retried",
 ] as const;
 export type TeamAuditAction = (typeof auditActions)[number];
 const forbiddenKeys = /email|token|password|secret|cookie|name|link/i;
@@ -38,7 +39,7 @@ export async function recordTeamChange(
     organizationId: string;
     actorMemberId: string | null;
     action: TeamAuditAction;
-    resourceType: "Organization" | "OrganizationInvitation" | "OrganizationMember" | "Workspace";
+    resourceType: "Organization" | "OrganizationInvitation" | "OrganizationMember" | "Workspace" | "OutboxEvent";
     resourceId: string;
     version?: number;
     metadata?: AuditMetadata;

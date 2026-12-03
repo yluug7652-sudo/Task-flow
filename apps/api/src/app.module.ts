@@ -1,7 +1,6 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
-import { z } from "zod";
-import { authEnvironment } from "./modules/auth/auth.config";
+import { environmentSchema } from "./config/environment";
 import { HealthModule } from "./health.module";
 import { DatabaseModule } from "./database/database.module";
 import { AuthModule } from "./modules/auth/auth.module";
@@ -21,34 +20,6 @@ import { AuditModule } from "./modules/audit/audit.module";
 import { RealtimeModule } from "./modules/realtime/realtime.module";
 import { QueuesModule } from "./modules/queues/queues.module";
 
-const environmentSchema = authEnvironment
-  .extend({
-    NODE_ENV: z
-      .enum(["development", "test", "production"])
-      .default("development"),
-    DATABASE_URL: z.string().url(),
-    REDIS_URL: z.string().url(),
-    API_PORT: z.coerce.number().int().min(1).max(65535).default(4000),
-    API_HOST: z.string().default("127.0.0.1"),
-    WEB_ORIGIN: z.string().url(),
-  })
-  .superRefine((env, ctx) => {
-    if (new URL(env.WEB_ORIGIN).origin !== env.WEB_ORIGIN)
-      ctx.addIssue({
-        code: "custom",
-        message:
-          "WEB_ORIGIN must be an exact origin without trailing slash/path",
-      });
-    if (
-      env.NODE_ENV === "production" &&
-      (env.AUTH_COOKIE_SECURE !== "true" ||
-        !env.WEB_ORIGIN.startsWith("https://"))
-    )
-      ctx.addIssue({
-        code: "custom",
-        message: "Production requires HTTPS origin and Secure cookies",
-      });
-  });
 @Module({
   imports: [
     ConfigModule.forRoot({
